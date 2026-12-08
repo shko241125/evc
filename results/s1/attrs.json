@@ -1,0 +1,16 @@
+[
+ {
+  "base": "5e1ad15afe406f8696c86fbc94cff3f2bd6191fe",
+  "head": "5079a77d5e4a6ba394611f54aee3be649ef41837",
+  "changed_functions": [
+   "typing_tests/converters.py::check_converter",
+   "typing_tests/converters.py::check_converter.parse"
+  ],
+  "errors": [],
+  "functions": {},
+  "carriers": 0,
+  "base_run_s": 9.9,
+  "note": "no pre-change test reaches the changed functions: no carrier, oracle not run",
+  "subject": "typing: Add `__call__` to the `attrs.Converter` stubs (#1675)"
+ }
+]

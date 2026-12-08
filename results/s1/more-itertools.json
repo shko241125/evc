@@ -1,0 +1,278 @@
+[
+ {
+  "base": "a6df84dc0cc1ba03a7e54f8e6c5a5450b1bfffe5",
+  "head": "4348a0ec0bae76c537765599e2229d6272daabb0",
+  "changed_functions": [
+   "more_itertools/more.py::SequenceView.__getitem__"
+  ],
+  "errors": [],
+  "functions": {
+   "more_itertools/more.py::SequenceView.__getitem__": {
+    "compared": 105,
+    "same": 105,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 8,
+  "base_run_s": 12.4,
+  "head_run_s": 0.6,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Issue 1374: Support slicing for more types, take 2"
+ },
+ {
+  "base": "2fcba76555fe5dec0ccccc6b30e6dda584b288d2",
+  "head": "a59ba81be87f92e6b75067837da1e21d8f5dd15e",
+  "changed_functions": [
+   "more_itertools/more.py::SequenceView.__init__",
+   "more_itertools/more.py::SequenceView.__getitem__"
+  ],
+  "errors": [
+   {
+    "claim": "regress",
+    "test": "tests/test_more.py::SequenceViewTests::test_slicing_deque"
+   },
+   {
+    "claim": "safe",
+    "function": "more_itertools/more.py::SequenceView.__getitem__",
+    "test": "tests/test_more.py::SequenceViewTests::test_slicing_deque",
+    "call": 0,
+    "args": {
+     "self": "SequenceView(deque(['a', 'b', 'c', 'd', 'e', 'f']))",
+     "index": "slice(-7, -7, -6)"
+    },
+    "base": "deque([])",
+    "head": "raises TypeError: sequence index must be integer, not 'slice'",
+    "new_raise": true
+   }
+  ],
+  "functions": {
+   "more_itertools/more.py::SequenceView.__init__": {
+    "compared": 13,
+    "same": 13,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "more_itertools/more.py::SequenceView.__getitem__": {
+    "compared": 106,
+    "same": 105,
+    "changed": 1,
+    "new_raise": 1,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 24,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "tests/test_more.py::SequenceViewTests::test_slicing_deque",
+      "call": 0,
+      "args": {
+       "self": "SequenceView(deque(['a', 'b', 'c', 'd', 'e', 'f']))",
+       "index": "slice(-7, -7, -6)"
+      },
+      "base": "deque([])",
+      "head": "raises TypeError: sequence index must be integer, not 'slice'",
+      "new_raise": true
+     }
+    ]
+   }
+  },
+  "carriers": 11,
+  "base_run_s": 51.3,
+  "head_run_s": 0.6,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Revert \"Issue 1374: Support slicing for more types\""
+ },
+ {
+  "base": "b891e1ff2f13d33dad577a6c99f17044712e6db3",
+  "head": "9b2f584333716a1e3b6b545e82f76ab1568b3094",
+  "changed_functions": [
+   "more_itertools/more.py::SequenceView.__init__",
+   "more_itertools/more.py::SequenceView.__getitem__"
+  ],
+  "errors": [],
+  "functions": {
+   "more_itertools/more.py::SequenceView.__init__": {
+    "compared": 12,
+    "same": 12,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "more_itertools/more.py::SequenceView.__getitem__": {
+    "compared": 105,
+    "same": 105,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 10,
+  "base_run_s": 15.2,
+  "head_run_s": 0.5,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Issue 1374: Support slicing for more types"
+ },
+ {
+  "base": "7807902599b947c941f748a7e3ad624e6bcafc7b",
+  "head": "50c9b147c9e69f3b27b6ab43306f3639da6a681e",
+  "changed_functions": [
+   "more_itertools/recipes.py::random_product"
+  ],
+  "errors": [
+   {
+    "claim": "regress",
+    "test": "tests/test_recipes.py::RandomProductTests::test_invalid_repeat_preserves_input"
+   },
+   {
+    "claim": "regress",
+    "test": "tests/test_recipes.py::RandomProductTests::test_out_of_range_repeat_preserves_input"
+   },
+   {
+    "claim": "regress",
+    "test": "tests/test_recipes.py::RandomProductTests::test_repeat_index_protocol"
+   },
+   {
+    "claim": "regress",
+    "test": "tests/test_recipes.py::RandomProductTests::test_zero_repeat_does_not_open_input"
+   },
+   {
+    "claim": "regress",
+    "test": "tests/test_recipes.py::RandomProductTests::test_zero_repeat_preserves_input"
+   },
+   {
+    "claim": "safe",
+    "function": "more_itertools/recipes.py::random_product",
+    "test": "tests/test_recipes.py::RandomProductTests::test_repeat_index_protocol",
+    "call": 0,
+    "args": {
+     "repeat": "<tests.test_recipes.RandomProductTests.test_repeat_index_protocol.<locals>.Repeat object at 0x?>",
+     "iterables": "([1], [2])"
+    },
+    "base": "(1, 2, 1, 2)",
+    "head": "raises TypeError: '<' not supported between instances of 'Repeat' and 'int'",
+    "new_raise": true
+   },
+   {
+    "claim": "safe",
+    "function": "more_itertools/recipes.py::random_product",
+    "test": "tests/test_recipes.py::RandomProductTests::test_zero_repeat_does_not_open_input",
+    "call": 0,
+    "args": {
+     "repeat": "0",
+     "iterables": "(<tests.test_recipes.RandomProductTests.test_zero_repeat_does_not_open_input.<locals>.Unused object at 0x?>,)"
+    },
+    "base": "()",
+    "head": "raises AssertionError: input must not be opened",
+    "new_raise": true
+   }
+  ],
+  "functions": {
+   "more_itertools/recipes.py::random_product": {
+    "compared": 12,
+    "same": 2,
+    "changed": 10,
+    "new_raise": 2,
+    "drift": 0,
+    "unstable": 22,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "tests/test_recipes.py::RandomProductTests::test_invalid_repeat_preserves_input",
+      "call": 1,
+      "args": {
+       "repeat": "1.5",
+       "iterables": "(<list_iterator object at 0x?>,)"
+      },
+      "base": "raises TypeError: 'float' object cannot be interpreted as an integer",
+      "head": "raises TypeError: can't multiply sequence by non-int of type 'float'",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_recipes.py::RandomProductTests::test_out_of_range_repeat_preserves_input",
+      "call": 0,
+      "args": {
+       "repeat": "9223372036854775808",
+       "iterables": "(<list_iterator object at 0x?>,)"
+      },
+      "base": "raises OverflowError: repeat argument does not fit in a platform index",
+      "head": "raises OverflowError: cannot fit 'int' into an index-sized integer",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_recipes.py::RandomProductTests::test_out_of_range_repeat_preserves_input",
+      "call": 1,
+      "args": {
+       "repeat": "-9223372036854775809",
+       "iterables": "(<list_iterator object at 0x?>,)"
+      },
+      "base": "raises OverflowError: repeat argument does not fit in a platform index",
+      "head": "raises ValueError: repeat argument cannot be negative",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_recipes.py::RandomProductTests::test_repeat_index_protocol",
+      "call": 0,
+      "args": {
+       "repeat": "<tests.test_recipes.RandomProductTests.test_repeat_index_protocol.<locals>.Repeat object at 0x?>",
+       "iterables": "([1], [2])"
+      },
+      "base": "(1, 2, 1, 2)",
+      "head": "raises TypeError: '<' not supported between instances of 'Repeat' and 'int'",
+      "new_raise": true
+     },
+     {
+      "test": "tests/test_recipes.py::RandomProductTests::test_simple_lists",
+      "call": 2,
+      "args": {
+       "repeat": "1",
+       "iterables": "([1, 2, 3], ['a', 'b', 'c'])"
+      },
+      "base": "(1, 'b')",
+      "head": "(3, 'b')",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_recipes.py::RandomProductTests::test_zero_repeat_does_not_open_input",
+      "call": 0,
+      "args": {
+       "repeat": "0",
+       "iterables": "(<tests.test_recipes.RandomProductTests.test_zero_repeat_does_not_open_input.<locals>.Unused object at 0x?>,)"
+      },
+      "base": "()",
+      "head": "raises AssertionError: input must not be opened",
+      "new_raise": true
+     }
+    ]
+   }
+  },
+  "carriers": 7,
+  "base_run_s": 65.0,
+  "head_run_s": 0.6,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "fix: limit random_product changes to negative repeat validation"
+ }
+]

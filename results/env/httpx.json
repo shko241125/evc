@@ -21,7 +21,7 @@
  "group_reqs": 0,
  "req_files": [],
  "install_ok": true,
- "setup_s": 2.3,
+ "setup_s": 1.5,
  "collected": 0,
  "collect_rc": 1,
  "collect_tail": "  return next(self.gen)\n  File \"/var/lib/evcbox/work/repos/httpx/.evc-venv/lib/python3.13/site-packages/_pytest/config/__init__.py\", line 1337, in _catch_configured_warnings\n    apply_warning_filters(config_filters, cmdline_filters)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/evcbox/work/repos/httpx/.evc-venv/lib/python3.13/site-packages/_pytest/config/__init__.py\", line 2489, in apply_warning_filters\n    warnings.warn(\n    ~~~~~~~~~~~~~^\n        f\"Failed to import filter module '{e.name}': {arg}\", PytestConfigWarning\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\npytest.PytestConfigWarning: Failed to import filter module 'trio': ignore: trio.MultiError is deprecated since Trio 0.22.0:trio.TrioDeprecationWarning\n"

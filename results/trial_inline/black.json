@@ -1,0 +1,258 @@
+[
+ {
+  "repo": "black",
+  "sha": "1ffeb279aa37a737e8dd976e1b7f9b09f144821c",
+  "subject": "Remove preview features from the --enable-unstable-feature list without rejecting them (#5818)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 102.43,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 47.99,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 4,
+   "functions": 2,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 50.61,
+   "carriers": 93,
+   "scope": "all",
+   "head_seconds": 47.53,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "black",
+  "sha": "232a97f664ceb1f31981255994ab6d59c808e485",
+  "subject": "wrap_long_dict_values_in_parens: Don't wrap if it introduces another level of splitting (#5817)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 112.35,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 34.2,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 45.42,
+   "carriers": 178,
+   "scope": "selected",
+   "head_seconds": 33.69,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "black",
+  "sha": "5c8f52531051e54d2e8caec19c5cf493f214f30b",
+  "subject": "Preserve CRLF in blackd-format diffs on Windows (#5814)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 47.61,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 0.94,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 45.68,
+   "carriers": 3,
+   "scope": "selected",
+   "head_seconds": 0.56,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/blackd_format/__init__.py",
+    "line": 318,
+    "message": "main: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 3)",
+    "symbol": "main",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "07ea36c2",
+    "fingerprint": "c8f32c2f274d"
+   },
+   {
+    "kind": "unverified",
+    "file": "src/blackd_format/__init__.py",
+    "line": 331,
+    "message": "main: 변경한 줄 331, 332, 333, 336 이(가) 실행되지 않았다",
+    "symbol": "main#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2af0d268",
+    "fingerprint": "bf6c7efb8cb3"
+   }
+  ]
+ },
+ {
+  "repo": "black",
+  "sha": "5b3949565efd22bb9e73c836fff31ffd422e4b2c",
+  "subject": "Report non-table project metadata as a configuration error (#5812)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 55.74,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 5.33,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 46.02,
+   "carriers": 72,
+   "scope": "selected",
+   "head_seconds": 4.61,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/black/files.py",
+    "line": 172,
+    "message": "infer_target_version: 변경한 줄 172 이(가) 실행되지 않았다",
+    "symbol": "infer_target_version#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "7ad80fd8",
+    "fingerprint": "e5fc06a31a4b"
+   }
+  ]
+ },
+ {
+  "repo": "black",
+  "sha": "aca9caea43ac25e4f4ceffcaed763af830a7ab07",
+  "subject": "Don't normalize parens around splittable long string return types in stable (#5805)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 125.56,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 48.04,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 8,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 46.09,
+   "carriers": 222,
+   "scope": "all",
+   "head_seconds": 47.37,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/black/linegen.py",
+    "line": 332,
+    "message": "LineGenerator.visit_funcdef: 변경한 줄 332, 337, 340, 341, 344, 354 이(가) 실행되지 않았다",
+    "symbol": "LineGenerator.visit_funcdef#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "23a48697",
+    "fingerprint": "43acff34afd3"
+   },
+   {
+    "kind": "changed",
+    "file": "src/black/linegen.py",
+    "line": 1109,
+    "message": "should_split_funcdef_with_rhs: 기록된 호출 2903개 중 1개에서 결과가 달라졌다",
+    "symbol": "should_split_funcdef_with_rhs#changed",
+    "detail": [
+     "입력 {'line': 'Line(depth=0, leaves=[Leaf(NAME, \\'def\\'), Leaf(NAME, \\'func\\'), Leaf(LPAR, \\'(\\'), Leaf(NAME, \\'argument\\'), Leaf(COLON, \\':\\'), Leaf(LPAR, \\'\\'), Leaf(STRING, \\'\"VeryLongClassNameWithAwkwardGenericSubtype[int] |\"\\'), Leaf(STRING, \\'\"VeryLongClassNameWithAwkwardGenericSubtype[str]\"\\'), Leaf(RPAR, \\'\\'), Leaf(COMMA, \\',\\'), Leaf(RPAR, \\')\\'), Leaf(RARROW, \\'->\\'), Leaf(LPAR, \\'\\'), Leaf(STRING, \\'\"VeryLongClassNameWithAwkwa...<853 chars>', 'mode': 'Mode(target_versions=set(), line_length=88, string_normalization=True, is_pyi=False, is_ipynb=False, skip_source_first_line=False, magic_trailing_comma=True, python_cell_magics=set(), preview=True, unstable=False, enabled_features=set())'}  기준 True  변경 False"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "766f8b00",
+    "fingerprint": "22c67a219b90"
+   }
+  ]
+ },
+ {
+  "repo": "black",
+  "sha": "526fb76266b487d30350ee50cc1f1c3f73fb2652",
+  "subject": "Keep a comment after a `# fmt: skip` line on its own line before a closing bracket (#5792)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 54.68,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 5.61,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 4,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 44.64,
+   "carriers": 90,
+   "scope": "selected",
+   "head_seconds": 5.2,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ }
+]

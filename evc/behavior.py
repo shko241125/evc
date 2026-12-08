@@ -76,6 +76,28 @@ def cache_dir(root: Path, sha: str) -> Path:
     return root / ".evc" / "cache" / sha[:12]
 
 
+GENERATED_SUFFIXES = (".py", ".pyi", ".so", ".pyd")
+
+
+def generated_files(root: Path, limit: int = 200) -> list[str]:
+    """Git-ignored code files that sit inside tracked directories: a version module the build
+    backend writes (setuptools-scm, hatch-vcs), an extension module compiled in place. HEAD does not
+    contain them, the package does not import without them, so the snapshots borrow them from the
+    working tree. Wholly ignored directories (.venv, build, __pycache__) are not touched."""
+    r = subprocess.run(["git", "--no-optional-locks", "-C", str(root), "ls-files", "-z", "--others", "--ignored",
+                        "--exclude-standard", "--directory"], capture_output=True, text=True, errors="replace")
+    out = []
+    for rel in r.stdout.split("\0"):
+        if not rel or rel.endswith("/") or rel.startswith(".evc/") or not rel.endswith(GENERATED_SUFFIXES):
+            continue
+        f = root / rel
+        if f.is_file() and not f.is_symlink() and f.stat().st_size <= 5_000_000:
+            out.append(rel)
+            if len(out) >= limit:
+                break
+    return out
+
+
 def snapshot_base(root: Path, sha: str) -> Path:
     d = cache_dir(root, sha) / "base"
     if not d.exists():
@@ -85,6 +107,10 @@ def snapshot_base(root: Path, sha: str) -> Path:
         ar = subprocess.Popen(["git", "-C", str(root), "archive", "--format=tar", sha], stdout=subprocess.PIPE)
         subprocess.run(["tar", "-x", "-C", str(tmp)], stdin=ar.stdout, check=True)
         ar.wait()
+        for rel in generated_files(root):
+            if not (tmp / rel).exists():
+                (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(root / rel, tmp / rel)
         tmp.rename(d)
         for old in (root / ".evc" / "cache").iterdir():       # a new HEAD: earlier snapshots are of no use
             if old.is_dir() and old.name != sha[:12]:
@@ -173,6 +199,34 @@ def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: floa
     return dict(calls=dict(calls), outcomes=outcomes, lines=lines, collect_errors=collect_errors, wide=wide,
                 rc=p.returncode, aborted=aborted, s=round(time.time() - t0, 2), truncated=truncated,
                 tail=(out or "")[-600:])
+
+
+def confirm_failures(root: Path, sha: str, head: Path, py: str, flags, failing, budget: float,
+                     selection, first_run_s):
+    """Do the failures of pre-change tests hold up without the recorder? Returns (cleared, in_suite_only).
+
+    1. The failing tests alone, on both versions, with nothing recorded. A test that passes on the
+       changed code now, or fails on the unchanged code too, is cleared.
+    2. Those that pass alone on both versions: the first run's selection again on the changed code,
+       with nothing recorded, if that fits the budget. A test that fails again fails because of what
+       runs before it, and that is the change's doing: it is not cleared (in_suite_only).
+
+    What is cleared changed its result with the order of tests, with timing, with a leftover thread,
+    or because recording arguments (repr) touched the program. None of that is evidence against the
+    change, so none of it may block."""
+    sel = sorted(failing) if len(failing) <= 300 else sorted({t.split("::")[0] for t in failing})
+    hc = run_trace(head, py, flags, [], sel, "hc", budget)
+    run = _fresh_copy(snapshot_base(root, sha), cache_dir(root, sha) / "base-run")
+    bc = run_trace(run, py, flags, [], sel, "bc", budget)
+    shutil.rmtree(run, ignore_errors=True)
+    passes_alone = {t for t in failing if hc["outcomes"].get(t) == "passed" and bc["outcomes"].get(t) != "failed"}
+    cleared = passes_alone | {t for t in failing if bc["outcomes"].get(t) == "failed"}
+    in_suite_only = set()
+    if passes_alone and first_run_s is not None and first_run_s <= budget:
+        hs = run_trace(head, py, flags, [], selection, "hs", budget)
+        if not hs["truncated"] and not hs["aborted"]:
+            in_suite_only = {t for t in passes_alone if hs["outcomes"].get(t) == "failed"}
+    return cleared - in_suite_only, in_suite_only
 
 
 def _out(r):

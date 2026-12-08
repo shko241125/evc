@@ -1,0 +1,377 @@
+[
+ {
+  "repo": "mitmproxy",
+  "sha": "b296f60a2c0c99a6e9be18798a185ec3920e7b42",
+  "subject": "Validate mitmweb flow filters on the backend (#8331)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 52.34,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 25.81,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 7,
+   "functions": 2,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 23.98,
+   "carriers": 2,
+   "scope": "all",
+   "head_seconds": 25.19,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/tools/web/app.py",
+    "line": 377,
+    "message": "FilterDescription.get: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "FilterDescription.get",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "3c06e4fc",
+    "fingerprint": "3f0435bdb392"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/tools/web/app.py",
+    "line": 508,
+    "message": "ClientConnection.on_message: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 5)",
+    "symbol": "ClientConnection.on_message",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "c18fc862",
+    "fingerprint": "ee9408fb1c32"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/tools/web/app.py",
+    "line": 518,
+    "message": "ClientConnection.on_message: 변경한 줄 518 이(가) 실행되지 않았다",
+    "symbol": "ClientConnection.on_message#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f4586e59",
+    "fingerprint": "8317f3022a36"
+   }
+  ]
+ },
+ {
+  "repo": "mitmproxy",
+  "sha": "046618526875cad96d23043bef78b3ffd422b033",
+  "subject": "Update to aioquic 1.9.0 (#8642)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 78.95,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 25.81,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 6,
+   "functions": 18,
+   "compared": 2,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 35.99,
+   "carriers": 40,
+   "scope": "all",
+   "head_seconds": 25.06,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 55,
+    "message": "변경 전 테스트 1개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: test_fail_without_header. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "MockQuic.__init__#tests",
+    "detail": [
+     "test/mitmproxy/proxy/layers/http/test_http3.py::test_fail_without_header"
+    ],
+    "related": [
+     {
+      "file": "test/mitmproxy/proxy/layers/http/test_http3.py",
+      "line": 392,
+      "message": "입력을 운반한 테스트 test_fail_without_header"
+     }
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "c7b10458",
+    "fingerprint": "6efa1f246f64"
+   },
+   {
+    "kind": "changed",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 63,
+    "message": "Http3Connection._handle_event: 기록된 호출 313개 중 38개에서 결과가 달라졌다",
+    "symbol": "Http3Connection._handle_event#changed",
+    "detail": [
+     "입력 {'self': 'Http3Server()', 'event': \"QuicStreamDataReceived(client on 0, [end_stream] b'\\\\x01.\\\\x00\\\\x00\\\\xd7P\\\\x90/\\\\x91\\\\xd3]\\\\x05^\\\\x93&\\\\x9a\\\\xec?\\\\x9fK\\\\x9e\\\\xc9\\\\xbf\\\\xd1Q\\\\x84a%B\\\\x7f/\\\\x00\\\\xf2\\\\xb5\\\\x85\\\\xediP\\\\x9f\\\\x88\\\\xe9j\\\\x139G!lG')\"}  기준 raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'  변경 gen-done yields=['Receive(RequestHeaders(stream_id=0, request=Request(GET example.mitmproxy.org:443/test), end_stream=True, replay_flow=None))', 'Receive(RequestEndOfMessage(stream_id=0))', \"SendQuicStreamData(client on 11, b'')\"]",
+     "입력 {'self': 'Http3Server()', 'event': \"QuicStreamDataReceived(client on 0, [end_stream] b'\\\\x01\\\\x0e\\\\x00\\\\x00\\\\xcf\\\\xc1P\\\\x88/\\\\x91\\\\xd3]\\\\x05\\\\\\\\\\\\x87\\\\xa7')\"}  기준 raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'  변경 gen-done yields=[\"SendQuicStreamData(client on 11, b'')\", \"CloseQuicConnection({'connection': Client({'id': '…29905d', 'address': None, 'peername': ('client', 1234), 'sockname': ('127.0.0.1', 8080), 'state': <ConnectionState.OPEN: 3>, 'transport_protocol': 'u...<429 chars>\"]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "83205d49",
+    "fingerprint": "ddba74e1e724"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 85,
+    "message": "Http3Connection._handle_event: 변경한 줄 85, 86, 91, 92 이(가) 실행되지 않았다",
+    "symbol": "Http3Connection._handle_event#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f18cb44c",
+    "fingerprint": "5300bae31e00"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 256,
+    "message": "Http3Connection.fail_unencodable_stream: 실행은 됐지만 어느 테스트의 호출인지 가릴 수 없어 비교하지 못했다",
+    "symbol": "Http3Connection.fail_unencodable_stream",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "46a76ef6",
+    "fingerprint": "e89730a4e398"
+   },
+   {
+    "kind": "changed",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 347,
+    "message": "Http3Client._handle_event: 기록된 호출 40개 중 5개에서 결과가 달라졌다",
+    "symbol": "Http3Client._handle_event#changed",
+    "detail": [
+     "입력 {'self': 'Http3Client()', 'event': 'RequestHeaders(stream_id=1, request=Request(GET example.com:80/), end_stream=True, replay_flow=None)'}  기준 raises AttributeError: 'MockQuic' object has no attribute 'is_closing'  변경 gen-done yields=[\"SendQuicStreamData(server on 6, b'')\", \"SendQuicStreamData(server on 0, [end_stream] b'\\\\x01\\\\x06\\\\x00\\\\x00\\\\xd1\\\\xd6\\\\xc1\\\\xc4')\"]",
+     "입력 {'self': 'Http3Client()', 'event': 'RequestEndOfMessage(stream_id=1)'}  기준 raises AttributeError: 'MockQuic' object has no attribute 'is_closing'  변경 gen-done yields=[\"Log('Received RequestEndOfMessage(stream_id=0) unexpectedly: Cannot send data before the headers', info)\"]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "2e109780",
+    "fingerprint": "73eda9b44d06"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 55,
+    "message": "MockQuic.__init__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 41)",
+    "symbol": "MockQuic.__init__",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f7ed9553",
+    "fingerprint": "b76a12e5b8b9"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 72,
+    "message": "MockQuic.close: 실행은 됐지만 어느 테스트의 호출인지 가릴 수 없어 비교하지 못했다",
+    "symbol": "MockQuic.close",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "74b65950",
+    "fingerprint": "daca3aadf678"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 87,
+    "message": "MockQuic.get_next_available_stream_id: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 128)",
+    "symbol": "MockQuic.get_next_available_stream_id",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fef9d808",
+    "fingerprint": "156fb8db8d5f"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 94,
+    "message": "MockQuic.reset_stream: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+    "symbol": "MockQuic.reset_stream",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "373e4daa",
+    "fingerprint": "4f2a27055cc2"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 98,
+    "message": "MockQuic.send_stream_data: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 205)",
+    "symbol": "MockQuic.send_stream_data",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2fffe398",
+    "fingerprint": "9de2e09a03ac"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 140,
+    "message": "LayeredH3Connection.__init__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 41)",
+    "symbol": "LayeredH3Connection.__init__",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "dab349e9",
+    "fingerprint": "3538782833c7"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 158,
+    "message": "LayeredH3Connection._closed: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 266, 불안정한 호출 0)",
+    "symbol": "LayeredH3Connection._closed",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "78714329",
+    "fingerprint": "9a8c9c8d547f"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 200,
+    "message": "LayeredH3Connection.handle_stream_event: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 266, 불안정한 호출 0)",
+    "symbol": "LayeredH3Connection.handle_stream_event",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d391ea8c",
+    "fingerprint": "08d6989a8e19"
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 219,
+    "message": "LayeredH3Connection.handle_stream_event: 변경한 줄 219 이(가) 실행되지 않았다",
+    "symbol": "LayeredH3Connection.handle_stream_event#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "31429ba0",
+    "fingerprint": "22dcb663b075"
+   }
+  ]
+ },
+ {
+  "repo": "mitmproxy",
+  "sha": "423328435b6a1e300badc17d3ec81837335d5d9e",
+  "subject": "Show the traceback when client replay crashes (#8614)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 44.36,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.36,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 36.81,
+   "carriers": 9,
+   "scope": "selected",
+   "head_seconds": 2.78,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/addons/clientplayback.py",
+    "line": 116,
+    "message": "ReplayHandler.log: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 22)",
+    "symbol": "ReplayHandler.log",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "9d311fbe",
+    "fingerprint": "db1594bdf31f"
+   }
+  ]
+ },
+ {
+  "repo": "mitmproxy",
+  "sha": "0c08a9b7035cefbc962ed1f0bb079e465d64cf9f",
+  "subject": "Skip addons that don't implement an event in trigger_event (#8577)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 72.73,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 16.53,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 37.81,
+   "carriers": 59,
+   "scope": "selected",
+   "head_seconds": 15.88,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ }
+]

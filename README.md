@@ -19,7 +19,7 @@ unverified src/cart/report.py:14  export_csv: 변경 전 테스트가 이 함수
 
 ## 상태
 
-최소 PoC다. 자동 테스트, 실제 저장소의 커밋 재생, 실제 VS Code 서버 화면으로 확인했다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서는 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
+최소 PoC다. 네 번 개정했다([CHANGELOG.md](CHANGELOG.md)). 자동 테스트(Python 41개, 확장 13개), 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. 측정 결과는 [docs/RESULTS.md](docs/RESULTS.md)에, 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서는 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
 
 ## 빨리 써 보기
 
@@ -58,7 +58,7 @@ python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.3.0.vsix
 | `evc0/` | 0단계 측정 장치. 실제 저장소 20개에서 가설을 잰 스파이크 |
 | `results/` | 측정 결과 원본 |
 | `microvm/` | 남의 코드를 격리 실행하는 microVM 이미지 빌드, 네트워크 스크립트 |
-| `docs/` | 동작 명세(`SPEC.md`), 구현 계획서 v1(증거 컴파일러)과 v2(인라인 MVP) |
+| `docs/` | 동작 명세(`SPEC.md`), 측정 결과(`RESULTS.md`), 구현 계획서 v1(증거 컴파일러)과 v2(인라인 MVP) |
 | [GUIDE.md](GUIDE.md) | 사용법, 2주 평가 방법, microVM 학습 안내 |
 
 ## 요구 사항

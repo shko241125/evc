@@ -238,3 +238,77 @@ def test_renaming_a_test_file_is_not_deleting_its_tests(make):
     d = make({"calc.py": CALC, "tests/test_calc.py": TEST_CALC})
     git(d, "mv", "tests/test_calc.py", "tests/test_calc_basic.py")
     assert "integrity" not in kinds(engine.check(d))
+
+
+# --- found by replaying real commits (CHANGELOG, 0.3.1) -------------------------------------------
+
+def test_a_failure_that_does_not_reproduce_does_not_block(make, tmp_path):
+    """celery: a test whose teardown fails now and then failed in the changed run only."""
+    counter = tmp_path / "runs"
+    d = make({"calc.py": "RATE = 2\n\n\n" + CALC, "test_calc.py": TEST_CALC + f'''
+
+def test_moody():
+    from pathlib import Path
+    p = Path({str(counter)!r})
+    n = int(p.read_text()) + 1 if p.exists() else 1
+    p.write_text(str(n))
+    assert n != 2          # fails on the second run of the suite, whatever the code is
+'''})
+    write(d, {"calc.py": "RATE = 3\n\n\n" + CALC.replace("return a * b", "return b * a")})
+    r = engine.check(d)
+    assert r["stats"]["scope"] == "all" and r["stats"]["unsteady_tests"] == 1
+    assert "regress" not in kinds(r)
+    assert any(x.symbol == "<unsteady>" for x in r["_diags"])
+
+
+def test_a_failure_that_reproduces_still_blocks(make):
+    d = make({"calc.py": "RATE = 2\n\n\n" + CALC, "test_calc.py": TEST_CALC})
+    write(d, {"calc.py": "RATE = 3\n\n\n" + CALC.replace("return a * b", "return a + b")})
+    r = engine.check(d)
+    assert "regress" in kinds(r) and "unsteady_tests" not in r["stats"]
+
+
+def test_generated_files_the_package_needs_are_borrowed_from_the_working_tree(make):
+    """pipx: src/pipx/version.py is written by the build backend and ignored by git."""
+    d = make({".gitignore": "pkg/_version.py\n", "pkg/__init__.py": "from ._version import version\n",
+              "pkg/calc.py": CALC, "test_calc.py": TEST_CALC.replace("from calc", "from pkg.calc")})
+    write(d, {"pkg/_version.py": "version = '1.0'\n",
+              "pkg/calc.py": CALC.replace("return a * b", "return a + b")})
+    r = engine.check(d)
+    assert r["stats"]["behavior"] == "ran" and "regress" in kinds(r)
+
+
+def test_a_failure_that_depends_on_test_order_still_blocks(make):
+    """Passes alone, fails after test_add on the changed code, every time: that is the change."""
+    d = make({"calc.py": CALC, "test_calc.py": TEST_CALC})
+    write(d, {"calc.py": "_calls = []\n\n\n" + CALC.replace("    return a + b", "    _calls.append(1)\n    return a + b")
+              .replace("return a * b", "return a * b if not _calls else 0")})
+    r = engine.check(d)
+    assert [x.kind for x in blocks(r)] == ["regress"]
+    assert any("단독으로 실행하면 통과" in line for x in blocks(r) for line in x.detail)
+
+
+def test_a_failure_the_recorder_itself_causes_does_not_block(make):
+    """flask: recording the arguments of a function (repr) touched the request object."""
+    src = "def handle(req):\n    return req.n\n"
+    test = '''from app import handle
+
+
+class Req:
+    def __init__(self):
+        self.n, self.seen = 1, 0
+
+    def __repr__(self):
+        self.seen += 1
+        return "Req"
+
+
+def test_handle():
+    r = Req()
+    assert handle(r) == 1
+    assert r.seen <= 1          # tolerates one look, not two
+'''
+    d = make({"app.py": src, "test_app.py": test})
+    write(d, {"app.py": "def peek(req):\n    return req.n\n\n\ndef handle(req):\n    return peek(req)\n"})
+    r = engine.check(d)
+    assert not blocks(r) and r["stats"]["unsteady_tests"] == 1

@@ -27,7 +27,7 @@ saleor          service  FAIL        0/67 = 0%       0/30 = 0%       0/67 = 0%  
 V2 wall time per executed commit: median 52 s, max 111 s, n=77
 
 == seeded faults (library stratum) ==
-attrs            functions 4  mutants 29  killed by tests 28  survived 1  of those surfaced by S1 0
+attrs            functions 4  mutants 29  killed by tests 29  survived 0  of those surfaced by S1 0
 click            functions 4  mutants 23  killed by tests 17  survived 6  of those surfaced by S1 1
 marshmallow      functions 3  mutants 21  killed by tests 20  survived 1  of those surfaced by S1 0
 more-itertools   functions 4  mutants 17  killed by tests 17  survived 0  of those surfaced by S1 0
@@ -35,10 +35,10 @@ packaging        functions 4  mutants 24  killed by tests 24  survived 0  of tho
 pluggy           functions 2  mutants 4  killed by tests 2  survived 2  of those surfaced by S1 0
 requests         functions 4  mutants 19  killed by tests 13  survived 6  of those surfaced by S1 5
 rich             functions 4  mutants 32  killed by tests 26  survived 6  of those surfaced by S1 0
--- total: {'mutants': 169, 'killed': 147, 'survived': 22, 'surv_surfaced': 6, 'surv_new_raise': 0}
+-- total: {'mutants': 169, 'killed': 148, 'survived': 21, 'surv_surfaced': 6, 'surv_new_raise': 0}
 
 == S1 on real commits ==
-{'commits': 48, 'changed_functions': 831, 'functions_compared': 78, 'functions_with_change': 20, 'new_functions': 31, 'error_regress': 11, 'error_safe': 3}
+{'commits': 48, 'changed_functions': 831, 'functions_compared': 300, 'functions_with_change': 22, 'new_functions': 31, 'error_regress': 11, 'error_safe': 3}
    celery 90d8e013a9 regress t/unit/backends/test_redis.py::test_RedisResultConsumer::test_pubsub_operations_hold_pubsub_lock | Read the Redis result consumer's replies when send
    datasette 3eeecaa98f regress tests/test_api.py::test_no_files_uses_memory_database | Database metadata on the homepage (#3190)
    datasette 3eeecaa98f regress tests/test_homepage.py::test_homepage_json | Database metadata on the homepage (#3190)

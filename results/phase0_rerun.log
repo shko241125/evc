@@ -1,0 +1,115 @@
+13:56:44 click env ok collected 33653
+13:56:4413:56:44 requests env ok collected  attrs env ok collected635
+ 1432
+13:56:52 click s1 34e513b4 errors: 0 changed fns: 0
+13:56:54 attrs s1 5079a77d errors: 0 changed fns: 0
+13:57:00 click s1 88477208 errors: 0 changed fns: 0
+13:57:10 click s1 a2b9b2f2 errors: 0 changed fns: 0
+13:57:21 click s1 7996a89c errors: 0 changed fns: 2
+13:57:24 attrs mutants define killed 8 / 8
+13:57:33 click mutants version_option killed 3 / 8
+13:57:35 click mutants split_arg_string killed 1 / 2
+13:57:45 attrs mutants astuple killed 8 / 8
+13:57:52 attrs mutants validate killed 5 / 5
+13:58:13 requests mutants address_in_network killed 4 / 4
+13:58:14 attrs mutants asdict killed 8 / 8
+13:58:14 attrs done
+13:58:14 more-itertools env ok collected 776
+13:58:28 more-itertools s1 4348a0ec errors: 0 changed fns: 0
+13:59:14 click mutants confirm killed 8 / 8
+13:59:20 more-itertools s1 a59ba81b errors: 2 changed fns: 1
+13:59:26 click mutants resolve_color_default killed 5 / 5
+13:59:26 click done
+13:59:26 packaging env ok collected 64657
+13:59:37 more-itertools s1 9b2f5843 errors: 0 changed fns: 0
+14:00:11 packaging s1 17517100 errors: 0 changed fns: 0
+14:00:43 more-itertools s1 50c9b147 errors: 7 changed fns: 1
+14:00:57 packaging s1 1eb66ee0 errors: 0 changed fns: 1
+14:01:41 packaging s1 56402fd8 errors: 0 changed fns: 0
+14:02:33 more-itertools mutants rstrip killed 1 / 1
+14:02:35 more-itertools mutants repeat_last killed 1 / 1
+14:02:38 packaging s1 efc0071b errors: 0 changed fns: 7
+14:02:46 more-itertools mutants running_median killed 7 / 7
+14:03:01 more-itertools mutants interleave_evenly killed 8 / 8
+14:03:01 more-itertools done
+14:03:01 rich env ok collected 981
+14:03:35 packaging mutants platform_tags killed 8 / 8
+14:03:40 rich s1 364ce24a errors: 0 changed fns: 2
+14:03:46 packaging mutants parse_sdist_filename killed 6 / 6
+14:03:57 rich s1 b502fbdd errors: 0 changed fns: 0
+14:04:05 rich s1 bde311ee errors: 0 changed fns: 0
+14:04:06 packaging mutants parse_email killed 8 / 8
+14:04:11 packaging mutants create_compatible_tags_selector killed 2 / 2
+14:04:11 packaging done
+14:04:11 marshmallow env ok collected 1195
+14:04:16 marshmallow s1 b4bdecd4 errors: 0 changed fns: 0
+14:04:18 rich s1 69536ecb errors: 0 changed fns: 0
+14:04:33 rich mutants chop_cells killed 8 / 8
+14:04:37 requests mutants to_key_val_list killed 4 / 4
+14:04:39 marshmallow mutants merge_errors killed 8 / 8
+14:04:46 marshmallow mutants set_hook killed 4 / 5
+14:04:48 requests mutants info killed 3 / 6
+14:04:57 marshmallow mutants register killed 8 / 8
+14:04:57 marshmallow done
+14:04:57 pluggy env ok collected 229
+14:04:58 requests mutants stream_decode_response_unicode killed 2 / 5
+14:04:58 requests done
+14:04:58 httpie env ok collected 1028
+14:05:00 pluggy s1 ae49d274 errors: 0 changed fns: 0
+14:05:03 pluggy s1 773d8282 errors: 0 changed fns: 0
+14:05:08 pluggy mutants varnames killed 2 / 8
+14:05:12 pluggy mutants run_old_style_hookwrapper killed 0 / 3
+14:05:12 pluggy done
+14:05:15 mkdocs env FAILED collected 0
+14:05:15 cookiecutter env ok collected 383
+14:05:15 cookiecutter done
+14:05:15 pre-commit env ok collected 824
+14:07:40 rich mutants ratio_reduce killed 6 / 8
+14:07:52 rich mutants ratio_distribute killed 6 / 8
+14:07:58 rich mutants make_test_card killed 6 / 8
+14:07:58 rich done
+14:07:58 black env ok collected 249
+14:08:00 black s1 1ffeb279 errors: 0 changed fns: 0
+14:08:01 black s1 232a97f6 errors: 0 changed fns: 0
+14:08:03 black s1 5c8f5253 errors: 0 changed fns: 0
+14:08:04 black s1 5b394956 errors: 0 changed fns: 0
+14:08:04 black done
+14:08:04 pipx env ok collected 3435
+14:08:09 httpie s1 2ef4a57d errors: 0 changed fns: 0
+14:11:06 pipx s1 6e9c27e5 errors: 0 changed fns: 0
+14:11:23 httpie s1 ff742581 errors: 0 changed fns: 0
+14:14:07 pipx s1 04ee7754 errors: 0 changed fns: 0
+14:14:16 pre-commit s1 860d07d1 errors: 0 changed fns: 0
+14:14:16 pre-commit done
+14:14:17 flask env ok collected 494
+14:14:22 flask s1 bfc8f983 errors: 0 changed fns: 0
+14:14:30 httpie s1 fd30c4ef errors: 0 changed fns: 0
+14:14:30 httpie done
+14:14:30 flask s1 f2ef7a55 errors: 1 changed fns: 1
+14:14:32 httpx env FAILED collected 0
+14:14:32 datasette env ok collected 5143
+14:14:38 flask s1 7689f984 errors: 0 changed fns: 0
+14:14:41 flask s1 89992954 errors: 0 changed fns: 0
+14:14:41 flask done
+14:14:41 celery env ok collected 6015
+14:17:09 pipx s1 79c33b1b errors: 0 changed fns: 0
+14:18:10 datasette s1 3eeecaa9 errors: 2 changed fns: 1
+14:18:26 celery s1 88615b3f errors: 0 changed fns: 1
+14:20:14 pipx s1 f05f89e3 errors: 0 changed fns: 0
+14:20:14 pipx done
+14:20:14 saleor env FAILED collected 0
+14:20:14 mitmproxy env ok collected 2056
+14:20:44 mitmproxy s1 b296f60a errors: 0 changed fns: 0
+14:21:41 mitmproxy s1 04661852 errors: 1 changed fns: 4
+14:22:15 datasette s1 60476d51 errors: 0 changed fns: 0
+14:22:21 mitmproxy s1 42332843 errors: 0 changed fns: 0
+14:22:55 celery s1 d3548df3 errors: 0 changed fns: 0
+14:23:31 mitmproxy s1 0c08a9b7 errors: 0 changed fns: 0
+14:23:31 mitmproxy done
+14:26:17 datasette s1 a384ab42 errors: 0 changed fns: 1
+14:27:31 celery s1 e9239d3d errors: 0 changed fns: 0
+14:30:21 datasette s1 69d63cdb errors: 0 changed fns: 0
+14:30:21 datasette done
+14:31:04 celery s1 90d8e013 errors: 1 changed fns: 0
+14:31:04 celery done
+14:31:04 all done in 34.3 min

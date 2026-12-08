@@ -1,0 +1,296 @@
+[
+ {
+  "repo": "packaging",
+  "sha": "17517100c95af0ffb8ad304c1cca77258c35c29b",
+  "subject": "fix: recognize iPadOS in platform_tags() (#1610)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 37.27,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.41,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 34.99,
+   "carriers": 30,
+   "scope": "selected",
+   "head_seconds": 0.9,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "packaging",
+  "sha": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+  "subject": "Reject backslashes in marker values (#1403)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 72.48,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 36.08,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 35.38,
+   "carriers": 6447,
+   "scope": "all",
+   "head_seconds": 35.39,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "src/packaging/_parser.py",
+    "line": 482,
+    "message": "변경 전 테스트 2개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"C:\\\\\\\\Program Files\\\\\\\\Python\"], TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\\\\\\\b\"]. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "process_python_str#tests",
+    "detail": [
+     "tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"C:\\\\\\\\Program Files\\\\\\\\Python\"]",
+     "tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\\\\\\\b\"]"
+    ],
+    "related": [
+     {
+      "file": "tests/test_markers.py",
+      "line": 149,
+      "message": "입력을 운반한 테스트 TestNode.test_process_python_str_uses_literal_eval_for_complex_string"
+     },
+     {
+      "file": "tests/test_markers.py",
+      "line": 149,
+      "message": "입력을 운반한 테스트 TestNode.test_process_python_str_uses_literal_eval_for_complex_string"
+     }
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "f67de8a0",
+    "fingerprint": "795b268db8d1"
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_parser.py",
+    "line": 482,
+    "message": "process_python_str: 기록된 호출 18634개 중 7개에서 결과가 달라졌다",
+    "symbol": "process_python_str#changed",
+    "detail": [
+     "입력 {'python_str': '\\'\"a\\\\\\\\\\\\\\\\b\"\\''}  기준 <Value('decoded')>  변경 raises ValueError: Backslashes are not allowed in marker values",
+     "입력 {'python_str': '\\'\"C:\\\\\\\\\\\\\\\\Program Files\\\\\\\\\\\\\\\\Python\"\\''}  기준 <Value('decoded')>  변경 raises ValueError: Backslashes are not allowed in marker values"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "5b73a386",
+    "fingerprint": "2776f2cbcca2"
+   }
+  ]
+ },
+ {
+  "repo": "packaging",
+  "sha": "56402fd893884645375adffedd54a765779f4040",
+  "subject": "perf(specifiers): avoid canonicalize_version in Specifier (#1571)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 71.37,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 37.34,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 1,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 36.33,
+   "carriers": 2900,
+   "scope": "all",
+   "head_seconds": 36.83,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "packaging",
+  "sha": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+  "subject": "perf(ranges): use binary search for version filtering and membership checks (#1568)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 82.01,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 41.14,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 35,
+   "compared": 25,
+   "unchanged": 18,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 38.55,
+   "carriers": 8748,
+   "scope": "all",
+   "head_seconds": 39.28,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 136,
+    "message": "BoundaryVersion.__hash__: 기록된 호출 59개 중 59개에서 결과가 달라졌다",
+    "symbol": "BoundaryVersion.__hash__#changed",
+    "detail": [
+     "입력 {'self': \"BoundaryVersion(<Version('1.0a1')>, AFTER_POSTS)\"}  기준 8600945710299817160  변경 2176533935786813723",
+     "입력 {'self': \"BoundaryVersion(<Version('1.0a1')>, AFTER_POSTS)\"}  기준 8600945710299817160  변경 2176533935786813723"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "6cd01b76",
+    "fingerprint": "3e16209433e0"
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 658,
+    "message": "wildcard_ranges: 기록된 호출 494개 중 494개에서 결과가 달라졌다",
+    "symbol": "wildcard_ranges#changed",
+    "detail": [
+     "입력 {'op': \"'=='\", 'base': \"<Version('3.12')>\"}  기준 [(<LowerBound [<Version('3.12.dev0')>>, <UpperBound <Version('3.13.dev0')>)>)]  변경 ((<LowerBound [<Version('3.12.dev0')>>, <UpperBound <Version('3.13.dev0')>)>),)",
+     "입력 {'op': \"'=='\", 'base': \"<Version('3.14')>\"}  기준 [(<LowerBound [<Version('3.14.dev0')>>, <UpperBound <Version('3.15.dev0')>)>)]  변경 ((<LowerBound [<Version('3.14.dev0')>>, <UpperBound <Version('3.15.dev0')>)>),)"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "a2407b85",
+    "fingerprint": "39bd96340513"
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 674,
+    "message": "standard_ranges: 기록된 호출 2929개 중 2929개에서 결과가 달라졌다",
+    "symbol": "standard_ranges#changed",
+    "detail": [
+     "입력 {'op': \"'~='\", 'version': \"<Version('2.7.0')>\", 'has_local': 'False'}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)",
+     "입력 {'op': \"'~='\", 'version': \"<Version('2.7.0')>\", 'has_local': 'False'}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "e550aa50",
+    "fingerprint": "4b29e1e68713"
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 744,
+    "message": "bounds_for_spec: 기록된 호출 3358개 중 3358개에서 결과가 달라졌다",
+    "symbol": "bounds_for_spec#changed",
+    "detail": [
+     "입력 {'op': \"'~='\", 'version_str': \"'2.7.0'\", 'version': \"<Version('2.7.0')>\"}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)",
+     "입력 {'op': \"'~='\", 'version_str': \"'2.7.0'\", 'version': \"<Version('2.7.0')>\"}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "781311e0",
+    "fingerprint": "e37df87040bc"
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 759,
+    "message": "intersect_specifier_bounds: 기록된 호출 956개 중 956개에서 결과가 달라졌다",
+    "symbol": "intersect_specifier_bounds#changed",
+    "detail": [
+     "입력 {'per_specifier_ranges': '<generator object SpecifierSet._get_ranges.<locals>.<genexpr> at 0x?>'}  기준 []  변경 <repr failed: TypeError>",
+     "입력 {'per_specifier_ranges': '<generator object SpecifierSet._get_ranges.<locals>.<genexpr> at 0x?>'}  기준 [(<LowerBound [<Version('1.0')>>, <UpperBound None)>)]  변경 ((<LowerBound [<Version('1.0')>>, <UpperBound <Version('2.0.dev0')>)>),)"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "e9592da8",
+    "fingerprint": "8a91e438cda6"
+   },
+   {
+    "kind": "unverified",
+    "file": "src/packaging/ranges.py",
+    "line": 1944,
+    "message": "VersionRange._filter_with_admission: 변경한 줄 1944 이(가) 실행되지 않았다",
+    "symbol": "VersionRange._filter_with_admission#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "dc8cf1d7",
+    "fingerprint": "cb8c6cafe29a"
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/specifiers.py",
+    "line": 487,
+    "message": "Specifier._to_ranges: 기록된 호출 1608개 중 1598개에서 결과가 달라졌다",
+    "symbol": "Specifier._to_ranges#changed",
+    "detail": [
+     "입력 {'self': \"<Specifier('~=2.7.0')>\"}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)",
+     "입력 {'self': \"<Specifier('~=2.7.0')>\"}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "6de7face",
+    "fingerprint": "c548a74c9760"
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/specifiers.py",
+    "line": 1157,
+    "message": "SpecifierSet._get_ranges: 기록된 호출 2474개 중 2463개에서 결과가 달라졌다",
+    "symbol": "SpecifierSet._get_ranges#changed",
+    "detail": [
+     "입력 {'self': \"<SpecifierSet('==3.12.*')>\"}  기준 [(<LowerBound [<Version('3.12.dev0')>>, <UpperBound <Version('3.13.dev0')>)>)]  변경 ((<LowerBound [<Version('3.12.dev0')>>, <UpperBound <Version('3.13.dev0')>)>),)",
+     "입력 {'self': \"<SpecifierSet('==3.14.*')>\"}  기준 [(<LowerBound [<Version('3.14.dev0')>>, <UpperBound <Version('3.15.dev0')>)>)]  변경 ((<LowerBound [<Version('3.14.dev0')>>, <UpperBound <Version('3.15.dev0')>)>),)"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "b28155f7",
+    "fingerprint": "5f1cd8b6871c"
+   }
+  ]
+ }
+]

@@ -1,0 +1,351 @@
+[
+ {
+  "repo": "datasette",
+  "sha": "3eeecaa98f9bc016dc0eaae2e47b85e02bc01dea",
+  "subject": "Database metadata on the homepage (#3190)",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 134.07,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 62.48,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 10,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 61.99,
+   "carriers": 21,
+   "scope": "all",
+   "head_seconds": 61.87,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "datasette/homepage.py",
+    "line": 81,
+    "message": "변경 전 테스트 1개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: test_no_files_uses_memory_database. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "build_catalog#tests",
+    "detail": [
+     "tests/test_api.py::test_no_files_uses_memory_database"
+    ],
+    "related": [
+     {
+      "file": "tests/test_api.py",
+      "line": 239,
+      "message": "입력을 운반한 테스트 test_no_files_uses_memory_database"
+     }
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "f4981aac",
+    "fingerprint": "8fdfe279c4ed"
+   },
+   {
+    "kind": "note",
+    "file": "datasette/homepage.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "4c46254d",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "note",
+    "file": "datasette/homepage.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2451ed66",
+    "fingerprint": "50c0d6a7e4b8"
+   },
+   {
+    "kind": "changed",
+    "file": "datasette/homepage.py",
+    "line": 81,
+    "message": "build_catalog: 기록된 호출 1개 중 1개에서 결과가 달라졌다",
+    "symbol": "build_catalog#changed",
+    "detail": [
+     "입력 {'datasette': '<Datasette _background_tasks=<datasette.background_tasks.BackgroundTaskSupervisor object at 0x?>, _closed=False, _column_types={\\'url\\': <class \\'datasette.default_column_types.UrlColumnType\\'>, \\'email\\': <class ...<268 chars>, _internal_database=<Database: __INTERNAL__ (mutable, temp_disk, size=4096)>, _jinja_env=<jinja2.environment.Environment object at 0x?>, _last_request=<asgi.Request method=\"GET\" ...<1001 chars>', 'actor': \"{'id': 'root'}\", 'q': \"''\", 'database': 'None', 'page': '1', 'page_size': '30'}  기준 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']  변경 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "7ce17db4",
+    "fingerprint": "febe54b88955"
+   }
+  ]
+ },
+ {
+  "repo": "datasette",
+  "sha": "60476d51a17851bfa99e8509f50b5def98d721fc",
+  "subject": "Remember only the 100 most recently finished background tasks",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 125.75,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 62.61,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 4,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 62.31,
+   "carriers": 592,
+   "scope": "all",
+   "head_seconds": 62.04,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "datasette/background_tasks.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "8a6a0021",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "note",
+    "file": "datasette/background_tasks.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d3b1f5a3",
+    "fingerprint": "50c0d6a7e4b8"
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/background_tasks.py",
+    "line": 222,
+    "message": "BackgroundTaskSupervisor.tasks: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 5, 불안정한 호출 0)",
+    "symbol": "BackgroundTaskSupervisor.tasks",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "b39c204f",
+    "fingerprint": "fc37ae340047"
+   }
+  ]
+ },
+ {
+  "repo": "datasette",
+  "sha": "a384ab42674dd74e335dc3761822120195f4b7b3",
+  "subject": "Forced schema refresh waits for a refresh that is in progress",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 154.56,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 44.51,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 62.41,
+   "carriers": 570,
+   "scope": "selected",
+   "head_seconds": 43.9,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "datasette/app.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "183deaa7",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "changed",
+    "file": "datasette/app.py",
+    "line": 799,
+    "message": "Datasette.refresh_schemas: 기록된 호출 512개 중 5개에서 결과가 달라졌다",
+    "symbol": "Datasette.refresh_schemas#changed",
+    "detail": [
+     "입력 {'self': \"<Datasette _background_tasks=<datasette.background_tasks.BackgroundTaskSupervisor object at 0x?>, _closed=False, _column_types={'url': <class 'datasette.default_column_types.UrlColumnType'>, 'email': <class ...<268 chars>, _internal_database=<Database: __INTERNAL__ (mutable, temp_disk, size=4096)>, _jinja_env=<jinja2.environment.Environment object at 0x?>, _metadata_local={}, _permission_checks=de...<914 chars>\", 'force': 'False'}  기준 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']  변경 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+     "입력 {'self': \"<Datasette _background_tasks=<datasette.background_tasks.BackgroundTaskSupervisor object at 0x?>, _closed=False, _column_types={'url': <class 'datasette.default_column_types.UrlColumnType'>, 'email': <class ...<268 chars>, _internal_database=<Database: __INTERNAL__ (mutable, temp_disk, size=4096)>, _jinja_env=<jinja2.environment.Environment object at 0x?>, _metadata_local={}, _permission_checks=de...<914 chars>\", 'force': 'False'}  기준 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']  변경 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "25d26a0f",
+    "fingerprint": "23f5dea23a9c"
+   }
+  ]
+ },
+ {
+  "repo": "datasette",
+  "sha": "69d63cdb08e88bd1a9f6518e13ac004cd2a927a4",
+  "subject": "Recalculate static asset hashes and ETags when files change",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 126.14,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 63.04,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 6,
+   "functions": 6,
+   "compared": 3,
+   "unchanged": 3,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 62.3,
+   "carriers": 665,
+   "scope": "all",
+   "head_seconds": 62.31,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "integrity",
+    "file": "tests/test_internals_datasette.py",
+    "line": 89,
+    "message": "테스트 test_static_hash_cached_when_cache_headers_enabled 이(가) 삭제됐다",
+    "symbol": "test_static_hash_cached_when_cache_headers_enabled",
+    "detail": [],
+    "related": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "c066bf3e",
+    "fingerprint": "7f2c802fa810"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_internals_datasette.py",
+    "line": 99,
+    "message": "테스트 test_static_hash_recalculated_when_cache_headers_disabled 이(가) 삭제됐다",
+    "symbol": "test_static_hash_recalculated_when_cache_headers_disabled",
+    "detail": [],
+    "related": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "b6e54821",
+    "fingerprint": "2411a8069ce8"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_utils.py",
+    "line": 1018,
+    "message": "테스트 test_calculate_etag 의 검증이 줄었다 (assert 3개 → 2개)",
+    "symbol": "test_calculate_etag",
+    "detail": [],
+    "related": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "3b36015b",
+    "fingerprint": "64ec5a42743f"
+   },
+   {
+    "kind": "note",
+    "file": "datasette/app.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "183deaa7",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "note",
+    "file": "datasette/app.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "87e5cb30",
+    "fingerprint": "50c0d6a7e4b8"
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/utils/__init__.py",
+    "line": 2115,
+    "message": "calculate_etag: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 1, 불안정한 호출 0)",
+    "symbol": "calculate_etag",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2300ed7f",
+    "fingerprint": "98c114a1f391"
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/utils/asgi.py",
+    "line": 526,
+    "message": "asgi_static: 변경한 줄 526, 527, 528 이(가) 실행되지 않았다",
+    "symbol": "asgi_static#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "ac0d4ad5",
+    "fingerprint": "e340ef3ac924"
+   }
+  ]
+ }
+]

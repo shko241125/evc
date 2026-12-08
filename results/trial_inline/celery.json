@@ -1,0 +1,600 @@
+[
+ {
+  "repo": "celery",
+  "sha": "88615b3f18c635fe0a6af58ecc08dc30dd296097",
+  "subject": "Fix canvas issues with group result order, signature replacement, and stamping (#11203)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 74.81,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.38,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 4,
+   "functions": 4,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 70.03,
+   "carriers": 8,
+   "scope": "selected",
+   "head_seconds": 1.26,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "celery/canvas.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "e6293ab0",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/canvas.py",
+    "line": 688,
+    "message": "Signature.replace: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "Signature.replace",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "502064b6",
+    "fingerprint": "cf1d6b4b07f5"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/canvas.py",
+    "line": 821,
+    "message": "Signature.stamp_links: 변경한 줄 821, 836 이(가) 실행되지 않았다",
+    "symbol": "Signature.stamp_links#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "c92eae6d",
+    "fingerprint": "882fa9cddb38"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/canvas.py",
+    "line": 2263,
+    "message": "group._freeze_unroll: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 12)",
+    "symbol": "group._freeze_unroll",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "a147629a",
+    "fingerprint": "9b8e191f2a60"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/canvas.py",
+    "line": 2290,
+    "message": "group._freeze_unroll: 변경한 줄 2290 이(가) 실행되지 않았다",
+    "symbol": "group._freeze_unroll#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "425c8e5b",
+    "fingerprint": "ca931af516e5"
+   }
+  ]
+ },
+ {
+  "repo": "celery",
+  "sha": "d3548df3b98ece4b6d1968662177457e0af29307",
+  "subject": "Skip revoked or expired queued tasks in non-signal-safe pools (#11205)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 155.36,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 84.97,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 4,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 70.05,
+   "carriers": 1,
+   "scope": "all",
+   "head_seconds": 70.04,
+   "unsteady_tests": 14,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "celery/concurrency/base.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2472f555",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "note",
+    "file": "celery/concurrency/base.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "0c4da0ce",
+    "fingerprint": "50c0d6a7e4b8"
+   },
+   {
+    "kind": "note",
+    "file": "celery/concurrency/base.py",
+    "line": 1,
+    "message": "변경 전 테스트 14개가 한 번 실패했지만 기록 없이 다시 실행하니 재현되지 않았다: test_a_header_group_is_checked_once_all_its_tasks_returned[sized-dynamodb], test_a_header_group_is_checked_once_all_its_tasks_returned[sized-gcs], test_a_lost_result_in_a_header_group_fails_the_chord_once[sized-dynamodb] 외. 실행 순서나 시간에 따라 달라지는 테스트이거나, evc의 기록이 영향을 준 테스트다. 차단하지 않는다",
+    "symbol": "<unsteady>",
+    "detail": [
+     "t/unit/backends/test_chord_parts.py::test_a_header_group_is_checked_once_all_its_tasks_returned[sized-dynamodb]",
+     "t/unit/backends/test_chord_parts.py::test_a_header_group_is_checked_once_all_its_tasks_returned[sized-gcs]",
+     "t/unit/backends/test_chord_parts.py::test_a_lost_result_in_a_header_group_fails_the_chord_once[sized-dynamodb]",
+     "t/unit/backends/test_chord_parts.py::test_a_lost_result_in_a_header_group_fails_the_chord_once[sized-gcs]",
+     "t/unit/backends/test_chord_parts.py::test_a_lost_result_in_a_header_group_fails_the_chord_once[sized-memory]",
+     "t/unit/backends/test_chord_parts.py::test_a_lost_result_in_a_header_group_fails_the_chord_once[sized-pymemcache]",
+     "t/unit/backends/test_chord_parts.py::test_a_lost_result_in_a_header_group_fails_the_chord_once[unsized-dynamodb]",
+     "t/unit/backends/test_chord_parts.py::test_a_lost_result_in_a_header_group_fails_the_chord_once[unsized-gcs]"
+    ],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "ca6213b5",
+    "fingerprint": "a10781e96d53"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/concurrency/base.py",
+    "line": 22,
+    "message": "apply_target: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+    "symbol": "apply_target",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "72566ff6",
+    "fingerprint": "f6ad3ac3a5fc"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/worker/request.py",
+    "line": 353,
+    "message": "Request.execute_using_pool: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "Request.execute_using_pool",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d2aff5f7",
+    "fingerprint": "3bf949a99be2"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/worker/request.py",
+    "line": 582,
+    "message": "Request._new_accept_callback: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "Request._new_accept_callback",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "39eed8d2",
+    "fingerprint": "ff0e2a8cbcc0"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/worker/request.py",
+    "line": 1116,
+    "message": "create_request_cls: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 20)",
+    "symbol": "create_request_cls",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "1633a1ac",
+    "fingerprint": "38058acaf2e2"
+   }
+  ]
+ },
+ {
+  "repo": "celery",
+  "sha": "e9239d3de3e5523d1e75e93cf2fab9b2e5b65e32",
+  "subject": "worker: send worker_shutdown on cold shutdown (SIGQUIT) (#11104)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 144.93,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 70.78,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 2,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 70.04,
+   "carriers": 1,
+   "scope": "all",
+   "head_seconds": 70.05,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "celery/worker/worker.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fff3045b",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "note",
+    "file": "celery/worker/worker.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "74d948a0",
+    "fingerprint": "50c0d6a7e4b8"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/worker/worker.py",
+    "line": 267,
+    "message": "WorkController._send_worker_shutdown: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+    "symbol": "WorkController._send_worker_shutdown",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fe9a7a56",
+    "fingerprint": "435a190c9e86"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/worker/worker.py",
+    "line": 327,
+    "message": "WorkController.terminate: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "WorkController.terminate",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2de90337",
+    "fingerprint": "eaf037e81f05"
+   }
+  ]
+ },
+ {
+  "repo": "celery",
+  "sha": "90d8e013a9c71708cb95e2109effa7e764ad83b3",
+  "subject": "Read the Redis result consumer's replies when sending a task (#11200)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 150.05,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 71.25,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 6,
+   "functions": 4,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 70.03,
+   "carriers": 0,
+   "scope": "all",
+   "head_seconds": 70.06,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "celery/backends/redis.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "0d3c58ca",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "note",
+    "file": "celery/backends/redis.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "4d86bbdd",
+    "fingerprint": "50c0d6a7e4b8"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/backends/redis.py",
+    "line": 415,
+    "message": "ResultConsumer.consume_from: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "ResultConsumer.consume_from",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "69f1c694",
+    "fingerprint": "4cbda184d512"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/backends/redis.py",
+    "line": 425,
+    "message": "ResultConsumer._drain_received: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "ResultConsumer._drain_received",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d402611a",
+    "fingerprint": "f0b3ffe99e0f"
+   },
+   {
+    "kind": "unverified",
+    "file": "t/smoke/tasks.py",
+    "line": 147,
+    "message": "send_groups_without_waiting: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "send_groups_without_waiting",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "82be2fc9",
+    "fingerprint": "3062c446c733"
+   },
+   {
+    "kind": "unverified",
+    "file": "t/smoke/tasks.py",
+    "line": 154,
+    "message": "count_result_channels: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "count_result_channels",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "b9098120",
+    "fingerprint": "32c9c8cc34ed"
+   }
+  ]
+ },
+ {
+  "repo": "celery",
+  "sha": "e3179b4c2c467d6f364427700f4c786159d083f3",
+  "subject": "Restore a KV-store chord's group only on the part that completes it (#11176)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 170.6,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 71.23,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 7,
+   "functions": 6,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 70.04,
+   "carriers": 90,
+   "scope": "all",
+   "head_seconds": 70.07,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "celery/backends/base.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "8bfe2663",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "note",
+    "file": "celery/backends/base.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f852b6b9",
+    "fingerprint": "50c0d6a7e4b8"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/backends/base.py",
+    "line": 1459,
+    "message": "BaseKeyValueStoreBackend._claim_chord: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 207)",
+    "symbol": "BaseKeyValueStoreBackend._claim_chord",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "40b26732",
+    "fingerprint": "cc509580385a"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/backends/base.py",
+    "line": 1521,
+    "message": "BaseKeyValueStoreBackend._get_key_for_chord_done: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "BaseKeyValueStoreBackend._get_key_for_chord_done",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "98ed2359",
+    "fingerprint": "433d90aed9e2"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/backends/base.py",
+    "line": 1841,
+    "message": "BaseKeyValueStoreBackend._restore_chord_group: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "BaseKeyValueStoreBackend._restore_chord_group",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "7acfc4d3",
+    "fingerprint": "25ac6cb88551"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/backends/base.py",
+    "line": 1870,
+    "message": "BaseKeyValueStoreBackend._expire_chord_part: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "BaseKeyValueStoreBackend._expire_chord_part",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "bf689360",
+    "fingerprint": "6df734cffddf"
+   }
+  ]
+ },
+ {
+  "repo": "celery",
+  "sha": "5c67264064e141411af2ed10ae7aa63d967a8d05",
+  "subject": "Don't fail to set up the database backend while the database is down (#11193)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 79.29,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 4.81,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 70.06,
+   "carriers": 104,
+   "scope": "selected",
+   "head_seconds": 4.12,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "celery/backends/database/__init__.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "5cd5faef",
+    "fingerprint": "037f7153b633"
+   },
+   {
+    "kind": "unverified",
+    "file": "celery/backends/database/__init__.py",
+    "line": 129,
+    "message": "DatabaseBackend.__init__: 변경한 줄 129, 130, 131 이(가) 실행되지 않았다",
+    "symbol": "DatabaseBackend.__init__#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "6fbc91c2",
+    "fingerprint": "566cf5e5470b"
+   }
+  ]
+ }
+]

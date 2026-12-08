@@ -361,6 +361,20 @@ def _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, 
             # itself did not get as far as running tests (a conftest that no longer imports).
             if ho == "failed" or (ho is None and (t.split("::")[0] in broken_files or h["aborted"])):
                 failing.add(t)
+    in_suite_only = set()
+    if failing and not h["aborted"]:
+        unsteady, in_suite_only = behavior.confirm_failures(
+            root, sha, head, py, flags, failing, max(10.0, budget / 3), [] if wide else hit,
+            None if h["truncated"] else h["s"])
+        if unsteady:
+            failing -= unsteady
+            stats["unsteady_tests"] = len(unsteady)
+            shown = ", ".join(t.split("::", 1)[-1] for t in sorted(unsteady)[:3]) + (" 외" if len(unsteady) > 3 else "")
+            diags.append(Diag("note", afile, 1,
+                              f"변경 전 테스트 {len(unsteady)}개가 한 번 실패했지만 기록 없이 다시 실행하니 재현되지 않았다: "
+                              f"{shown}. 실행 순서나 시간에 따라 달라지는 테스트이거나, evc의 기록이 영향을 준 "
+                              f"테스트다. 차단하지 않는다",
+                              symbol="<unsteady>", detail=sorted(unsteady)[:8]))
     called_by, carriers = defaultdict(list), defaultdict(set)
     for ck in ev["calls"]:
         t, f = ck.split("\t")
@@ -399,6 +413,9 @@ def _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, 
             msg = (f"변경 전 테스트 {len(tests)}개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 "
                    f"고쳤다: {shown}. 의도한 동작 변경인지는 사람이 확인해야 한다")
         detail = tests[:8]
+        alone = [t for t in tests if t in in_suite_only]
+        if alone:
+            detail = detail + [f"{len(alone)}개는 단독으로 실행하면 통과한다. 다른 테스트 뒤에 실행될 때만 실패한다"]
         if h["aborted"]:
             detail = detail + ["변경 버전에서 pytest가 테스트를 실행하지 못했다: " + " ".join(h["tail"].split())[-200:]]
         related = [loc for loc in (_test_location(root, t) for t in tests[:3]) if loc]

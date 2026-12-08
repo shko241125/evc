@@ -7,3 +7,54 @@ click 7996a89c [14.56, 7.05] {'pinned': 1, 'integrity': 2, 'unverified': 2, 'cha
 click 90a2973f [14.97, 4.74] clean | Add `context_settings` parameter to `CliRunner.inv
 click df7fe0b9 [16.11, 8.37] clean | Remove issue and PR references outside the changel
 flask bfc8f983 [4.1, 0.96] clean | add `versionchanged` for ctx signature change
+flask f2ef7a55 [7.61, 2.82] {'regress': 1, 'integrity': 1, 'changed': 1} | werkzeug 3.2 compat
+flask 7689f984 [7.86, 2.97] {'integrity': 1} | drop support for Python 3.10
+flask 89992954 [5.56, 2.99] {'unverified': 1} | add app.query route decorator
+flask 7203feab [6.41, 2.99] clean | Fix IPv6 server name parsing
+more-itertools 4348a0ec [13.97, 1.84] {'integrity': 1, 'unverified': 1} | Issue 1374: Support slicing for more types, take 2
+more-itertools a59ba81b [13.32, 2.17] {'pinned': 1, 'integrity': 1, 'changed': 1} | Revert "Issue 1374: Support slicing for more types
+more-itertools 9b2f5843 [27.38, 1.9] clean | Issue 1374: Support slicing for more types
+more-itertools 50c9b147 [34.11, 11.84] {'pinned': 1, 'integrity': 5, 'changed': 1} | fix: limit random_product changes to negative repe
+more-itertools 78079025 [131.93, 10.92] {'note': 1, 'unverified': 1} | Validate platform range before random_product cons
+packaging 17517100 [37.27, 1.41] clean | fix: recognize iPadOS in platform_tags() (#1610)
+packaging 1eb66ee0 [72.48, 36.08] {'pinned': 1, 'changed': 1} | Reject backslashes in marker values (#1403)
+packaging 56402fd8 [71.37, 37.34] clean | perf(specifiers): avoid canonicalize_version in Sp
+packaging efc0071b [82.01, 41.14] {'changed': 7, 'unverified': 1} | perf(ranges): use binary search for version filter
+marshmallow b4bdecd4 [5.96, 2.54] {'unverified': 2} | Improve TimeDelta error handling (overflow, boolea
+rich 364ce24a [23.62, 13.05] {'unverified': 39, 'changed': 16} | modern typing
+rich b502fbdd [13.23, 6.58] clean | formatting
+rich bde311ee [13.92, 6.51] clean | udpate black
+rich 69536ecb [17.84, 7.32] {'unverified': 1} | Bump Python, switch to uv
+rich 77f0edbd [0.16, 0.21] clean | remove comments
+rich 7ef2d05c [8.25, 1.0] {'unverified': 1} | fix inline code in table cells
+black 1ffeb279 [102.43, 47.99] clean | Remove preview features from the --enable-unstable
+black 232a97f6 [112.35, 34.2] clean | wrap_long_dict_values_in_parens: Don't wrap if it 
+black 5c8f5253 [47.61, 0.94] {'unverified': 2} | Preserve CRLF in blackd-format diffs on Windows (#
+black 5b394956 [55.74, 5.33] {'unverified': 1} | Report non-table project metadata as a configurati
+black aca9caea [125.56, 48.04] {'unverified': 1, 'changed': 1} | Don't normalize parens around splittable long stri
+black 526fb762 [54.68, 5.61] clean | Keep a comment after a `# fmt: skip` line on its o
+attrs 5079a77d [21.12, 10.73] {'unverified': 1} | typing: Add `__call__` to the `attrs.Converter` st
+httpie 2ef4a57d [154.16, 61.99] {'note': 2} | Fix/refactor default cert loading
+httpie ff742581 [122.93, 31.27] {'note': 1} | Cleanup default cert loading
+httpie fd30c4ef [150.63, 61.83] {'note': 2} | Explicitly load default certificates when creating
+pre-commit 860d07d1 [181.3, 62.21] {'note': 2, 'unverified': 1} | don't leak GIT_* env into `npm install` for `langu
+pipx 6e9c27e5 [1.49, 1.31] {'note': 1} | 🐛 fix(venv): report files in place of environments
+pipx 04ee7754 [1.3, 1.14] {'note': 1} | 🐛 fix(inspect): count only other active packages a
+pipx 79c33b1b [1.34, 1.31] {'note': 1} | 🐛 fix(list): identify standalone Python by its res
+pipx f05f89e3 [4.44, 4.32] {'integrity': 20, 'note': 1} | 🐛 fix(pipx): preserve managed app state (#2705)
+pipx b638520f [2.29, 1.94] {'note': 1} | 🐛 fix(pip): reject conflicting upload cutoffs (#26
+pipx d3ccd9f1 [1.44, 1.2] {'note': 1} | 🐛 fix(venv): check interpreters during maintenance
+datasette 3eeecaa9 [134.07, 62.48] {'pinned': 1, 'note': 2, 'changed': 1} | Database metadata on the homepage (#3190)
+datasette 60476d51 [125.75, 62.61] {'note': 2, 'unverified': 1} | Remember only the 100 most recently finished backg
+datasette a384ab42 [154.56, 44.51] {'note': 1, 'changed': 1} | Forced schema refresh waits for a refresh that is 
+datasette 69d63cdb [126.14, 63.04] {'integrity': 3, 'note': 2, 'unverified': 2} | Recalculate static asset hashes and ETags when fil
+celery 88615b3f [77.34, 3.79] {'note': 1, 'unverified': 4} | Fix canvas issues with group result order, signatu
+celery d3548df3 [145.38, 71.07] {'regress': 1, 'note': 2, 'unverified': 4} | Skip revoked or expired queued tasks in non-signal
+celery e9239d3d [144.66, 70.7] {'regress': 1, 'note': 2, 'unverified': 2} | worker: send worker_shutdown on cold shutdown (SIG
+celery 90d8e013 [141.31, 71.24] {'regress': 1, 'note': 2, 'unverified': 4} | Read the Redis result consumer's replies when send
+celery e3179b4c [171.41, 71.53] {'regress': 6, 'note': 2, 'unverified': 4} | Restore a KV-store chord's group only on the part 
+celery 5c672640 [82.16, 6.26] {'note': 1, 'unverified': 1} | Don't fail to set up the database backend while th
+mitmproxy b296f60a [52.34, 25.81] {'unverified': 3} | Validate mitmweb flow filters on the backend (#833
+mitmproxy 04661852 [78.95, 25.81] {'pinned': 1, 'changed': 2, 'unverified': 11} | Update to aioquic 1.9.0 (#8642)
+mitmproxy 42332843 [44.36, 3.36] {'unverified': 1} | Show the traceback when client replay crashes (#86
+mitmproxy 0c08a9b7 [72.73, 16.53] clean | Skip addons that don't implement an event in trigg

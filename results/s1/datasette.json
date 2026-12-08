@@ -1,0 +1,281 @@
+[
+ {
+  "base": "60476d51a17851bfa99e8509f50b5def98d721fc",
+  "head": "3eeecaa98f9bc016dc0eaae2e47b85e02bc01dea",
+  "changed_functions": [
+   "datasette/homepage.py::build_catalog"
+  ],
+  "errors": [
+   {
+    "claim": "regress",
+    "test": "tests/test_api.py::test_no_files_uses_memory_database"
+   },
+   {
+    "claim": "regress",
+    "test": "tests/test_homepage.py::test_homepage_json"
+   }
+  ],
+  "functions": {
+   "datasette/homepage.py::build_catalog": {
+    "compared": 98,
+    "same": 0,
+    "changed": 98,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 8,
+    "missing_in_head": 1,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "tests/test_api.py::test_homepage",
+      "call": 0,
+      "args": {
+       "datasette": "<datasette.app.Datasette object at 0x?>",
+       "actor": "None",
+       "q": "''",
+       "database": "None",
+       "page": "1",
+       "page_size": "30"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_api.py::test_no_files_uses_memory_database",
+      "call": 0,
+      "args": {
+       "datasette": "<datasette.app.Datasette object at 0x?>",
+       "actor": "None",
+       "q": "''",
+       "database": "None",
+       "page": "1",
+       "page_size": "30"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_api.py::test_config_force_https_urls",
+      "call": 0,
+      "args": {
+       "datasette": "<datasette.app.Datasette object at 0x?>",
+       "actor": "None",
+       "q": "''",
+       "database": "None",
+       "page": "1",
+       "page_size": "30"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>', '<Future pending cb=[shield.<locals>._outer_done_callback() at /usr/local/lib/python3.13/asyncio/tasks.py:984]>']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_api.py::test_tilde_encoded_database_names[foo]",
+      "call": 0,
+      "args": {
+       "datasette": "<datasette.app.Datasette object at 0x?>",
+       "actor": "None",
+       "q": "''",
+       "database": "None",
+       "page": "1",
+       "page_size": "30"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_api.py::test_tilde_encoded_database_names[fo%o]",
+      "call": 0,
+      "args": {
+       "datasette": "<datasette.app.Datasette object at 0x?>",
+       "actor": "None",
+       "q": "''",
+       "database": "None",
+       "page": "1",
+       "page_size": "30"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<_GatheringFuture pending>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "new_raise": false
+     }
+    ]
+   }
+  },
+  "carriers": 86,
+  "base_run_s": 183.8,
+  "head_run_s": 17.1,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Database metadata on the homepage (#3190)"
+ },
+ {
+  "base": "ac06d3917fa3018dfb1fa8c80fbcdcd6f6084265",
+  "head": "60476d51a17851bfa99e8509f50b5def98d721fc",
+  "changed_functions": [
+   "datasette/background_tasks.py::BackgroundTaskSupervisor.__init__",
+   "datasette/background_tasks.py::BackgroundTaskSupervisor._retire",
+   "datasette/background_tasks.py::BackgroundTaskSupervisor.tasks",
+   "datasette/background_tasks.py::_on_task_done"
+  ],
+  "errors": [],
+  "functions": {
+   "datasette/background_tasks.py::BackgroundTaskSupervisor.__init__": {
+    "compared": 400,
+    "same": 400,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 1,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 1481,
+  "base_run_s": 184.0,
+  "head_run_s": 29.7,
+  "new_functions": [
+   "datasette/background_tasks.py::BackgroundTaskSupervisor._retire"
+  ],
+  "no_carrier": [
+   "datasette/background_tasks.py::BackgroundTaskSupervisor.tasks",
+   "datasette/background_tasks.py::_on_task_done"
+  ],
+  "subject": "Remember only the 100 most recently finished background tasks"
+ },
+ {
+  "base": "bdba8e3134feb9b769722a948efc02841a448dae",
+  "head": "a384ab42674dd74e335dc3761822120195f4b7b3",
+  "changed_functions": [
+   "datasette/app.py::Datasette.refresh_schemas"
+  ],
+  "errors": [],
+  "functions": {
+   "datasette/app.py::Datasette.refresh_schemas": {
+    "compared": 647,
+    "same": 640,
+    "changed": 7,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 21,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "tests/test_api.py::test_json_columns_with_empty_results[arrays]",
+      "call": 0,
+      "args": {
+       "self": "<datasette.app.Datasette object at 0x?>",
+       "force": "False"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_api.py::test_config_requires_permissions_debug[/-/config.json]",
+      "call": 0,
+      "args": {
+       "self": "<datasette.app.Datasette object at 0x?>",
+       "force": "False"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_api_write.py::test_structured_writes_require_ordinary_tables[False-fts4-body-'original'-_content-upsert-False]",
+      "call": 0,
+      "args": {
+       "self": "<datasette.app.Datasette object at 0x?>",
+       "force": "False"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_api_write.py::test_insert_or_upsert_row_errors[/data/docs/-/insert-input3-invalid_json-400-expected_errors3]",
+      "call": 0,
+      "args": {
+       "self": "<datasette.app.Datasette object at 0x?>",
+       "force": "False"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_api_write.py::test_alter_table_operations",
+      "call": 0,
+      "args": {
+       "self": "<datasette.app.Datasette object at 0x?>",
+       "force": "False"
+      },
+      "base": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "head": "gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+      "new_raise": false
+     }
+    ]
+   }
+  },
+  "carriers": 1636,
+  "base_run_s": 184.9,
+  "head_run_s": 28.5,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Forced schema refresh waits for a refresh that is in progress"
+ },
+ {
+  "base": "c963faf3d9af9e4d60c1c53b15306d9521767683",
+  "head": "69d63cdb08e88bd1a9f6518e13ac004cd2a927a4",
+  "changed_functions": [
+   "datasette/app.py::Datasette.__init__",
+   "datasette/app.py::Datasette._static_asset_hash",
+   "datasette/utils/__init__.py::_file_stat_key",
+   "datasette/utils/__init__.py::sha256_file_cached",
+   "datasette/utils/__init__.py::calculate_etag",
+   "datasette/utils/asgi.py::asgi_static.inner_static"
+  ],
+  "errors": [],
+  "functions": {
+   "datasette/app.py::Datasette.__init__": {
+    "compared": 122,
+    "same": 122,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 275,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "datasette/app.py::Datasette._static_asset_hash": {
+    "compared": 393,
+    "same": 393,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 1707,
+  "base_run_s": 183.6,
+  "head_run_s": 28.8,
+  "new_functions": [
+   "datasette/utils/__init__.py::_file_stat_key",
+   "datasette/utils/__init__.py::sha256_file_cached"
+  ],
+  "no_carrier": [
+   "datasette/utils/__init__.py::calculate_etag",
+   "datasette/utils/asgi.py::asgi_static.inner_static"
+  ],
+  "subject": "Recalculate static asset hashes and ETags when files change"
+ }
+]

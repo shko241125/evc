@@ -1,0 +1,23 @@
+celery 88615b3f [75.97, 3.77] {'note': 1, 'unverified': 4} | Fix canvas issues with group result order, signatu
+celery d3548df3 [144.41, 71.25] {'note': 2, 'unverified': 4} | Skip revoked or expired queued tasks in non-signal
+celery e9239d3d [144.2, 70.81] {'note': 2, 'unverified': 2} | worker: send worker_shutdown on cold shutdown (SIG
+celery 90d8e013 [148.72, 81.82] {'note': 3, 'unverified': 4} | Read the Redis result consumer's replies when send
+celery e3179b4c [172.87, 79.54] {'note': 3, 'unverified': 4} | Restore a KV-store chord's group only on the part 
+celery 5c672640 [79.21, 5.04] {'note': 1, 'unverified': 1} | Don't fail to set up the database backend while th
+pipx 6e9c27e5 [61.68, 61.73] {'note': 2} | 🐛 fix(venv): report files in place of environments
+pipx 04ee7754 [61.85, 61.67] {'note': 2} | 🐛 fix(inspect): count only other active packages a
+pipx 79c33b1b [61.93, 61.58] {'note': 2} | 🐛 fix(list): identify standalone Python by its res
+pipx f05f89e3 [65.2, 64.64] {'integrity': 20, 'note': 2} | 🐛 fix(pipx): preserve managed app state (#2705)
+pipx b638520f [62.54, 62.78] {'note': 2} | 🐛 fix(pip): reject conflicting upload cutoffs (#26
+pipx d3ccd9f1 [61.64, 61.81] {'note': 2} | 🐛 fix(venv): check interpreters during maintenance
+flask bfc8f983 [4.4, 1.0] clean | add `versionchanged` for ctx signature change
+flask f2ef7a55 [9.54, 4.69] {'integrity': 1, 'note': 1, 'changed': 1} | werkzeug 3.2 compat
+flask 7689f984 [8.66, 3.27] {'integrity': 1} | drop support for Python 3.10
+flask 89992954 [5.75, 3.19] {'unverified': 1} | add app.query route decorator
+flask 7203feab [7.35, 3.01] clean | Fix IPv6 server name parsing
+celery 88615b3f [74.81, 3.38] {'note': 1, 'unverified': 4} | Fix canvas issues with group result order, signatu
+celery d3548df3 [155.36, 84.97] {'note': 3, 'unverified': 4} | Skip revoked or expired queued tasks in non-signal
+celery e9239d3d [144.93, 70.78] {'note': 2, 'unverified': 2} | worker: send worker_shutdown on cold shutdown (SIG
+celery 90d8e013 [150.05, 71.25] {'note': 2, 'unverified': 4} | Read the Redis result consumer's replies when send
+celery e3179b4c [170.6, 71.23] {'note': 2, 'unverified': 4} | Restore a KV-store chord's group only on the part 
+celery 5c672640 [79.29, 4.81] {'note': 1, 'unverified': 1} | Don't fail to set up the database backend while th

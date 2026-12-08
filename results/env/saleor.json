@@ -26,7 +26,7 @@
  "group_reqs": 32,
  "req_files": [],
  "install_ok": false,
- "setup_s": 3.1,
+ "setup_s": 0.2,
  "collected": 0,
  "collect_rc": 1,
  "collect_tail": "/var/lib/evcbox/work/repos/saleor/.evc-venv/bin/python: No module named pytest\n"

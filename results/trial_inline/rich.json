@@ -1,0 +1,971 @@
+[
+ {
+  "repo": "rich",
+  "sha": "364ce24a3be6bb1e525a952c935b2532f06f7c7e",
+  "subject": "modern typing",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 23.62,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 13.05,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 73,
+   "functions": 298,
+   "compared": 273,
+   "unchanged": 257,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 10.45,
+   "carriers": 816,
+   "scope": "all",
+   "head_seconds": 10.84,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "examples/exception.py",
+    "line": 17,
+    "message": "divide_all: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "divide_all",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f22846ca",
+    "fingerprint": "ab71788f0c55"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/_log_render.py",
+    "line": 31,
+    "message": "LogRender.__call__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 23, 불안정한 호출 0)",
+    "symbol": "LogRender.__call__",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "e65aee85",
+    "fingerprint": "266f42dacef7"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/_windows_renderer.py",
+    "line": 7,
+    "message": "legacy_windows_render: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "legacy_windows_render",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "dc69b5c5",
+    "fingerprint": "f8d2e2fa9345"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/ansi.py",
+    "line": 39,
+    "message": "_ansi_tokenize: 변경한 줄 39, 40 이(가) 실행되지 않았다",
+    "symbol": "_ansi_tokenize#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "6974ca86",
+    "fingerprint": "e3db9adc48de"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/columns.py",
+    "line": 93,
+    "message": "Columns.__rich_console__: 변경한 줄 93 이(가) 실행되지 않았다",
+    "symbol": "Columns.__rich_console__#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "e5aeaf54",
+    "fingerprint": "9ab968d61370"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/console.py",
+    "line": 244,
+    "message": "RichCast.__rich__: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "RichCast.__rich__",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "0847aa55",
+    "fingerprint": "22375d9cf01d"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/console.py",
+    "line": 542,
+    "message": "RenderHook.process_renderables: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "RenderHook.process_renderables",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f99abd4f",
+    "fingerprint": "461383ac571a"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/console.py",
+    "line": 765,
+    "message": "Console._buffer: 기록된 호출 1657개 중 44개에서 결과가 달라졌다",
+    "symbol": "Console._buffer#changed",
+    "detail": [
+     "입력 {'self': '<console width=140 None>'}  기준 [Segment('[12/08/26 12:53:35]', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True)), Segment(' ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True)), Segment('ERROR   ', Style(color=Color('red', ColorType.STANDARD, number=1), bold=True)), Segment(' ', Style()), Segment('FORMATTER foo ', Style()), Segment('2026', Style(color=Color('cyan', ColorType.STANDARD, number=...<1079 chars>  변경 [Segment('[12/08/26 12:53:58]', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True)), Segment(' ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True)), Segment('ERROR   ', Style(color=Color('red', ColorType.STANDARD, number=1), bold=True)), Segment(' ', Style()), Segment('FORMATTER foo ', Style()), Segment('2026', Style(color=Color('cyan', ColorType.STANDARD, number=...<1079 chars>",
+     "입력 {'self': '<console width=140 None>'}  기준 [Segment('[12/08/26 12:53:35]', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True)), Segment(' ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True)), Segment('ERROR   ', Style(color=Color('red', ColorType.STANDARD, number=1), bold=True)), Segment(' ', Style()), Segment('FORMATTER foo ', Style()), Segment('2026', Style(color=Color('cyan', ColorType.STANDARD, number=...<1079 chars>  변경 [Segment('[12/08/26 12:53:58]', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True)), Segment(' ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True)), Segment('ERROR   ', Style(color=Color('red', ColorType.STANDARD, number=1), bold=True)), Segment(' ', Style()), Segment('FORMATTER foo ', Style()), Segment('2026', Style(color=Color('cyan', ColorType.STANDARD, number=...<1079 chars>"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "abb2147a",
+    "fingerprint": "094539a23a8e"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/console.py",
+    "line": 1288,
+    "message": "Console.render: 기록된 호출 1804개 중 83개에서 결과가 달라졌다",
+    "symbol": "Console.render#changed",
+    "detail": [
+     "입력 {'self': '<console width=80 None>', 'renderable': '<Panel border_style=\\'scope.border\\', box=Box(...), expand=False, height=None, highlight=False, padding=(0, 1), renderable=<rich.console.Group object at 0x?>, safe_box=None, style=\\'none\\', subtitle=None, subtitle_align=\\'center\\', title=<text \"<class \\'tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing\\'>\" ...<232 chars>>', 'options': \"ConsoleOptions(size=ConsoleDimensions(width=80, height=25), legacy_windows=False, min_width=1, max_width=80, is_terminal=False, encoding='utf-8', max_height=25, justify=None, overflow=None, no_wrap=None, highlight=None, markup=None, height=None)\"}  기준 gen-done yields=[\"Segment('╭─', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment('─', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment(' ', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment('<', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True))\", \"Segment('class', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True))\", \"Segment(' ', Style(color=Color('default', ColorType.DEFAULT)))\", 'Segment(\"\\'tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing\\'\", Style(color=Color(\\'green\\', ColorType.STANDARD, number=2), bold=False, italic=False))', \"Segment('>', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True))\"]  변경 gen-done yields=[\"Segment('╭─', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment('─', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment(' ', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment('<', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True))\", \"Segment('class', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True))\", \"Segment(' ', Style(color=Color('default', ColorType.DEFAULT)))\", 'Segment(\"\\'tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing\\'\", Style(color=Color(\\'green\\', ColorType.STANDARD, number=2), bold=False, italic=False))', \"Segment('>', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True))\"]",
+     "입력 {'self': '<console width=80 None>', 'renderable': 'Padding(<rich.console.Group object at 0x?>, (0,1,0,1))', 'options': \"ConsoleOptions(size=ConsoleDimensions(width=80, height=25), legacy_windows=False, min_width=78, max_width=78, is_terminal=False, encoding='utf-8', max_height=25, justify=None, overflow=None, no_wrap=None, highlight=False, markup=None, height=None)\"}  기준 gen-done yields=[\"Segment(' ', Style())\", \"Segment('╭──────────────────────────────────────────────────────────────────────────╮', Style(color=Color('green', ColorType.STANDARD, number=2)))\", \"Segment(' ', Style())\", \"Segment('\\\\n')\", \"Segment(' ', Style())\", \"Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2)))\", \"Segment(' ', Style())\", \"Segment('<', Style(bold=True))\"]  변경 gen-done yields=[\"Segment(' ', Style())\", \"Segment('╭──────────────────────────────────────────────────────────────────────────╮', Style(color=Color('green', ColorType.STANDARD, number=2)))\", \"Segment(' ', Style())\", \"Segment('\\\\n')\", \"Segment(' ', Style())\", \"Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2)))\", \"Segment(' ', Style())\", \"Segment('<', Style(bold=True))\"]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "8a7e8b67",
+    "fingerprint": "2ae8c943f85b"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/console.py",
+    "line": 1339,
+    "message": "Console.render_lines: 기록된 호출 1014개 중 17개에서 결과가 달라졌다",
+    "symbol": "Console.render_lines#changed",
+    "detail": [
+     "입력 {'self': '<console width=80 None>', 'renderable': 'Padding(<rich.pretty.Pretty object at 0x?>, (0,1,0,1))', 'options': \"ConsoleOptions(size=ConsoleDimensions(width=80, height=25), legacy_windows=False, min_width=74, max_width=74, is_terminal=False, encoding='utf-8', max_height=25, justify=None, overflow=None, no_wrap=None, highlight=False, markup=None, height=None)\", 'style': 'Style()', 'pad': 'True', 'new_lines': 'False'}  기준 [[Segment(' ', Style()), Segment('<', Style(bold=True)), Segment('tests.test_inspect.test_inspect_swig_edge_case.', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True)), Segment('<locals>.Thing object at', Style(color=Color('default', ColorType.DEFAULT))), Segment(' ', Style())], [Segment(' ', Style()), Segment('0x7f8ad1e13a10', Style(color=Color('cyan', ColorType.STANDA...<576 chars>  변경 [[Segment(' ', Style()), Segment('<', Style(bold=True)), Segment('tests.test_inspect.test_inspect_swig_edge_case.', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True)), Segment('<locals>.Thing object at', Style(color=Color('default', ColorType.DEFAULT))), Segment(' ', Style())], [Segment(' ', Style()), Segment('0x7f5765ba7e00', Style(color=Color('cyan', ColorType.STANDA...<576 chars>",
+     "입력 {'self': '<console width=80 None>', 'renderable': '<Pretty _object=<tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing object at 0x?>, expand_all=False, highlighter=<rich.highlighter.ReprHighlighter object at 0x?>, indent_guides=True, indent_size=4, insert_line=False, justify=None, margin=0, max_depth=None, max_length=10, max_string=60, no_wrap=False>', 'options': \"ConsoleOptions(size=ConsoleDimensions(width=80, height=25), legacy_windows=False, min_width=72, max_width=72, is_terminal=False, encoding='utf-8', max_height=25, justify=None, overflow=None, no_wrap=None, highlight=False, markup=None, height=None)\", 'style': 'Style()', 'pad': 'True', 'new_lines': 'False'}  기준 [[Segment('<', Style(bold=True)), Segment('tests.test_inspect.test_inspect_swig_edge_case.', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True)), Segment('<locals>.Thing object at', Style(color=Color('default', ColorType.DEFAULT)))], [Segment('0x7f8ad1e13a10', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False)), Segment('>', Style(bold=Tru...<484 chars>  변경 [[Segment('<', Style(bold=True)), Segment('tests.test_inspect.test_inspect_swig_edge_case.', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True)), Segment('<locals>.Thing object at', Style(color=Color('default', ColorType.DEFAULT)))], [Segment('0x7f5765ba7e00', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False)), Segment('>', Style(bold=Tru...<484 chars>"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "4cbe8a07",
+    "fingerprint": "7a839780ca04"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/console.py",
+    "line": 2099,
+    "message": "Console._write_buffer: 변경한 줄 2099 이(가) 실행되지 않았다",
+    "symbol": "Console._write_buffer#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "8d988608",
+    "fingerprint": "8c9e6221ef4e"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/console.py",
+    "line": 2126,
+    "message": "Console._render_buffer: 기록된 호출 503개 중 8개에서 결과가 달라졌다",
+    "symbol": "Console._render_buffer#changed",
+    "detail": [
+     "입력 {'self': '<console width=80 ColorSystem.TRUECOLOR>', 'buffer': \"[Segment('Hello'), Segment('\\\\n'), Segment('foo', Style(bold=True)), Segment('\\\\n'), Segment('bar', Style(link='http://example.org')), Segment('\\\\n'), Segment('red', Style(color=Color('#ff0000', ColorType.TRUECOLOR, triplet=ColorTriplet(red=255, green=0, blue=0)), bgcolor=Color('color(200)', ColorType.EIGHT_BIT, number=200))), Segment('\\\\n'), Segment('red', Style(color=Color('color(200)', ColorType.EI...<533 chars>\"}  기준 'Hello\\n\\x1b[1mfoo\\x1b[0m\\n\\x1b]8;id=11640633;http://example.org\\x1b\\\\bar\\x1b]8;;\\x1b\\\\\\n\\x1b[38;2;255;0;0;48;5;200mred\\x1b[0m\\n\\x1b[38;5;200;48;2;255;0;0mred\\x1b[0m\\n'  변경 'Hello\\n\\x1b[1mfoo\\x1b[0m\\n\\x1b]8;id=65137;http://example.org\\x1b\\\\bar\\x1b]8;;\\x1b\\\\\\n\\x1b[38;2;255;0;0;48;5;200mred\\x1b[0m\\n\\x1b[38;5;200;48;2;255;0;0mred\\x1b[0m\\n'",
+     "입력 {'self': '<console width=80 None>', 'buffer': \"[Segment('╭─', Style(color=Color('blue', ColorType.STANDARD, number=4))), Segment('─', Style(color=Color('blue', ColorType.STANDARD, number=4))), Segment(' ', Style(color=Color('blue', ColorType.STANDARD, number=4))), Segment('<', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True)), Segment('class', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True)), S...<3401 chars>\"}  기준 \"╭── <class 'tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing'> ───╮\\n│ ╭──────────────────────────────────────────────────────────────────────────╮ │\\n│ │ <tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing object at │ │\\n│ │ 0x7f8ad1e13a10>                                                          │ │\\n│ ╰────────────────────────────────────────────────────────────────────...<576 chars>  변경 \"╭── <class 'tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing'> ───╮\\n│ ╭──────────────────────────────────────────────────────────────────────────╮ │\\n│ │ <tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing object at │ │\\n│ │ 0x7f5765ba7e00>                                                          │ │\\n│ ╰────────────────────────────────────────────────────────────────────...<576 chars>"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "4c2ea97f",
+    "fingerprint": "af3498d05f3a"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/console.py",
+    "line": 2218,
+    "message": "Console.save_text: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 1, 불안정한 호출 0)",
+    "symbol": "Console.save_text",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "97a34a7f",
+    "fingerprint": "59931179a08e"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/console.py",
+    "line": 2315,
+    "message": "Console.save_html: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 1, 불안정한 호출 0)",
+    "symbol": "Console.save_html",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "40c8335f",
+    "fingerprint": "c070b902c1c5"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/console.py",
+    "line": 2595,
+    "message": "Console.save_svg: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 1, 불안정한 호출 0)",
+    "symbol": "Console.save_svg",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "acfd20b6",
+    "fingerprint": "d0f8ecb9aeb2"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/containers.py",
+    "line": 71,
+    "message": "Lines.__getitem__: 변경한 줄 71 이(가) 실행되지 않았다",
+    "symbol": "Lines.__getitem__#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "9e745244",
+    "fingerprint": "31eec3de9707"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/highlighter.py",
+    "line": 20,
+    "message": "Highlighter.__call__: 기록된 호출 417개 중 24개에서 결과가 달라졌다",
+    "symbol": "Highlighter.__call__#changed",
+    "detail": [
+     "입력 {'self': '<PathHighlighter >', 'text': \"<text '<repo>/tests/test_traceback.py' [] 'pygments.string'>\"}  기준 <text '<repo>/tests/test_traceback.py' [Span(0, 80, 'dim'), Span(80, 97, 'bold')] 'pygments.string'>  변경 <text '<repo>/tests/test_traceback.py' [Span(0, 76, 'dim'), Span(76, 93, 'bold')] 'pygments.string'>",
+     "입력 {'self': '<PathHighlighter >', 'text': \"<text '<repo>/tests/test_traceback.py' [] 'pygments.string'>\"}  기준 <text '<repo>/tests/test_traceback.py' [Span(0, 80, 'dim'), Span(80, 97, 'bold')] 'pygments.string'>  변경 <text '<repo>/tests/test_traceback.py' [Span(0, 76, 'dim'), Span(76, 93, 'bold')] 'pygments.string'>"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "8d4a7058",
+    "fingerprint": "2d19c0cf7acb"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/jupyter.py",
+    "line": 25,
+    "message": "JupyterRenderable._repr_mimebundle_: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "JupyterRenderable._repr_mimebundle_",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "9c1003bc",
+    "fingerprint": "4176e98a6cb4"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/jupyter.py",
+    "line": 41,
+    "message": "JupyterMixin._repr_mimebundle_: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "JupyterMixin._repr_mimebundle_",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "a03f0d8e",
+    "fingerprint": "1a837a87a323"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/layout.py",
+    "line": 80,
+    "message": "Splitter.divide: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "Splitter.divide",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2ee110af",
+    "fingerprint": "18d12bfe73c9"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/logging.py",
+    "line": 215,
+    "message": "RichHandler.render: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 16, 불안정한 호출 0)",
+    "symbol": "RichHandler.render",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "57c83ff6",
+    "fingerprint": "2957ab339495"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/markup.py",
+    "line": 106,
+    "message": "render: 기록된 호출 879개 중 1개에서 결과가 달라졌다",
+    "symbol": "render#changed",
+    "detail": [
+     "입력 {'markup': \"'[@click=sdfwer(sfs)]foo[/]'\", 'style': \"''\", 'emoji': 'True', 'emoji_variant': 'None'}  기준 raises MarkupError: error parsing 'sdfwer(sfs)'; malformed node or string on line 1: <ast.Name object at 0x7f8ad1deeb50>  변경 raises MarkupError: error parsing 'sdfwer(sfs)'; malformed node or string on line 1: <ast.Name object at 0x7f5765672c90>"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "76ff189e",
+    "fingerprint": "132fd173bf5f"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/padding.py",
+    "line": 79,
+    "message": "Padding.__rich_console__: 기록된 호출 506개 중 24개에서 결과가 달라졌다",
+    "symbol": "Padding.__rich_console__#changed",
+    "detail": [
+     "입력 {'self': 'Padding(<rich.console.Group object at 0x?>, (0,1,0,1))', 'console': '<console width=80 None>', 'options': \"ConsoleOptions(size=ConsoleDimensions(width=80, height=25), legacy_windows=False, min_width=78, max_width=78, is_terminal=False, encoding='utf-8', max_height=25, justify=None, overflow=None, no_wrap=None, highlight=False, markup=None, height=None)\"}  기준 gen-done yields=[\"Segment(' ', Style())\", \"Segment('╭──────────────────────────────────────────────────────────────────────────╮', Style(color=Color('green', ColorType.STANDARD, number=2)))\", \"Segment(' ', Style())\", \"Segment('\\\\n')\", \"Segment(' ', Style())\", \"Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2)))\", \"Segment(' ', Style())\", \"Segment('<', Style(bold=True))\"]  변경 gen-done yields=[\"Segment(' ', Style())\", \"Segment('╭──────────────────────────────────────────────────────────────────────────╮', Style(color=Color('green', ColorType.STANDARD, number=2)))\", \"Segment(' ', Style())\", \"Segment('\\\\n')\", \"Segment(' ', Style())\", \"Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2)))\", \"Segment(' ', Style())\", \"Segment('<', Style(bold=True))\"]",
+     "입력 {'self': 'Padding(<rich.pretty.Pretty object at 0x?>, (0,1,0,1))', 'console': '<console width=80 None>', 'options': \"ConsoleOptions(size=ConsoleDimensions(width=80, height=25), legacy_windows=False, min_width=74, max_width=74, is_terminal=False, encoding='utf-8', max_height=25, justify=None, overflow=None, no_wrap=None, highlight=False, markup=None, height=None)\"}  기준 gen-done yields=[\"Segment(' ', Style())\", \"Segment('<', Style(bold=True))\", \"Segment('tests.test_inspect.test_inspect_swig_edge_case.', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True))\", \"Segment('<locals>.Thing object at', Style(color=Color('default', ColorType.DEFAULT)))\", \"Segment(' ', Style())\", \"Segment('\\\\n')\", \"Segment(' ', Style())\", \"Segment('0x7f8ad1e13a10', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\"]  변경 gen-done yields=[\"Segment(' ', Style())\", \"Segment('<', Style(bold=True))\", \"Segment('tests.test_inspect.test_inspect_swig_edge_case.', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True))\", \"Segment('<locals>.Thing object at', Style(color=Color('default', ColorType.DEFAULT)))\", \"Segment(' ', Style())\", \"Segment('\\\\n')\", \"Segment(' ', Style())\", \"Segment('0x7f5765ba7e00', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\"]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "85de538b",
+    "fingerprint": "8c25dd6ceca5"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/palette.py",
+    "line": 14,
+    "message": "Palette.__init__: 실행은 됐지만 어느 테스트의 호출인지 가릴 수 없어 비교하지 못했다",
+    "symbol": "Palette.__init__",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "ba534c05",
+    "fingerprint": "1aeb422c240c"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/pretty.py",
+    "line": 99,
+    "message": "_ipy_display_hook: 기록된 호출 5개 중 1개에서 결과가 달라졌다",
+    "symbol": "_ipy_display_hook#changed",
+    "detail": [
+     "입력 {'value': '<test_ipy_display_hook__repr_html.<locals>.Thing >', 'console': '<console width=115 ColorSystem.TRUECOLOR>', 'overflow': \"'ignore'\", 'crop': 'False', 'indent_guides': 'False', 'max_length': 'None', 'max_string': 'None', 'max_depth': 'None', 'expand_all': 'False'}  기준 '\\x1b[1m<\\x1b[0m\\x1b[1;95mtests.test_pretty.test_ipy_display_hook__repr_html.\\x1b[0m\\x1b[39m<locals>.Thing object at \\x1b[0m\\x1b[1;36m0x7f8ad27cc050\\x1b[0m\\x1b[1m>\\x1b[0m'  변경 '\\x1b[1m<\\x1b[0m\\x1b[1;95mtests.test_pretty.test_ipy_display_hook__repr_html.\\x1b[0m\\x1b[39m<locals>.Thing object at \\x1b[0m\\x1b[1;36m0x7f5765ba7e00\\x1b[0m\\x1b[1m>\\x1b[0m'"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "4d326ff7",
+    "fingerprint": "f0926f1d2ec8"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/pretty.py",
+    "line": 614,
+    "message": "traverse: 변경한 줄 614, 617, 640, 715 이(가) 실행되지 않았다",
+    "symbol": "traverse#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "e3351635",
+    "fingerprint": "bf2629078bd8"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 87,
+    "message": "_TrackThread.__exit__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 3, 불안정한 호출 0)",
+    "symbol": "_TrackThread.__exit__",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f09332dd",
+    "fingerprint": "26bd555ca1e3"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 195,
+    "message": "_Reader.__exit__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 2, 불안정한 호출 0)",
+    "symbol": "_Reader.__exit__",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "6af3d69d",
+    "fingerprint": "e48749f3b2b3"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 243,
+    "message": "_Reader.readinto: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "_Reader.readinto",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "0403856c",
+    "fingerprint": "9889878eb34e"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 253,
+    "message": "_Reader.readlines: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "_Reader.readlines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "c398abdd",
+    "fingerprint": "c3a168208a46"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 299,
+    "message": "wrap_file: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 1, 불안정한 호출 0)",
+    "symbol": "wrap_file",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "0444cb81",
+    "fingerprint": "0e282f72ac02"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 365,
+    "message": "open: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 2, 불안정한 호출 0)",
+    "symbol": "open",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "134bd6fa",
+    "fingerprint": "51c8d7f46d7c"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/progress.py",
+    "line": 993,
+    "message": "Task.elapsed: 기록된 호출 20개 중 6개에서 결과가 달라졌다",
+    "symbol": "Task.elapsed#changed",
+    "detail": [
+     "입력 {'self': \"Task(id=0, description='test', total=3.0, completed=3, _get_time=<built-in function monotonic>, finished_time=None, visible=True, fields={}, finished_speed=None)\"}  기준 0.00046516200018231757  변경 0.000551261999135022",
+     "입력 {'self': \"Task(id=0, description='test', total=3.0, completed=3, _get_time=<built-in function monotonic>, finished_time=None, visible=True, fields={}, finished_speed=None)\"}  기준 0.0002989860004163347  변경 0.0004989570006728172"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "af2ae761",
+    "fingerprint": "36e1d77df7e0"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/progress.py",
+    "line": 1142,
+    "message": "Progress.tasks: 기록된 호출 64개 중 1개에서 결과가 달라졌다",
+    "symbol": "Progress.tasks#changed",
+    "detail": [
+     "입력 {'self': \"<Progress _lock=<unlocked _thread.RLock object owner=0 count=0 at 0x?>, _task_index=1, _tasks={0: Task(id=0, description='Reading', total=13, completed=13, _get_time=<built-i...<185 chars>, columns=(<rich.progress.TextColumn object at 0x?>, <rich.progress.BarColumn object at 0x...<184 chars>, disable=False, expand=False, get_time=<built-in function monotonic>, live=<rich.live.Live object at 0x?>, ...<583 chars>\"}  기준 [Task(id=0, description='Reading', total=13, completed=13, _get_time=<built-in function monotonic>, finished_time=0.008561974000258488, visible=True, fields={}, finished_speed=None)]  변경 [Task(id=0, description='Reading', total=13, completed=13, _get_time=<built-in function monotonic>, finished_time=0.007513100001233397, visible=True, fields={}, finished_speed=None)]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "a97a472e",
+    "fingerprint": "69d35004acd9"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 1230,
+    "message": "Progress.wrap_file: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 2, 불안정한 호출 0)",
+    "symbol": "Progress.wrap_file",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "7b04ab94",
+    "fingerprint": "d0ee289d158e"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 1273,
+    "message": "Progress.open: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 2, 불안정한 호출 0)",
+    "symbol": "Progress.open",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f3b1b236",
+    "fingerprint": "25efaf82abeb"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/progress.py",
+    "line": 1286,
+    "message": "Progress.open: 변경한 줄 1286 이(가) 실행되지 않았다",
+    "symbol": "Progress.open#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2aaca5a5",
+    "fingerprint": "dd3e7db9628b"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/prompt.py",
+    "line": 92,
+    "message": "PromptBase.ask: 변경한 줄 92 이(가) 실행되지 않았다",
+    "symbol": "PromptBase.ask#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "50bc03aa",
+    "fingerprint": "ee9d600c5dd3"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/prompt.py",
+    "line": 269,
+    "message": "PromptBase.__call__: 변경한 줄 269, 274 이(가) 실행되지 않았다",
+    "symbol": "PromptBase.__call__#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f6e3690f",
+    "fingerprint": "1f4ce9c74272"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/repr.py",
+    "line": 16,
+    "message": "auto: 변경한 줄 16, 20, 31, 54 이(가) 실행되지 않았다",
+    "symbol": "auto#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "04d729c1",
+    "fingerprint": "420367fe58b4"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/repr.py",
+    "line": 93,
+    "message": "rich_repr: 실행은 됐지만 어느 테스트의 호출인지 가릴 수 없어 비교하지 못했다",
+    "symbol": "rich_repr",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "30e3d672",
+    "fingerprint": "5da9fb19efa2"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/segment.py",
+    "line": 294,
+    "message": "Segment.split_and_crop_lines: 기록된 호출 1499개 중 46개에서 결과가 달라졌다",
+    "symbol": "Segment.split_and_crop_lines#changed",
+    "detail": [
+     "입력 {'cls': \"<class 'rich.segment.Segment'>\", 'segments': '<generator object Console.render at 0x?>', 'length': '78', 'style': 'Style()', 'pad': 'True', 'include_new_lines': 'False'}  기준 gen-done yields=[\"[Segment(' ', Style()), Segment('╭──────────────────────────────────────────────────────────────────────────╮', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style())]\", \"[Segment(' ', Style()), Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style()), Segment('<', Style(bold=True)), Segment('tests.test_inspect.test_inspect_swig_ed...<497 chars>\", \"[Segment(' ', Style()), Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style()), Segment('0x7f8ad1e13a10', Style(color=Color('cyan', ColorType.STANDARD, number=6...<459 chars>\", \"[Segment(' ', Style()), Segment('╰──────────────────────────────────────────────────────────────────────────╯', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style())]\", \"[Segment(' ', Style()), Segment(''), Segment('                                                                            ', Style()), Segment(' ', Style())]\"]  변경 gen-done yields=[\"[Segment(' ', Style()), Segment('╭──────────────────────────────────────────────────────────────────────────╮', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style())]\", \"[Segment(' ', Style()), Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style()), Segment('<', Style(bold=True)), Segment('tests.test_inspect.test_inspect_swig_ed...<497 chars>\", \"[Segment(' ', Style()), Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style()), Segment('0x7f5765ba7e00', Style(color=Color('cyan', ColorType.STANDARD, number=6...<459 chars>\", \"[Segment(' ', Style()), Segment('╰──────────────────────────────────────────────────────────────────────────╯', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style())]\", \"[Segment(' ', Style()), Segment(''), Segment('                                                                            ', Style()), Segment(' ', Style())]\"]",
+     "입력 {'cls': \"<class 'rich.segment.Segment'>\", 'segments': '<generator object Console.render at 0x?>', 'length': '76', 'style': 'Style()', 'pad': 'True', 'include_new_lines': 'False'}  기준 gen-done yields=[\"[Segment('╭──────────────────────────────────────────────────────────────────────────╮', Style(color=Color('green', ColorType.STANDARD, number=2)))]\", \"[Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style()), Segment('<', Style(bold=True)), Segment('tests.test_inspect.test_inspect_swig_edge_case.', Style(color=...<451 chars>\", \"[Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style()), Segment('0x7f8ad1e13a10', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=Fa...<413 chars>\", \"[Segment('╰──────────────────────────────────────────────────────────────────────────╯', Style(color=Color('green', ColorType.STANDARD, number=2)))]\", \"[Segment(''), Segment('                                                                            ', Style())]\"]  변경 gen-done yields=[\"[Segment('╭──────────────────────────────────────────────────────────────────────────╮', Style(color=Color('green', ColorType.STANDARD, number=2)))]\", \"[Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style()), Segment('<', Style(bold=True)), Segment('tests.test_inspect.test_inspect_swig_edge_case.', Style(color=...<451 chars>\", \"[Segment('│', Style(color=Color('green', ColorType.STANDARD, number=2))), Segment(' ', Style()), Segment('0x7f5765ba7e00', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=Fa...<413 chars>\", \"[Segment('╰──────────────────────────────────────────────────────────────────────────╯', Style(color=Color('green', ColorType.STANDARD, number=2)))]\", \"[Segment(''), Segment('                                                                            ', Style())]\"]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "a5337cec",
+    "fingerprint": "bb39424ed7b7"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/segment.py",
+    "line": 360,
+    "message": "Segment.adjust_line_length: 변경한 줄 360 이(가) 실행되지 않았다",
+    "symbol": "Segment.adjust_line_length#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "018c440c",
+    "fingerprint": "942502ba12f5"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/style.py",
+    "line": 694,
+    "message": "Style.render: 기록된 호출 1864개 중 7개에서 결과가 달라졌다",
+    "symbol": "Style.render#changed",
+    "detail": [
+     "입력 {'self': \"Style(link='http://example.org')\", 'text': \"'bar'\", 'color_system': 'ColorSystem.TRUECOLOR', 'legacy_windows': 'False'}  기준 '\\x1b]8;id=11640633;http://example.org\\x1b\\\\bar\\x1b]8;;\\x1b\\\\'  변경 '\\x1b]8;id=65137;http://example.org\\x1b\\\\bar\\x1b]8;;\\x1b\\\\'",
+     "입력 {'self': \"Style(dim=True, link='file://<repo>/tests/test_log.py')\", 'text': \"'test_log.py'\", 'color_system': 'ColorSystem.TRUECOLOR', 'legacy_windows': 'False'}  기준 '\\x1b]8;id=11640655;file://<repo>/tests/test_log.py\\x1b\\\\\\x1b[2mtest_log.py\\x1b[0m\\x1b]8;;\\x1b\\\\'  변경 '\\x1b]8;id=65159;file://<repo>/tests/test_log.py\\x1b\\\\\\x1b[2mtest_log.py\\x1b[0m\\x1b]8;;\\x1b\\\\'"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "9398a831",
+    "fingerprint": "69367653a106"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/syntax.py",
+    "line": 307,
+    "message": "Syntax.from_path: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 4, 불안정한 호출 0)",
+    "symbol": "Syntax.from_path",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "dc96bdcb",
+    "fingerprint": "1d03ac9095f4"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/table.py",
+    "line": 745,
+    "message": "Table._render: 기록된 호출 148개 중 12개에서 결과가 달라졌다",
+    "symbol": "Table._render#changed",
+    "detail": [
+     "입력 {'self': \"<Table _expand=True, _padding=(0, 1, 0, 1), border_style=None, box=None, caption=None, caption_justify='center', caption_style=None, collapse_padding=True, columns=[Column(header='', footer='', header_style='', footer_style='', style='log.time'...<1139 chars>, footer_style='table.footer', header_style='table.header', highlight=False>\", 'console': '<console width=140 None>', 'options': \"ConsoleOptions(size=ConsoleDimensions(width=140, height=25), legacy_windows=False, min_width=140, max_width=140, is_terminal=True, encoding='utf-8', max_height=25, justify=None, overflow=None, no_wrap=None, highlight=False, markup=None, height=None)\", 'widths': '[20, 9, 93, 18]'}  기준 gen-done yields=[\"Segment('[12/08/26 12:53:35]', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True))\", \"Segment(' ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True))\", \"Segment('ERROR   ', Style(color=Color('red', ColorType.STANDARD, number=1), bold=True))\", \"Segment(' ', Style())\", \"Segment('FORMATTER foo ', Style())\", \"Segment('2026', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\", \"Segment('-', Style())\", \"Segment('12', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\"]  변경 gen-done yields=[\"Segment('[12/08/26 12:53:58]', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True))\", \"Segment(' ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True))\", \"Segment('ERROR   ', Style(color=Color('red', ColorType.STANDARD, number=1), bold=True))\", \"Segment(' ', Style())\", \"Segment('FORMATTER foo ', Style())\", \"Segment('2026', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\", \"Segment('-', Style())\", \"Segment('12', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\"]",
+     "입력 {'self': \"<Table _expand=True, _padding=(0, 1, 0, 1), border_style=None, box=None, caption=None, caption_justify='center', caption_style=None, collapse_padding=True, columns=[Column(header='', footer='', header_style='', footer_style='', style='log.time'...<1139 chars>, footer_style='table.footer', header_style='table.header', highlight=False>\", 'console': '<console width=140 None>', 'options': \"ConsoleOptions(size=ConsoleDimensions(width=140, height=25), legacy_windows=False, min_width=140, max_width=140, is_terminal=True, encoding='utf-8', max_height=25, justify=None, overflow=None, no_wrap=None, highlight=False, markup=None, height=None)\", 'widths': '[20, 9, 93, 18]'}  기준 gen-done yields=[\"Segment('                   ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True))\", \"Segment(' ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True))\", \"Segment('ERROR   ', Style(color=Color('red', ColorType.STANDARD, number=1), bold=True))\", \"Segment(' ', Style())\", \"Segment('FORMATTER message ', Style())\", \"Segment('2026', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\", \"Segment('-', Style())\", \"Segment('12', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\"]  변경 gen-done yields=[\"Segment('                   ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True))\", \"Segment(' ', Style(color=Color('cyan', ColorType.STANDARD, number=6), dim=True))\", \"Segment('ERROR   ', Style(color=Color('red', ColorType.STANDARD, number=1), bold=True))\", \"Segment(' ', Style())\", \"Segment('FORMATTER message ', Style())\", \"Segment('2026', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\", \"Segment('-', Style())\", \"Segment('12', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\"]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "8b796546",
+    "fingerprint": "89a387f86f43"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/terminal_theme.py",
+    "line": 18,
+    "message": "TerminalTheme.__init__: 실행은 됐지만 어느 테스트의 호출인지 가릴 수 없어 비교하지 못했다",
+    "symbol": "TerminalTheme.__init__",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "ce306b76",
+    "fingerprint": "2150b74f049c"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/text.py",
+    "line": 707,
+    "message": "Text.render: 기록된 호출 980개 중 2개에서 결과가 달라졌다",
+    "symbol": "Text.render#changed",
+    "detail": [
+     "입력 {'self': \"<text '─ <functools._lru_cache_wrapper object at 0x?> ──' [Span(0, 1, Style(color=Color('blue', ColorType.STANDARD, number=4))), Span(1, 58, Style(color=Color('blue', ColorType.STANDARD, number=4))), Span(2, 3, 'repr.tag_start'), Span(3, 31, 'repr.tag_name'), Span(31, 56, 'repr.tag_contents'), Span(56, 57, 'repr.tag_end'), Span(42, 56, 'repr.number'), Span(58, 60, Style(color=Color('blue', ColorTy...<429 chars>\", 'console': '<console width=80 None>', 'end': \"''\"}  기준 gen-done yields=[\"Segment('─', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment(' ', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment('<', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True))\", \"Segment('functools._lru_cache_wrapper', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True))\", \"Segment(' object at ', Style(color=Color('default', ColorType.DEFAULT)))\", \"Segment('0x7f8ad1906a30', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\", \"Segment('>', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True))\", \"Segment(' ', Style(color=Color('blue', ColorType.STANDARD, number=4)))\"]  변경 gen-done yields=[\"Segment('─', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment(' ', Style(color=Color('blue', ColorType.STANDARD, number=4)))\", \"Segment('<', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True))\", \"Segment('functools._lru_cache_wrapper', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True))\", \"Segment(' object at ', Style(color=Color('default', ColorType.DEFAULT)))\", \"Segment('0x7f5765451220', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\", \"Segment('>', Style(color=Color('blue', ColorType.STANDARD, number=4), bold=True))\", \"Segment(' ', Style(color=Color('blue', ColorType.STANDARD, number=4)))\"]",
+     "입력 {'self': \"<text '<tests.test_pretty.test_ipy_display_hook__repr_html.<locals>.Thing object at 0x?>' [Span(0, 92, 'pretty'), Span(0, 1, 'repr.tag_start'), Span(1, 52, 'repr.tag_name'), Span(52, 91, 'repr.tag_contents'), Span(91, 92, 'repr.tag_end'), Span(77, 91, 'repr.number')] ''>\", 'console': '<console width=115 ColorSystem.TRUECOLOR>', 'end': \"'\\\\n'\"}  기준 gen-done yields=[\"Segment('<', Style(bold=True))\", \"Segment('tests.test_pretty.test_ipy_display_hook__repr_html.', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True))\", \"Segment('<locals>.Thing object at ', Style(color=Color('default', ColorType.DEFAULT)))\", \"Segment('0x7f8ad27cc050', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\", \"Segment('>', Style(bold=True))\", \"Segment('\\\\n')\"]  변경 gen-done yields=[\"Segment('<', Style(bold=True))\", \"Segment('tests.test_pretty.test_ipy_display_hook__repr_html.', Style(color=Color('bright_magenta', ColorType.STANDARD, number=13), bold=True))\", \"Segment('<locals>.Thing object at ', Style(color=Color('default', ColorType.DEFAULT)))\", \"Segment('0x7f5765ba7e00', Style(color=Color('cyan', ColorType.STANDARD, number=6), bold=True, italic=False))\", \"Segment('>', Style(bold=True))\", \"Segment('\\\\n')\"]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "6317841a",
+    "fingerprint": "ec3d132f519d"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/text.py",
+    "line": 1185,
+    "message": "Text.wrap: 기록된 호출 973개 중 1개에서 결과가 달라졌다",
+    "symbol": "Text.wrap#changed",
+    "detail": [
+     "입력 {'self': \"<text '<tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing object at 0x?>' [Span(0, 88, 'pretty'), Span(0, 1, 'repr.tag_start'), Span(1, 48, 'repr.tag_name'), Span(48, 87, 'repr.tag_contents'), Span(87, 88, 'repr.tag_end'), Span(73, 87, 'repr.number')] 'pretty'>\", 'console': '<console width=80 None>', 'width': '72', 'justify': \"'default'\", 'overflow': \"'fold'\", 'tab_size': '8', 'no_wrap': 'False'}  기준 Lines([<text '<tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing object at' [Span(0, 72, 'pretty'), Span(0, 1, 'repr.tag_start'), Span(1, 48, 'repr.tag_name'), Span(48, 72, 'repr.tag_contents')] 'pretty'>, <text '0x7f8ad1e13a10>' [Span(0, 15, 'pretty'), Span(0, 14, 'repr.tag_contents'), Span(14, 15, 'repr.tag_end'), Span(0, 14, 'repr.number')] 'pretty'>])  변경 Lines([<text '<tests.test_inspect.test_inspect_swig_edge_case.<locals>.Thing object at' [Span(0, 72, 'pretty'), Span(0, 1, 'repr.tag_start'), Span(1, 48, 'repr.tag_name'), Span(48, 72, 'repr.tag_contents')] 'pretty'>, <text '0x7f5765ba7e00>' [Span(0, 15, 'pretty'), Span(0, 14, 'repr.tag_contents'), Span(14, 15, 'repr.tag_end'), Span(0, 14, 'repr.number')] 'pretty'>])"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "63d32bd1",
+    "fingerprint": "7edf87220479"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/theme.py",
+    "line": 60,
+    "message": "Theme.read: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 1, 불안정한 호출 0)",
+    "symbol": "Theme.read",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "1622e60f",
+    "fingerprint": "f2d4d9f6909b"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/theme.py",
+    "line": 99,
+    "message": "ThemeStack.push_theme: 변경한 줄 99 이(가) 실행되지 않았다",
+    "symbol": "ThemeStack.push_theme#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "ac02eeb5",
+    "fingerprint": "82b0c9a6878b"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/traceback.py",
+    "line": 172,
+    "message": "install: 변경한 줄 172 이(가) 실행되지 않았다",
+    "symbol": "install#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "a8c31fb1",
+    "fingerprint": "4b443241be0f"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/traceback.py",
+    "line": 529,
+    "message": "Traceback.extract: 변경한 줄 529 이(가) 실행되지 않았다",
+    "symbol": "Traceback.extract#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "e482c0dd",
+    "fingerprint": "bbb049ce81de"
+   },
+   {
+    "kind": "unverified",
+    "file": "rich/traceback.py",
+    "line": 690,
+    "message": "Traceback.__rich_console__: 변경한 줄 690 이(가) 실행되지 않았다",
+    "symbol": "Traceback.__rich_console__#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f51b7526",
+    "fingerprint": "2fef9134f5c6"
+   },
+   {
+    "kind": "changed",
+    "file": "rich/traceback.py",
+    "line": 756,
+    "message": "Traceback._render_stack: 기록된 호출 20개 중 20개에서 결과가 달라졌다",
+    "symbol": "Traceback._render_stack#changed",
+    "detail": [
+     "입력 {'self': '<Traceback code_width=88, extra_lines=3, indent_guides=True, locals_hide_dunder=True, locals_hide_sunder=False, locals_max_depth=None, locals_max_length=10, locals_max_string=80, locals_overflow=None, max_frames=100, show_locals=False, suppress=[]>', 'stack': \"Stack(exc_type='ZeroDivisionError', exc_value='division by zero', syntax_error=None, is_cause=False, frames=[Frame(filename='<repo>/tests/test_logging.py', lineno=51, name='test_exception', line='', locals=None, last_instruction=((53, 8), (53, 32)))], notes=[], is_group=False, exceptions=[])\"}  기준 gen-done yields=[\"<text '<repo>/tests/test_logging.py:51 in test_exception' [Span(0, 95, 'pygments.string'), Span(0, 80, 'dim'), Span(80, 95, 'bold'), Span(95, 96, 'pygments.text'), Span(96, 98, 'pygments.number'), Spa...<250 chars>\", \"''\", \"<Syntax _lexer='python', _padding=(0, 0, 0, 0), _stylized_ranges=[_SyntaxHighlightRange(style='traceback.error_range', start=(53, 8), end=(53, 32...<103 chars>, _theme=<rich.syntax.ANSISyntaxTheme obj...<453 chars>\"]  변경 gen-done yields=[\"<text '<repo>/tests/test_logging.py:51 in test_exception' [Span(0, 91, 'pygments.string'), Span(0, 76, 'dim'), Span(76, 91, 'bold'), Span(91, 92, 'pygments.text'), Span(92, 94, 'pygments.number'), Spa...<249 chars>\", \"''\", \"<Syntax _lexer='python', _padding=(0, 0, 0, 0), _stylized_ranges=[_SyntaxHighlightRange(style='traceback.error_range', start=(53, 8), end=(53, 32...<103 chars>, _theme=<rich.syntax.ANSISyntaxTheme obj...<453 chars>\"]",
+     "입력 {'self': '<Traceback code_width=88, extra_lines=3, indent_guides=True, locals_hide_dunder=True, locals_hide_sunder=False, locals_max_depth=None, locals_max_length=10, locals_max_string=80, locals_overflow=None, max_frames=100, show_locals=False, suppress=[]>', 'stack': \"Stack(exc_type='ZeroDivisionError', exc_value='division by zero', syntax_error=None, is_cause=False, frames=[Frame(filename='<repo>/tests/test_logging.py', lineno=82, name='test_exception_with_extra_lines', line='', locals=None, last_instruction=((84, 8), (84, 32)))], notes=[], is_group=False, exceptions=[])\"}  기준 gen-done yields=[\"<text '<repo>/tests/test_logging.py:82 in test_exception_with_extra_lines' [Span(0, 95, 'pygments.string'), Span(0, 80, 'dim'), Span(80, 95, 'bold'), Span(95, 96, 'pygments.text'), Span(96, 98, 'pygme...<267 chars>\", \"''\", \"<Syntax _lexer='python', _padding=(0, 0, 0, 0), _stylized_ranges=[_SyntaxHighlightRange(style='traceback.error_range', start=(84, 8), end=(84, 32...<103 chars>, _theme=<rich.syntax.ANSISyntaxTheme obj...<453 chars>\"]  변경 gen-done yields=[\"<text '<repo>/tests/test_logging.py:82 in test_exception_with_extra_lines' [Span(0, 91, 'pygments.string'), Span(0, 76, 'dim'), Span(76, 91, 'bold'), Span(91, 92, 'pygments.text'), Span(92, 94, 'pygme...<266 chars>\", \"''\", \"<Syntax _lexer='python', _padding=(0, 0, 0, 0), _stylized_ranges=[_SyntaxHighlightRange(style='traceback.error_range', start=(84, 8), end=(84, 32...<103 chars>, _theme=<rich.syntax.ANSISyntaxTheme obj...<453 chars>\"]"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "592f0324",
+    "fingerprint": "c008c59b376e"
+   }
+  ]
+ },
+ {
+  "repo": "rich",
+  "sha": "b502fbdd4009c7375b86b5b4c956978851c67b77",
+  "subject": "formatting",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 13.23,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 6.58,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 34,
+   "functions": 0,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 6.16,
+   "carriers": 0,
+   "scope": "all",
+   "head_seconds": 5.67,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "rich",
+  "sha": "bde311ee8c682a0cfbe26fecb04a45e76f172090",
+  "subject": "udpate black",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 13.92,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 6.51,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 5.73,
+   "carriers": 6,
+   "scope": "all",
+   "head_seconds": 5.9,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "rich",
+  "sha": "69536ecb33644e5abf8a40d18ab2d4f39ab2c529",
+  "subject": "Bump Python, switch to uv",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 17.84,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 7.32,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 20,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 5.99,
+   "carriers": 290,
+   "scope": "all",
+   "head_seconds": 6.57,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "rich/console.py",
+    "line": 1541,
+    "message": "Console._collect_renderables: 변경한 줄 1541 이(가) 실행되지 않았다",
+    "symbol": "Console._collect_renderables#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "9d3f9393",
+    "fingerprint": "b0ecc027b56e"
+   }
+  ]
+ },
+ {
+  "repo": "rich",
+  "sha": "77f0edbdef71f2a895cd0ab1481e9a1fc79d42e6",
+  "subject": "remove comments",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 0.16,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 0.21,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 1,
+   "functions": 0,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "not needed",
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "rich",
+  "sha": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
+  "subject": "fix inline code in table cells",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 8.25,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.0,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 6.37,
+   "carriers": 5,
+   "scope": "selected",
+   "head_seconds": 0.49,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "rich/markdown.py",
+    "line": 337,
+    "message": "TableDataElement.on_text: 변경한 줄 337 이(가) 실행되지 않았다",
+    "symbol": "TableDataElement.on_text#lines",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f6995688",
+    "fingerprint": "d6f4badf1159"
+   }
+  ]
+ }
+]

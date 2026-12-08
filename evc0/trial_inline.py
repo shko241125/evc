@@ -52,6 +52,13 @@ def trial(name, pkg):
             rc, o = sh(["sh", "-c", f"git -C {t} diff --binary {c['base']} {c['sha']} | git -C {t} apply"], cwd=t)
             if rc != 0:
                 raise RuntimeError("apply failed: " + o[-200:])
+            # A developer's tree holds the files the build wrote (a version module, say); a fresh
+            # worktree does not. Bring them over from the clone the environment was installed from.
+            listed = git(d, "ls-files", "--others", "--ignored", "--exclude-standard", "--directory")
+            gen = [g for g in listed.splitlines() if g.endswith((".py", ".pyi", ".so")) and not (t / g).exists()]
+            for g in gen[:200]:
+                sh(["sh", "-c", 'mkdir -p "$(dirname "$2")" && cp -p "$1" "$2"', "cp", str(d / g), str(t / g)], cwd=t)
+            rec["generated_files"] = gen[:200]
             env = {"PYTHONPATH": str(pkg), "EVC_PYTHON": str(venv_py(name))}
             cmd = [str(venv_py(name)), "-m", "evc", "check", "--root", str(t), "--json", "--budget", "60"]
             runs = []

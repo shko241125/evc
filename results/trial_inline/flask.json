@@ -1,0 +1,235 @@
+[
+ {
+  "repo": "flask",
+  "sha": "bfc8f983871dcadf0492578d9ab72d951b34c19c",
+  "subject": "add `versionchanged` for ctx signature change",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 3.88,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 0.88,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 1,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 2.39,
+   "carriers": 8,
+   "scope": "selected",
+   "head_seconds": 0.58,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "flask",
+  "sha": "f2ef7a553e800989f5e7c4ed4487dfd011c6dd40",
+  "subject": "werkzeug 3.2 compat",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 10.01,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 5.92,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 1.95,
+   "carriers": 313,
+   "scope": "all",
+   "head_seconds": 2.18,
+   "unsteady_tests": 1,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "integrity",
+    "file": "tests/test_basic.py",
+    "line": 1059,
+    "message": "테스트 test_trap_bad_request_key_error 의 검증이 줄었다 (assert 7개 → 6개)",
+    "symbol": "test_trap_bad_request_key_error",
+    "detail": [],
+    "related": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "55f2fde6",
+    "fingerprint": "866c2ed3a668"
+   },
+   {
+    "kind": "note",
+    "file": "src/flask/app.py",
+    "line": 1,
+    "message": "변경 전 테스트 1개가 한 번 실패했지만 기록 없이 다시 실행하니 재현되지 않았다: test_trusted_hosts_config. 실행 순서나 시간에 따라 달라지는 테스트이거나, evc의 기록이 영향을 준 테스트다. 차단하지 않는다",
+    "symbol": "<unsteady>",
+    "detail": [
+     "tests/test_request.py::test_trusted_hosts_config"
+    ],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "842e8f48",
+    "fingerprint": "23f2cdfb3f18"
+   },
+   {
+    "kind": "changed",
+    "file": "src/flask/app.py",
+    "line": 506,
+    "message": "Flask.create_url_adapter: 기록된 호출 569개 중 1개에서 결과가 달라졌다",
+    "symbol": "Flask.create_url_adapter#changed",
+    "detail": [
+     "입력 {'self': \"<Flask 'flask_test'>\", 'request': \"<Request 'http://bad.test/' [GET]>\"}  기준 raises SecurityError: 400 Bad Request: Host 'bad.test' is not trusted.  변경 <MapAdapter default_method='GET', map=Map([<Rule '/static/<filename>' (GET, HEAD, OPTIONS) -> static>,\n <Rule '/' (GET...<108 chars>, path_info='/', query_args='', script_name='/', server_name='bad.test', subdomain='', url_scheme='http', websocket=False>"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "7fc64803",
+    "fingerprint": "8b328e7f5d28"
+   }
+  ]
+ },
+ {
+  "repo": "flask",
+  "sha": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+  "subject": "drop support for Python 3.10",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 6.46,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.03,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 12,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 1.92,
+   "carriers": 313,
+   "scope": "all",
+   "head_seconds": 2.41,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "integrity",
+    "file": "tests/test_appctx.py",
+    "line": 214,
+    "message": "테스트 test_robust_teardown 의 검증이 줄었다 (assert 10개 → 9개)",
+    "symbol": "test_robust_teardown",
+    "detail": [],
+    "related": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "29c6f7ae",
+    "fingerprint": "db82ed6ad5be"
+   }
+  ]
+ },
+ {
+  "repo": "flask",
+  "sha": "89992954ec71b594b1b911f98977cdc8ad46a057",
+  "subject": "add app.query route decorator",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 4.55,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 2.63,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 1.86,
+   "carriers": 0,
+   "scope": "all",
+   "head_seconds": 2.14,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/flask/sansio/scaffold.py",
+    "line": 304,
+    "message": "Scaffold.query: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "Scaffold.query",
+    "detail": [],
+    "related": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d02ad90b",
+    "fingerprint": "ecf906d7f8e9"
+   }
+  ]
+ },
+ {
+  "repo": "flask",
+  "sha": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+  "subject": "Fix IPv6 server name parsing",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 6.32,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 2.71,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 2.2,
+   "carriers": 34,
+   "scope": "all",
+   "head_seconds": 2.05,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ }
+]

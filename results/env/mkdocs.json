@@ -21,8 +21,8 @@
  "group_reqs": 0,
  "req_files": [],
  "install_ok": true,
- "setup_s": 2.4,
+ "setup_s": 1.7,
  "collected": 0,
  "collect_rc": 5,
- "collect_tail": "\nno tests collected in 0.05s\n"
+ "collect_tail": "\nno tests collected in 0.08s\n"
 }

@@ -1,0 +1,481 @@
+[
+ {
+  "base": "a8e2fe536f4967c3a85c7cebe6fd8ff5953e938d",
+  "head": "b296f60a2c0c99a6e9be18798a185ec3920e7b42",
+  "changed_functions": [
+   "mitmproxy/tools/web/app.py::FilterDescription.get",
+   "mitmproxy/tools/web/app.py::ClientConnection.on_message"
+  ],
+  "errors": [],
+  "functions": {
+   "mitmproxy/tools/web/app.py::ClientConnection.on_message": {
+    "compared": 5,
+    "same": 5,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 2,
+  "base_run_s": 22.5,
+  "head_run_s": 3.6,
+  "new_functions": [
+   "mitmproxy/tools/web/app.py::FilterDescription.get"
+  ],
+  "no_carrier": [],
+  "subject": "Validate mitmweb flow filters on the backend (#8331)"
+ },
+ {
+  "base": "c491986978a6280c29977482cb18698d6523a662",
+  "head": "046618526875cad96d23043bef78b3ffd422b033",
+  "changed_functions": [
+   "mitmproxy/proxy/layers/http/_http3.py::Http3Connection._handle_event",
+   "mitmproxy/proxy/layers/http/_http3.py::Http3Connection.fail_unencodable_stream",
+   "mitmproxy/proxy/layers/http/_http3.py::Http3Client._handle_event",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.__init__",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.can_send_stream_data",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.close",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.get_next_available_stream_id",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.is_closing",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.reset_stream",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.send_stream_data",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.stop_stream",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic._stream_type",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic._use_stream",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.__init__",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection._closed",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.close_connection",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.get_open_stream_ids",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.handle_stream_event",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.reserve_stream_id",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.send_headers",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.terminate_request"
+  ],
+  "errors": [
+   {
+    "claim": "regress",
+    "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_fail_without_header"
+   }
+  ],
+  "functions": {
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.__init__": {
+    "compared": 0,
+    "same": 0,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 41,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.get_next_available_stream_id": {
+    "compared": 0,
+    "same": 0,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 128,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.send_stream_data": {
+    "compared": 205,
+    "same": 205,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.__init__": {
+    "compared": 0,
+    "same": 0,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 41,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "mitmproxy/proxy/layers/http/_http3.py::Http3Connection._handle_event": {
+    "compared": 313,
+    "same": 275,
+    "changed": 38,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 3,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "test/mitmproxy/addons/test_proxyserver.py::test_reverse_http3_and_quic_stream[http3]",
+      "call": 8,
+      "args": {
+       "self": "Http3Server()",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01.\\x00\\x00\\xd7P\\x90/\\x91\\xd3]\\x05^\\x93&\\x9a\\xec?\\x9fK\\x9e\\xc9\\xbf\\xd1Q\\x84a%B\\x7f/\\x00\\xf2\\xb5\\x85\\xediP\\x9f\\x88\\xe9j\\x139G!lG')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "gen-done yields=['Receive(RequestHeaders(stream_id=0, request=Request(GET example.mitmproxy.org:443/test), end_stream=True, replay_flow=None))', 'Receive(RequestEndOfMessage(stream_id=0))', \"SendQuicStreamData(client on 11, b'')\"]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_invalid_header",
+      "call": 7,
+      "args": {
+       "self": "Http3Server()",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01\\x0e\\x00\\x00\\xcf\\xc1P\\x88/\\x91\\xd3]\\x05\\\\\\x87\\xa7')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "gen-done yields=[\"SendQuicStreamData(client on 11, b'')\", \"CloseQuicConnection({'connection': Client({'id': '…88f188', 'address': None, 'peername': ('client', 1234), 'sockname': ('127.0.0.1', 8080), 'state': <ConnectionState.OPEN: 3>, 'transport_protocol': 'u...<429 chars>\"]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_simple",
+      "call": 7,
+      "args": {
+       "self": "Http3Server()",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01\\x0f\\x00\\x00\\xd1\\xd6\\xc1P\\x88/\\x91\\xd3]\\x05\\\\\\x87\\xa7')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "gen-done yields=['Receive(RequestHeaders(stream_id=0, request=Request(GET example.com:80/), end_stream=True, replay_flow=None))', 'Receive(RequestEndOfMessage(stream_id=0))', \"SendQuicStreamData(client on 11, b'')\"]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_response_trailers[stream]",
+      "call": 7,
+      "args": {
+       "self": "Http3Server()",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01\\x0f\\x00\\x00\\xd1\\xd6\\xc1P\\x88/\\x91\\xd3]\\x05\\\\\\x87\\xa7')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "gen-done yields=['Receive(RequestHeaders(stream_id=0, request=Request(GET example.com:80/), end_stream=True, replay_flow=None))', 'Receive(RequestEndOfMessage(stream_id=0))', \"SendQuicStreamData(client on 11, b'')\"]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_response_trailers[]",
+      "call": 7,
+      "args": {
+       "self": "Http3Server()",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01\\x0f\\x00\\x00\\xd1\\xd6\\xc1P\\x88/\\x91\\xd3]\\x05\\\\\\x87\\xa7')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "gen-done yields=['Receive(RequestHeaders(stream_id=0, request=Request(GET example.com:80/), end_stream=True, replay_flow=None))', 'Receive(RequestEndOfMessage(stream_id=0))', \"SendQuicStreamData(client on 11, b'')\"]",
+      "new_raise": false
+     }
+    ]
+   },
+   "mitmproxy/proxy/layers/http/_http3.py::Http3Client._handle_event": {
+    "compared": 40,
+    "same": 35,
+    "changed": 5,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 1,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_no_data_on_closed_stream",
+      "call": 6,
+      "args": {
+       "self": "Http3Client()",
+       "event": "RequestHeaders(stream_id=1, request=Request(GET example.com:80/), end_stream=True, replay_flow=None)"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "gen-done yields=[\"SendQuicStreamData(server on 6, b'')\", \"SendQuicStreamData(server on 0, [end_stream] b'\\\\x01\\\\x06\\\\x00\\\\x00\\\\xd1\\\\xd6\\\\xc1\\\\xc4')\"]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_ignore_wrong_order",
+      "call": 7,
+      "args": {
+       "self": "Http3Client()",
+       "event": "RequestEndOfMessage(stream_id=1)"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "gen-done yields=[\"Log('Received RequestEndOfMessage(stream_id=0) unexpectedly: Cannot send data before the headers', info)\"]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_informational_response",
+      "call": 6,
+      "args": {
+       "self": "Http3Client()",
+       "event": "RequestHeaders(stream_id=1, request=Request(GET example.com:80/), end_stream=True, replay_flow=None)"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "gen-done yields=[\"SendQuicStreamData(server on 6, b'')\", \"SendQuicStreamData(server on 0, [end_stream] b'\\\\x01\\\\x06\\\\x00\\\\x00\\\\xd1\\\\xd6\\\\xc1\\\\xc4')\"]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_goaway",
+      "call": 6,
+      "args": {
+       "self": "Http3Client()",
+       "event": "RequestHeaders(stream_id=1, request=Request(GET example.com:80/), end_stream=True, replay_flow=None)"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "gen-done yields=[\"SendQuicStreamData(server on 6, b'')\", \"SendQuicStreamData(server on 0, [end_stream] b'\\\\x01\\\\x06\\\\x00\\\\x00\\\\xd1\\\\xd6\\\\xc1\\\\xc4')\"]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_ignore_after_stream_ended",
+      "call": 6,
+      "args": {
+       "self": "Http3Client()",
+       "event": "RequestHeaders(stream_id=1, request=Request(GET example.com:80/), end_stream=True, replay_flow=None)"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "gen-done yields=[\"SendQuicStreamData(server on 6, b'')\", \"SendQuicStreamData(server on 0, [end_stream] b'\\\\x01\\\\x06\\\\x00\\\\x00\\\\xd1\\\\xd6\\\\xc1\\\\xc4')\"]",
+      "new_raise": false
+     }
+    ]
+   },
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection._closed": {
+    "compared": 266,
+    "same": 266,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.handle_stream_event": {
+    "compared": 266,
+    "same": 233,
+    "changed": 33,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "test/mitmproxy/addons/test_proxyserver.py::test_reverse_http3_and_quic_stream[http3]",
+      "call": 6,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01.\\x00\\x00\\xd7P\\x90/\\x91\\xd3]\\x05^\\x93&\\x9a\\xec?\\x9fK\\x9e\\xc9\\xbf\\xd1Q\\x84a%B\\x7f/\\x00\\xf2\\xb5\\x85\\xediP\\x9f\\x88\\xe9j\\x139G!lG')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "[HeadersReceived(headers=[(b':scheme', b'https'), (b':authority', b'example.mitmproxy.org'), (b':method', b'GET'), (b':path', b'/test'), (b'x-request', b'justheaders')], stream_id=0, stream_ended=True, is_trailers=False)]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_invalid_header",
+      "call": 6,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01\\x0e\\x00\\x00\\xcf\\xc1P\\x88/\\x91\\xd3]\\x05\\\\\\x87\\xa7')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "[HeadersReceived(headers=[(b':method', b'CONNECT'), (b':path', b'/'), (b':authority', b'example.com')], stream_id=0, stream_ended=True, is_trailers=False)]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_simple",
+      "call": 6,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01\\x0f\\x00\\x00\\xd1\\xd6\\xc1P\\x88/\\x91\\xd3]\\x05\\\\\\x87\\xa7')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "[HeadersReceived(headers=[(b':method', b'GET'), (b':scheme', b'http'), (b':path', b'/'), (b':authority', b'example.com')], stream_id=0, stream_ended=True, is_trailers=False)]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_response_trailers[stream]",
+      "call": 6,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01\\x0f\\x00\\x00\\xd1\\xd6\\xc1P\\x88/\\x91\\xd3]\\x05\\\\\\x87\\xa7')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "[HeadersReceived(headers=[(b':method', b'GET'), (b':scheme', b'http'), (b':path', b'/'), (b':authority', b'example.com')], stream_id=0, stream_ended=True, is_trailers=False)]",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::test_response_trailers[]",
+      "call": 6,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "event": "QuicStreamDataReceived(client on 0, [end_stream] b'\\x01\\x0f\\x00\\x00\\xd1\\xd6\\xc1P\\x88/\\x91\\xd3]\\x05\\\\\\x87\\xa7')"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'",
+      "head": "[HeadersReceived(headers=[(b':method', b'GET'), (b':scheme', b'http'), (b':path', b'/'), (b':authority', b'example.com')], stream_id=0, stream_ended=True, is_trailers=False)]",
+      "new_raise": false
+     }
+    ]
+   },
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.get_open_stream_ids": {
+    "compared": 2,
+    "same": 2,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.reset_stream": {
+    "compared": 0,
+    "same": 0,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 1,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.send_headers": {
+    "compared": 4,
+    "same": 0,
+    "changed": 4,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_no_data_on_closed_stream",
+      "call": 0,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "stream_id": "0",
+       "headers": "[(b':method', b'GET'), (b':scheme', b'http'), (b':path', b'/'), (b'content-length', b'0')]",
+       "end_stream": "True"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "None",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_informational_response",
+      "call": 0,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "stream_id": "0",
+       "headers": "[(b':method', b'GET'), (b':scheme', b'http'), (b':path', b'/'), (b'content-length', b'0')]",
+       "end_stream": "True"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "None",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_goaway",
+      "call": 0,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "stream_id": "0",
+       "headers": "[(b':method', b'GET'), (b':scheme', b'http'), (b':path', b'/'), (b'content-length', b'0')]",
+       "end_stream": "True"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "None",
+      "new_raise": false
+     },
+     {
+      "test": "test/mitmproxy/proxy/layers/http/test_http3.py::TestClient::test_ignore_after_stream_ended",
+      "call": 0,
+      "args": {
+       "self": "<mitmproxy.proxy.layers.http._http_h3.LayeredH3Connection object at 0x?>",
+       "stream_id": "0",
+       "headers": "[(b':method', b'GET'), (b':scheme', b'http'), (b':path', b'/'), (b'content-length', b'0')]",
+       "end_stream": "True"
+      },
+      "base": "raises AttributeError: 'MockQuic' object has no attribute 'is_closing'",
+      "head": "None",
+      "new_raise": false
+     }
+    ]
+   }
+  },
+  "carriers": 40,
+  "base_run_s": 35.0,
+  "head_run_s": 6.0,
+  "new_functions": [
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.reserve_stream_id",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.terminate_request",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic._stream_type",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic._use_stream",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.can_send_stream_data",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.is_closing",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.stop_stream"
+  ],
+  "no_carrier": [
+   "mitmproxy/proxy/layers/http/_http3.py::Http3Connection.fail_unencodable_stream",
+   "mitmproxy/proxy/layers/http/_http_h3.py::MockQuic.close",
+   "mitmproxy/proxy/layers/http/_http_h3.py::LayeredH3Connection.close_connection"
+  ],
+  "subject": "Update to aioquic 1.9.0 (#8642)"
+ },
+ {
+  "base": "f7701d5f6b69e103bcc4995a641447ae70574e99",
+  "head": "423328435b6a1e300badc17d3ec81837335d5d9e",
+  "changed_functions": [
+   "mitmproxy/addons/clientplayback.py::ReplayHandler.log"
+  ],
+  "errors": [],
+  "functions": {
+   "mitmproxy/addons/clientplayback.py::ReplayHandler.log": {
+    "compared": 3,
+    "same": 3,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 19,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 9,
+  "base_run_s": 35.2,
+  "head_run_s": 2.7,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Show the traceback when client replay crashes (#8614)"
+ },
+ {
+  "base": "3da37a52218f47478ae992c49447136c0a44fa54",
+  "head": "0c08a9b7035cefbc962ed1f0bb079e465d64cf9f",
+  "changed_functions": [
+   "mitmproxy/addonmanager.py::AddonManager.trigger_event"
+  ],
+  "errors": [],
+  "functions": {
+   "mitmproxy/addonmanager.py::AddonManager.trigger_event": {
+    "compared": 225,
+    "same": 225,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 188,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 59,
+  "base_run_s": 33.7,
+  "head_run_s": 17.2,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Skip addons that don't implement an event in trigger_event (#8577)"
+ }
+]

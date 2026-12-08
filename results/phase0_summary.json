@@ -390,10 +390,7 @@
    "name": "attrs",
    "functions": 4,
    "mutants": 29,
-   "killed": 28,
-   "survived": 1,
-   "surv_surfaced": 0,
-   "surv_new_raise": 0
+   "killed": 29
   },
   {
    "name": "click",
@@ -455,16 +452,16 @@
  ],
  "mutants_total": {
   "mutants": 169,
-  "killed": 147,
-  "survived": 22,
+  "killed": 148,
+  "survived": 21,
   "surv_surfaced": 6,
   "surv_new_raise": 0
  },
  "s1_total": {
   "commits": 48,
   "changed_functions": 831,
-  "functions_compared": 78,
-  "functions_with_change": 20,
+  "functions_compared": 300,
+  "functions_with_change": 22,
   "new_functions": 31,
   "error_regress": 11,
   "error_safe": 3

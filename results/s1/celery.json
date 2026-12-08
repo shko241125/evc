@@ -1,0 +1,247 @@
+[
+ {
+  "base": "36fd466f0c1d9e29d378abb0f4148bad1aa450a4",
+  "head": "88615b3f18c635fe0a6af58ecc08dc30dd296097",
+  "changed_functions": [
+   "celery/canvas.py::Signature.replace",
+   "celery/canvas.py::Signature._stamp_headers",
+   "celery/canvas.py::Signature.stamp_links",
+   "celery/canvas.py::group._freeze_unroll"
+  ],
+  "errors": [],
+  "functions": {
+   "celery/canvas.py::group._freeze_unroll": {
+    "compared": 43,
+    "same": 43,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 540,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "celery/canvas.py::Signature.stamp_links": {
+    "compared": 3804,
+    "same": 3804,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 1049,
+    "unstable": 274,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "celery/canvas.py::Signature._stamp_headers": {
+    "compared": 4016,
+    "same": 3989,
+    "changed": 27,
+    "new_raise": 0,
+    "drift": 955,
+    "unstable": 284,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "t/unit/tasks/test_stamping.py::test_canvas_stamping::test_stamp_in_options[stamped_canvas-canvas_workflow11-stamping_visitor1]",
+      "call": 20,
+      "args": {
+       "self": "sig1()",
+       "visitor_headers": "{}",
+       "append_stamps": "False",
+       "self_headers": "True",
+       "headers": "{'stamped_headers': []}"
+      },
+      "base": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_signature', 'on_chain_start']}",
+      "head": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_signature']}",
+      "new_raise": false
+     },
+     {
+      "test": "t/unit/tasks/test_stamping.py::test_canvas_stamping::test_stamp_in_options[stamped_canvas-canvas_workflow11-stamping_visitor1]",
+      "call": 21,
+      "args": {
+       "self": "sig2()",
+       "visitor_headers": "{}",
+       "append_stamps": "False",
+       "self_headers": "True",
+       "headers": "{'stamped_headers': []}"
+      },
+      "base": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_signature', 'on_chain_start']}",
+      "head": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_signature']}",
+      "new_raise": false
+     },
+     {
+      "test": "t/unit/tasks/test_stamping.py::test_canvas_stamping::test_stamp_in_options[stamped_canvas-canvas_workflow11-stamping_visitor1]",
+      "call": 23,
+      "args": {
+       "self": "sig3()",
+       "visitor_headers": "{}",
+       "append_stamps": "False",
+       "self_headers": "True",
+       "headers": "{'stamped_headers': []}"
+      },
+      "base": "{'stamped_headers': ['on_chord_body', 'on_chord_header_start', 'on_signature', 'on_chain_start', 'on_group_start']}",
+      "head": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_chord_body', 'on_signature']}",
+      "new_raise": false
+     },
+     {
+      "test": "t/unit/tasks/test_stamping.py::test_canvas_stamping::test_stamp_in_options[stamped_canvas-canvas_workflow11-stamping_visitor2]",
+      "call": 20,
+      "args": {
+       "self": "sig1()",
+       "visitor_headers": "{}",
+       "append_stamps": "False",
+       "self_headers": "True",
+       "headers": "{'stamped_headers': []}"
+      },
+      "base": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_signature', 'on_chain_start']}",
+      "head": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_signature']}",
+      "new_raise": false
+     },
+     {
+      "test": "t/unit/tasks/test_stamping.py::test_canvas_stamping::test_stamp_in_options[stamped_canvas-canvas_workflow11-stamping_visitor2]",
+      "call": 21,
+      "args": {
+       "self": "sig2()",
+       "visitor_headers": "{}",
+       "append_stamps": "False",
+       "self_headers": "True",
+       "headers": "{'stamped_headers': []}"
+      },
+      "base": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_signature', 'on_chain_start']}",
+      "head": "{'stamped_headers': ['on_group_start', 'on_chord_header_start', 'on_signature']}",
+      "new_raise": false
+     }
+    ]
+   },
+   "celery/canvas.py::Signature.replace": {
+    "compared": 3,
+    "same": 3,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 394,
+  "base_run_s": 200.1,
+  "head_run_s": 12.2,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Fix canvas issues with group result order, signature replacement, and stamping (#11203)"
+ },
+ {
+  "base": "e9239d3de3e5523d1e75e93cf2fab9b2e5b65e32",
+  "head": "d3548df3b98ece4b6d1968662177457e0af29307",
+  "changed_functions": [
+   "celery/concurrency/base.py::apply_target",
+   "celery/worker/request.py::Request.execute_using_pool",
+   "celery/worker/request.py::Request._new_accept_callback",
+   "celery/worker/request.py::Request._new_accept_callback.on_accepted",
+   "celery/worker/request.py::create_request_cls.Request.execute_using_pool"
+  ],
+  "errors": [],
+  "functions": {
+   "celery/concurrency/base.py::apply_target": {
+    "compared": 6,
+    "same": 6,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 19,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 19,
+  "base_run_s": 200.0,
+  "head_run_s": 33.8,
+  "new_functions": [
+   "celery/worker/request.py::Request._new_accept_callback",
+   "celery/worker/request.py::Request._new_accept_callback.on_accepted"
+  ],
+  "no_carrier": [
+   "celery/worker/request.py::Request.execute_using_pool",
+   "celery/worker/request.py::create_request_cls.Request.execute_using_pool"
+  ],
+  "subject": "Skip revoked or expired queued tasks in non-signal-safe pools (#11205)"
+ },
+ {
+  "base": "90d8e013a9c71708cb95e2109effa7e764ad83b3",
+  "head": "e9239d3de3e5523d1e75e93cf2fab9b2e5b65e32",
+  "changed_functions": [
+   "celery/worker/worker.py::WorkController._send_worker_shutdown",
+   "celery/worker/worker.py::WorkController.terminate"
+  ],
+  "errors": [],
+  "functions": {
+   "celery/worker/worker.py::WorkController._send_worker_shutdown": {
+    "compared": 2,
+    "same": 2,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 1,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "celery/worker/worker.py::WorkController.terminate": {
+    "compared": 1,
+    "same": 1,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 4,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 8,
+  "base_run_s": 200.0,
+  "head_run_s": 37.8,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "worker: send worker_shutdown on cold shutdown (SIGQUIT) (#11104)"
+ },
+ {
+  "base": "26ac5f57add029f77c4c667ebc944b78a53e04d8",
+  "head": "90d8e013a9c71708cb95e2109effa7e764ad83b3",
+  "changed_functions": [
+   "celery/backends/redis.py::ResultConsumer.consume_from",
+   "celery/backends/redis.py::ResultConsumer._drain_received"
+  ],
+  "errors": [
+   {
+    "claim": "regress",
+    "test": "t/unit/backends/test_redis.py::test_RedisResultConsumer::test_pubsub_operations_hold_pubsub_lock"
+   }
+  ],
+  "functions": {
+   "celery/backends/redis.py::ResultConsumer.consume_from": {
+    "compared": 29,
+    "same": 29,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 22,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 21,
+  "base_run_s": 200.0,
+  "head_run_s": 9.1,
+  "new_functions": [
+   "celery/backends/redis.py::ResultConsumer._drain_received"
+  ],
+  "no_carrier": [],
+  "subject": "Read the Redis result consumer's replies when sending a task (#11200)"
+ }
+]

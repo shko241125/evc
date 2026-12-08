@@ -1,0 +1,348 @@
+{
+ "name": "httpx",
+ "stratum": "service",
+ "env_ok": false,
+ "commits": [
+  {
+   "sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+   "base": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3",
+   "date": "2026-11-26T15:49:11+00:00",
+   "subject": "Fix Python version in publish.yml (#3872)",
+   "opaque": [
+    {
+     "file": ".github/workflows/publish.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "c894c553dbbc6ecc25843d9ea8159a1e826f01d3",
+   "base": "7cff5f79bc78649bbcd3fd9aa7a74c86e0f63016",
+   "date": "2026-11-26T15:11:52+00:00",
+   "subject": "Release 0.29 (#3871)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "httpx/__version__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "7cff5f79bc78649bbcd3fd9aa7a74c86e0f63016",
+   "base": "08cf535b34a242829883baab36ea7af08a35e2a8",
+   "date": "2026-11-16T19:43:14+00:00",
+   "subject": "Add Python 3.14 to the test matrix (#3836)",
+   "opaque": [
+    {
+     "file": ".github/workflows/test-suite.yml",
+     "category": "ci"
+    },
+    {
+     "file": "requirements.txt",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "08cf535b34a242829883baab36ea7af08a35e2a8",
+   "base": "fdc0b4d62b8786be3528e89580ce7af4774ed3eb",
+   "date": "2026-11-16T14:04:30+00:00",
+   "subject": "Update PR template (#3834)",
+   "opaque": [
+    {
+     "file": ".github/PULL_REQUEST_TEMPLATE.md",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "fdc0b4d62b8786be3528e89580ce7af4774ed3eb",
+   "base": "c34809e815221374e8b334fc39a21063daac921e",
+   "date": "2026-11-16T13:36:51+00:00",
+   "subject": "Revise contributing guidelines for HTTPX (#3831)",
+   "opaque": [
+    {
+     "file": ".github/CONTRIBUTING.md",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "c34809e815221374e8b334fc39a21063daac921e",
+   "base": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+   "date": "2026-11-16T13:02:13+00:00",
+   "subject": "Version 1.0 (#3832)",
+   "opaque": [
+    {
+     "file": ".github/workflows/test-suite.yml",
+     "category": "ci"
+    },
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "requirements.txt",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "httpx/__version__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+   "base": "ae1b9f66238f75ced3ced5e4485408435de10768",
+   "date": "2026-02-23T10:40:42+00:00",
+   "subject": "Adapt test_response_decode_text_using_autodetect for chardet 6.0 (#3773)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/models/test_responses.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "ae1b9f66238f75ced3ced5e4485408435de10768",
+   "base": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+   "date": "2025-12-10T18:58:48+04:00",
+   "subject": "Expose `FunctionAuth` in `__all__` (#3699)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "httpx/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      29
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "httpx/_auth.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      19
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "ca097c96f97d8d2a5da09b8ca736c7e78a2467f6",
+   "base": "def4778d622e8bf49a9fea4dda78cca4cf666d8a",
+   "date": "2025-12-10T18:47:31+04:00",
+   "subject": "docs/ssl: fix typo (#3703)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/advanced/ssl.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "def4778d622e8bf49a9fea4dda78cca4cf666d8a",
+   "base": "435e1dac899adeb0c156c00721ecbb1124d75842",
+   "date": "2025-10-16T10:04:38+01:00",
+   "subject": "Fixed a syntax error in the file upload example (#3692)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/quickstart.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "435e1dac899adeb0c156c00721ecbb1124d75842",
+   "base": "4b23574cf83307ce27d3b14b4a425dc58c57d28d",
+   "date": "2025-10-04T18:38:23+01:00",
+   "subject": "Bump actions/setup-python from 5 to 6 (#3677)",
+   "opaque": [
+    {
+     "file": ".github/workflows/publish.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/test-suite.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "4b23574cf83307ce27d3b14b4a425dc58c57d28d",
+   "base": "652f051feaf1ab2828e1812eb0c48f9046a8b5ce",
+   "date": "2025-09-16T14:23:31+01:00",
+   "subject": "Update dependencies (#3665)",
+   "opaque": [
+    {
+     "file": "requirements.txt",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "652f051feaf1ab2828e1812eb0c48f9046a8b5ce",
+   "base": "3fee27838e9fd0cb528861e41f3ff98164081a4b",
+   "date": "2025-09-11T11:59:20+01:00",
+   "subject": "Documentation for SSL_CERT_FILE and SSL_CERT_DIR (#3579)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/advanced/ssl.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/environment_variables.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "3fee27838e9fd0cb528861e41f3ff98164081a4b",
+   "base": "bc00d2bd9f715b3b848925e0c259887409bceabc",
+   "date": "2025-09-05T15:30:31+01:00",
+   "subject": "[docs] Remove load_ssl_context & load_verify_locations DEBUG log (#3589)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/logging.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "bc00d2bd9f715b3b848925e0c259887409bceabc",
+   "base": "767cf6baa608a56d03f8fe438a39c2013904f0ae",
+   "date": "2025-09-05T15:19:37+01:00",
+   "subject": "Update compatibility.md with documentation of exceptions differences (#3649)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/compatibility.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  }
+ ]
+}

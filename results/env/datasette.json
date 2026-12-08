@@ -1,0 +1,33 @@
+{
+ "name": "datasette",
+ "stratum": "service",
+ "url": "https://github.com/simonw/datasette",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "3eeecaa98f9bc016dc0eaae2e47b85e02bc01dea",
+ "head_date": "2026-12-06T23:08:14-08:00",
+ "extras": [],
+ "group_reqs": 22,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 5.1,
+ "collected": 5143,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

@@ -1,0 +1,1128 @@
+{
+ "name": "click",
+ "stratum": "library",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "34e513b402804d0ab489b586ab3d7eb90a261bda",
+   "base": "884772088134d701385458a99bb6da0a5bb80d42",
+   "date": "2026-11-16T14:22:16+04:00",
+   "subject": "Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_utils/test_sentinel.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/click/_utils.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      7
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/_utils.py",
+     "qualname": "Sentinel.__reduce_ex__",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      22
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 11.8,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 3,
+     "rc": 0,
+     "s": 1.1,
+     "truncated": false,
+     "summary": "137 passed, 1 skipped in 0.30s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 9.7,
+     "truncated": false,
+     "summary": "2628 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.97s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "884772088134d701385458a99bb6da0a5bb80d42",
+   "base": "e38188e9e205005d5af5f9e59df51904c984586a",
+   "date": "2026-11-14T14:56:29+04:00",
+   "subject": "Use `t.Self` and `catch_warnings()` filter arguments",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_arguments.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_deprecations.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_options.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/click/_compat.py",
+     "qualname": "_AtomicFile.__enter__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      477
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/_termui_impl.py",
+     "qualname": "ProgressBar.__enter__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      116
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Context._make_sub_context",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      874
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/utils.py",
+     "qualname": "_LazyFile.__enter__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      180
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/utils.py",
+     "qualname": "_KeepOpenFile.__enter__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      219
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 12.2,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 7,
+     "rc": 0,
+     "s": 1.7,
+     "truncated": false,
+     "summary": "439 passed, 1 skipped in 0.95s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 9.4,
+     "truncated": false,
+     "summary": "2626 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.80s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "a2b9b2f29580aa253fdbc210718f047a1e98b916",
+   "base": "8abb77a8432e03ed14a95f972b44f905279415a7",
+   "date": "2026-11-12T16:59:21+04:00",
+   "subject": "Drop support for Python 3.10",
+   "opaque": [
+    {
+     "file": ".github/workflows/nightly.yaml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/tests.yaml",
+     "category": "ci"
+    },
+    {
+     "file": "examples/aliases/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/colors/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/completion/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/complex/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/imagepipe/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/inout/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/naval/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/repo/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/termui/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "examples/validation/pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_basic.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_options.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_aliased_group.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_confirmation_option.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_edit.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_group_kw_options.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_help_option.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_options.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_password_option.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_path.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_progressbar.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_prompt.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_simple_example.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/typing/typing_version_option.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/click/core.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      51,
+      52
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Context.__enter__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      577
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/decorators.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      17
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/decorators.py",
+     "qualname": "pass_context",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      29
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/decorators.py",
+     "qualname": "pass_obj",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      41
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/decorators.py",
+     "qualname": "make_pass_decorator",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      72
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/decorators.py",
+     "qualname": "make_pass_decorator.decorator",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      73
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/decorators.py",
+     "qualname": "pass_meta_key",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      111
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/decorators.py",
+     "qualname": "pass_meta_key.decorator",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      112
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/types.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      250,
+      251,
+      319,
+      320,
+      321,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/utils.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      24
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 12.4,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 8,
+     "rc": 0,
+     "s": 1.3,
+     "truncated": false,
+     "summary": "318 passed, 1 skipped in 0.73s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 10.1,
+     "truncated": false,
+     "summary": "2623 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.51s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "cad975587f91ca2c9dde0ccaaaa75aa33a39554c",
+   "base": "8abb77a8432e03ed14a95f972b44f905279415a7",
+   "date": "2026-11-12T14:29:41+04:00",
+   "subject": "The parameter receives an open file object, not a path",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/handling-files.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+   "base": "8abb77a8432e03ed14a95f972b44f905279415a7",
+   "date": "2026-11-12T13:00:57+04:00",
+   "subject": "Help pages no longer break a line within a hyphenated word",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/documentation.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_compat.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_formatting.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/click/_textwrap.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      7,
+      10
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/_textwrap.py",
+     "qualname": "TextWrapper._wrap_chunks",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      37,
+      39,
+      68,
+      70,
+      71,
+      74
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/formatting.py",
+     "qualname": "wrap_text",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      67,
+      72
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 12.4,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 0,
+     "s": 1.0,
+     "truncated": false,
+     "summary": "105 passed in 0.42s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 10.4,
+     "truncated": false,
+     "summary": "2626 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.77s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "94ad94f33ca7e0a04748cf9c084e343e7a608dfa",
+   "base": "16da191cb11639a6386178303c1d6ceaa1967bad",
+   "date": "2026-11-06T12:33:59+04:00",
+   "subject": "Document Click UI scope and give `click-contrib` its own section",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/contrib.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/faqs.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+   "base": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+   "date": "2026-11-06T11:20:06+04:00",
+   "subject": "Add `context_settings` parameter to `CliRunner.invoke`",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/testing.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_termui.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_testing.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/click/testing.py",
+     "qualname": "CliRunner.invoke",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      688,
+      726
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 15.9,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 3,
+     "rc": 0,
+     "s": 5.3,
+     "truncated": false,
+     "summary": "788 passed, 1 skipped, 30000 deselected in 3.99s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 9.7,
+     "truncated": false,
+     "summary": "2288 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.36s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "40134e1a8521d655984877abfbe80b87e3e67b49",
+   "base": "16da191cb11639a6386178303c1d6ceaa1967bad",
+   "date": "2026-11-06T11:11:34+04:00",
+   "subject": "Add Python 3.15 to the test matrix",
+   "opaque": [
+    {
+     "file": ".github/workflows/nightly.yaml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/tests.yaml",
+     "category": "ci"
+    },
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "base": "1ff766d6a38cf80d9b881e629ec5037e793c2bcf",
+   "date": "2026-11-05T22:25:43-08:00",
+   "subject": "Release version 8.5.1",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "1ff766d6a38cf80d9b881e629ec5037e793c2bcf",
+   "base": "16da191cb11639a6386178303c1d6ceaa1967bad",
+   "date": "2026-11-05T22:24:46-08:00",
+   "subject": "Remove documentation changelog entry.",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "df7fe0b97297d07748dc2f88008e2bd136e0cf43",
+   "base": "4fd4206320e521878c1a8b532a6e1abe03622e9f",
+   "date": "2026-11-06T09:06:58+04:00",
+   "subject": "Remove issue and PR references outside the changelog",
+   "opaque": [
+    {
+     "file": ".github/ISSUE_TEMPLATE/bug-report.md",
+     "category": "ci"
+    },
+    {
+     "file": ".github/ISSUE_TEMPLATE/config.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/upgrade-guides.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_abort_interrupt.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_arguments.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_basic.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_commands.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_context.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_defaults.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_formatting.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_options.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_stream_lifecycle.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_termui.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_testing.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_types/test_File.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_types/test_convert_type.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_utils/test_echo.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_utils/test_echo_via_pager.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_utils/test_prompt.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_utils/test_style.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 7,
+   "units": [
+    {
+     "file": "src/click/_termui_impl.py",
+     "qualname": "_resolve_pager_command",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      433
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Context.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      365
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Command.parse_args",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      1368,
+      1383
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Parameter.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2356
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Parameter.process_value",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2658
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Parameter.handle_parse_result",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2781
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Option.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      3004
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Option.get_default",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      3244
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Option.process_value",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      3686
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "qualname": "ZshComplete.format_completion",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      466
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 10.5,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 5,
+     "rc": 0,
+     "s": 1.1,
+     "truncated": false,
+     "summary": "169 passed in 0.49s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 8.5,
+     "truncated": false,
+     "summary": "2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.20s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "9048ab0c885f3a5a320f00559d0cbb8769113741",
+   "base": "5125851aaa19840c82b9811193b2c2d6cf245326",
+   "date": "2026-11-05T15:36:50+04:00",
+   "subject": "Bump `pypa/gh-action-pypi-publish` to `v1.14.3`",
+   "opaque": [
+    {
+     "file": ".github/workflows/publish.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "ff0c3692a06e3bbf464ab31fe745cce02dfd16ca",
+   "base": "5125851aaa19840c82b9811193b2c2d6cf245326",
+   "date": "2026-11-05T11:54:46+04:00",
+   "subject": "Add a standalone application guide for Nuitka",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/index.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/standalone-apps-briefcase.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/standalone-apps-nuitka.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "c4dd0cd968f61d0ee7a163af810bd695ed893ec3",
+   "base": "5e7cf6b6db197de4259e91b299bd4313beb481b4",
+   "date": "2026-10-31T16:43:45+04:00",
+   "subject": "Stop passing a deprecated command's help text through `gettext`",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_commands.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/click/core.py",
+     "qualname": "Command.get_short_help_str",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1259
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/click/core.py",
+     "qualname": "Command.format_help_text",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1292
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 10.3,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 4,
+     "rc": 0,
+     "s": 1.0,
+     "truncated": false,
+     "summary": "162 passed in 0.43s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 8.5,
+     "truncated": false,
+     "summary": "2112 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.05s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "5c1963ae06bf17094f67dcb8f64c089ef1e52209",
+   "base": "8c73ff134480f436faa0d041bd19aaf949aac22c",
+   "date": "2026-10-29T18:29:12+04:00",
+   "subject": "Document `less` interruption behavior",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/faqs.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

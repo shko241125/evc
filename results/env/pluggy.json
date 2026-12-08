@@ -1,0 +1,33 @@
+{
+ "name": "pluggy",
+ "stratum": "library",
+ "url": "https://github.com/pytest-dev/pluggy",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "2812c0c25701604a52158dd5e278ad3b21bbf1dd",
+ "head_date": "2026-12-06T16:39:00-05:00",
+ "extras": [],
+ "group_reqs": 4,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 6.5,
+ "collected": 229,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

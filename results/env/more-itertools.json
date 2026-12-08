@@ -1,0 +1,41 @@
+{
+ "name": "more-itertools",
+ "stratum": "library",
+ "url": "https://github.com/more-itertools/more-itertools",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/development.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/testing.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "5427503d0d3e9d2cfe839c90942d9d1fe3ebc0e0",
+ "head_date": "2026-12-07T14:59:56-06:00",
+ "extras": [],
+ "group_reqs": 0,
+ "req_files": [
+  "requirements/development.txt",
+  "requirements/testing.txt"
+ ],
+ "install_ok": true,
+ "setup_s": 3.3,
+ "collected": 776,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

@@ -1,0 +1,299 @@
+{
+ "name": "marshmallow",
+ "stratum": "library",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "567dfde1763c0bf84434f0fc180e6eed4f2c6801",
+   "base": "6343f29e1510c92d9dea4848a730ba066d7f62fc",
+   "date": "2026-11-30T21:38:27-05:00",
+   "subject": "Update astral-sh/setup-uv action to v10.4.0 (#3129)",
+   "opaque": [
+    {
+     "file": ".github/workflows/build-release.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "6343f29e1510c92d9dea4848a730ba066d7f62fc",
+   "base": "215681db77147e43118ccd3b9269b7150ba545c9",
+   "date": "2026-11-30T21:38:18-05:00",
+   "subject": "Lock file maintenance (#3130)",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "215681db77147e43118ccd3b9269b7150ba545c9",
+   "base": "b4bdecd4749ed20cf5cdc70f157dfa781fe27bde",
+   "date": "2026-11-28T23:48:16+01:00",
+   "subject": "Update CHANGELOG",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "b4bdecd4749ed20cf5cdc70f157dfa781fe27bde",
+   "base": "8dd74114b3fce353bf19a6a6ec24e969b5771964",
+   "date": "2026-11-28T23:48:16+01:00",
+   "subject": "Improve TimeDelta error handling (overflow, boolean)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_deserialization.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/marshmallow/fields.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1533
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/marshmallow/fields.py",
+     "qualname": "TimeDelta._deserialize",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1564,
+      1567,
+      1568,
+      1574
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 6.0,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 6,
+     "rc": 0,
+     "s": 1.3,
+     "truncated": false,
+     "summary": "278 passed in 0.60s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 3.8,
+     "truncated": false,
+     "summary": "1195 passed in 2.75s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "8dd74114b3fce353bf19a6a6ec24e969b5771964",
+   "base": "80554f65b008329b9ef48f3ddd9095aaa08f4ee8",
+   "date": "2026-11-27T16:45:40+01:00",
+   "subject": "Update dependency soupsieve to v4 [SECURITY]",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "80554f65b008329b9ef48f3ddd9095aaa08f4ee8",
+   "base": "fa913ca6063b22f5dd6a7238878baf255d93b30e",
+   "date": "2026-11-26T10:33:26+01:00",
+   "subject": "Update dependency soupsieve to v4 [SECURITY]",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "fa913ca6063b22f5dd6a7238878baf255d93b30e",
+   "base": "f268f0c4d12c4edb43743ca5703eed7954320245",
+   "date": "2026-11-24T10:13:38+01:00",
+   "subject": "Update dependency soupsieve to v4 [SECURITY]",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "f268f0c4d12c4edb43743ca5703eed7954320245",
+   "base": "7bc5ad52b1c7df912158536d83ae62968578d6c5",
+   "date": "2026-11-18T14:09:39-06:00",
+   "subject": "Include the full AI policy in a collapsed note",
+   "opaque": [
+    {
+     "file": ".github/workflows/enforce-issue-assignment.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "7bc5ad52b1c7df912158536d83ae62968578d6c5",
+   "base": "3e2276c1cedaeec51d80066710f9ba85c04d0d83",
+   "date": "2026-11-18T14:09:39-06:00",
+   "subject": "Require a closing issue reference",
+   "opaque": [
+    {
+     "file": ".github/workflows/enforce-issue-assignment.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "3e2276c1cedaeec51d80066710f9ba85c04d0d83",
+   "base": "95766783214022c688633a2d583f78890a139058",
+   "date": "2026-11-18T14:09:39-06:00",
+   "subject": "Allow authorized app integration",
+   "opaque": [
+    {
+     "file": ".github/renovate.json",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/enforce-issue-assignment.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "95766783214022c688633a2d583f78890a139058",
+   "base": "43bc7e45d6ff3ff9972c172794be83d66467d95d",
+   "date": "2026-11-18T14:09:39-06:00",
+   "subject": "pull_request_target is safe without a downstream checkout",
+   "opaque": [
+    {
+     "file": ".github/workflows/enforce-issue-assignment.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "43bc7e45d6ff3ff9972c172794be83d66467d95d",
+   "base": "098161094574e231a5ddd3d50da1674ef9ffc77e",
+   "date": "2026-11-18T14:09:39-06:00",
+   "subject": "Enforce issue assignment for PRs",
+   "opaque": [
+    {
+     "file": ".github/workflows/enforce-issue-assignment.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "098161094574e231a5ddd3d50da1674ef9ffc77e",
+   "base": "ee2e2612c67f1ed99e84f060d6814dd3c0e04d2c",
+   "date": "2026-11-18T14:09:39-06:00",
+   "subject": "Allow renovate bot PRs without issues",
+   "opaque": [
+    {
+     "file": ".github/renovate.json",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "ee2e2612c67f1ed99e84f060d6814dd3c0e04d2c",
+   "base": "777ff66039fd939fc509226a33586bc3209df301",
+   "date": "2026-11-17T19:31:54-05:00",
+   "subject": "Update dependency soupsieve to v4 [SECURITY] (#3118)",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "777ff66039fd939fc509226a33586bc3209df301",
+   "base": "a38b7f6842042e65fd1a485ed152ca99f87880c0",
+   "date": "2026-11-13T11:42:09+01:00",
+   "subject": "Update dependency soupsieve to v4 [SECURITY]",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

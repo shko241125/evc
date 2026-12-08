@@ -1,0 +1,374 @@
+[
+ {
+  "function": "src/cart/core.py::line_total",
+  "carriers": 6,
+  "carriers_passing": 6,
+  "base_calls": 12,
+  "unstable_calls": 0,
+  "mutants": [
+   {
+    "id": 0,
+    "desc": "L13 binop Mult->Add",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 5,
+    "s1_compared": 12,
+    "s1_changed": 12,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_average",
+     "call": 0,
+     "args": {
+      "item": "Item(price=100, qty=2)"
+     },
+     "base": "200",
+     "head": "102",
+     "new_raise": false
+    }
+   }
+  ]
+ },
+ {
+  "function": "src/cart/core.py::total",
+  "carriers": 5,
+  "carriers_passing": 5,
+  "base_calls": 6,
+  "unstable_calls": 0,
+  "mutants": [
+   {
+    "id": 0,
+    "desc": "L18 const 0->1",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 3,
+    "s1_compared": 6,
+    "s1_changed": 6,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_average",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=100, qty=2), Item(price=250, qty=1)]"
+     },
+     "base": "450",
+     "head": "451",
+     "new_raise": false
+    }
+   }
+  ]
+ },
+ {
+  "function": "src/cart/core.py::average_unit_price",
+  "carriers": 3,
+  "carriers_passing": 3,
+  "base_calls": 3,
+  "unstable_calls": 0,
+  "mutants": [
+   {
+    "id": 0,
+    "desc": "L28 const 0->1",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": false,
+    "failing_tests": 0,
+    "s1_compared": 3,
+    "s1_changed": 1,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_report.py::test_summary_of_empty_lines_does_not_break",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=10, qty=0)]"
+     },
+     "base": "0",
+     "head": "1",
+     "new_raise": false
+    }
+   },
+   {
+    "id": 1,
+    "desc": "L27 compare Eq->NotEq",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 1,
+    "s1_compared": 3,
+    "s1_changed": 3,
+    "s1_new_raise": 1,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_average",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=100, qty=2), Item(price=250, qty=1)]"
+     },
+     "base": "150",
+     "head": "0",
+     "new_raise": false
+    }
+   },
+   {
+    "id": 2,
+    "desc": "L27 negate if",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 1,
+    "s1_compared": 3,
+    "s1_changed": 3,
+    "s1_new_raise": 1,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_average",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=100, qty=2), Item(price=250, qty=1)]"
+     },
+     "base": "150",
+     "head": "0",
+     "new_raise": false
+    }
+   },
+   {
+    "id": 3,
+    "desc": "L29 binop FloorDiv->Mult",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 1,
+    "s1_compared": 3,
+    "s1_changed": 2,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_average",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=100, qty=2), Item(price=250, qty=1)]"
+     },
+     "base": "150",
+     "head": "1350",
+     "new_raise": false
+    }
+   },
+   {
+    "id": 4,
+    "desc": "L27 const 0->1",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": false,
+    "failing_tests": 0,
+    "s1_compared": 3,
+    "s1_changed": 1,
+    "s1_new_raise": 1,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_report.py::test_summary_of_empty_lines_does_not_break",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=10, qty=0)]"
+     },
+     "base": "0",
+     "head": "raises ZeroDivisionError: integer division or modulo by zero",
+     "new_raise": true
+    }
+   }
+  ]
+ },
+ {
+  "function": "src/cart/core.py::split_bill",
+  "carriers": 2,
+  "carriers_passing": 2,
+  "base_calls": 2,
+  "unstable_calls": 0,
+  "mutants": [
+   {
+    "id": 0,
+    "desc": "L41 binop Add->Sub",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": false,
+    "failing_tests": 0,
+    "s1_compared": 2,
+    "s1_changed": 0,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": null
+   },
+   {
+    "id": 1,
+    "desc": "L41 const 1->2",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": false,
+    "failing_tests": 0,
+    "s1_compared": 2,
+    "s1_changed": 0,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": null
+   },
+   {
+    "id": 2,
+    "desc": "L41 compare Lt->LtE",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 1,
+    "s1_compared": 2,
+    "s1_changed": 1,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_split_bill_even",
+     "call": 0,
+     "args": {
+      "amount": "900",
+      "people": "3"
+     },
+     "base": "[300, 300, 300]",
+     "head": "[301, 300, 300]",
+     "new_raise": false
+    }
+   },
+   {
+    "id": 3,
+    "desc": "L38 negate if",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 2,
+    "s1_compared": 2,
+    "s1_changed": 2,
+    "s1_new_raise": 1,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_split_bill_even",
+     "call": 0,
+     "args": {
+      "amount": "900",
+      "people": "3"
+     },
+     "base": "[300, 300, 300]",
+     "head": "raises ValueError: people must be at least 1",
+     "new_raise": true
+    }
+   },
+   {
+    "id": 4,
+    "desc": "L38 compare Lt->LtE",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": false,
+    "failing_tests": 0,
+    "s1_compared": 2,
+    "s1_changed": 0,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": null
+   },
+   {
+    "id": 5,
+    "desc": "L38 const 1->2",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": false,
+    "failing_tests": 0,
+    "s1_compared": 2,
+    "s1_changed": 0,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "function": "src/cart/core.py::parse_qty",
+  "carriers": 1,
+  "carriers_passing": 1,
+  "base_calls": 1,
+  "unstable_calls": 0,
+  "mutants": [
+   {
+    "id": 0,
+    "desc": "L47 drop not",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 1,
+    "s1_compared": 1,
+    "s1_changed": 1,
+    "s1_new_raise": 1,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_parse_qty",
+     "call": 0,
+     "args": {
+      "text": "' 3 '"
+     },
+     "base": "3",
+     "head": "raises ValueError: bad quantity: '3'",
+     "new_raise": true
+    }
+   },
+   {
+    "id": 1,
+    "desc": "L47 negate if",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": true,
+    "failing_tests": 1,
+    "s1_compared": 1,
+    "s1_changed": 1,
+    "s1_new_raise": 1,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_core.py::test_parse_qty",
+     "call": 0,
+     "args": {
+      "text": "' 3 '"
+     },
+     "base": "3",
+     "head": "raises ValueError: bad quantity: '3'",
+     "new_raise": true
+    }
+   }
+  ]
+ },
+ {
+  "function": "src/cart/report.py::render_summary",
+  "carriers": 2,
+  "carriers_passing": 2,
+  "base_calls": 2,
+  "unstable_calls": 0,
+  "mutants": [
+   {
+    "id": 0,
+    "desc": "L11 compare IsNot->Is",
+    "ran": true,
+    "truncated": false,
+    "killed_by_tests": false,
+    "failing_tests": 0,
+    "s1_compared": 2,
+    "s1_changed": 2,
+    "s1_new_raise": 0,
+    "s1_drift": 0,
+    "witness": {
+     "test": "tests/test_report.py::test_summary_mentions_total",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=100, qty=2), Item(price=250, qty=1)]"
+     },
+     "base": "'total=450 avg=150'",
+     "head": "'total=450 avg=n/a'",
+     "new_raise": false
+    }
+   }
+  ]
+ }
+]

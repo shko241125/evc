@@ -1,0 +1,92 @@
+[
+ {
+  "base": "be9d471a480b1a1044209f0ccb7c044382167f2e",
+  "head": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a",
+  "changed_functions": [
+   "src/pluggy/_decorators.py::HookSpec.__init__"
+  ],
+  "errors": [],
+  "functions": {
+   "src/pluggy/_decorators.py::HookSpec.__init__": {
+    "compared": 124,
+    "same": 124,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 114,
+  "base_run_s": 1.0,
+  "head_run_s": 0.9,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Detect a staticmethod hookspec on an instance namespace too"
+ },
+ {
+  "base": "93de545c3a31880feaf0f6bb8870b30d602cf681",
+  "head": "773d82826ac7ede277ef410447a9c0dc28bde1d5",
+  "changed_functions": [
+   "src/pluggy/_decorators.py::varnames",
+   "src/pluggy/_decorators.py::HookSpec.__init__",
+   "src/pluggy/_impl.py::HookImpl.__init__",
+   "src/pluggy/_manager.py::PluginManager.register"
+  ],
+  "errors": [],
+  "functions": {
+   "src/pluggy/_decorators.py::varnames": {
+    "compared": 419,
+    "same": 419,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": true,
+    "witnesses": []
+   },
+   "src/pluggy/_impl.py::HookImpl.__init__": {
+    "compared": 111,
+    "same": 111,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 156,
+    "missing_in_head": 0,
+    "signature_changed": true,
+    "witnesses": []
+   },
+   "src/pluggy/_manager.py::PluginManager.register": {
+    "compared": 31,
+    "same": 31,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 154,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/pluggy/_decorators.py::HookSpec.__init__": {
+    "compared": 123,
+    "same": 123,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 179,
+  "base_run_s": 1.0,
+  "head_run_s": 1.0,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Keep a staticmethod's first parameter when it is named cls"
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "base": "8dd74114b3fce353bf19a6a6ec24e969b5771964",
+  "head": "b4bdecd4749ed20cf5cdc70f157dfa781fe27bde",
+  "changed_functions": [
+   "src/marshmallow/fields.py::TimeDelta._deserialize"
+  ],
+  "errors": [],
+  "functions": {
+   "src/marshmallow/fields.py::TimeDelta._deserialize": {
+    "compared": 0,
+    "same": 0,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 27,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 9,
+  "base_run_s": 3.4,
+  "head_run_s": 0.7,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Improve TimeDelta error handling (overflow, boolean)"
+ }
+]

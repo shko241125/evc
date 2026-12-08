@@ -1,0 +1,33 @@
+{
+ "name": "pipx",
+ "stratum": "tool",
+ "url": "https://github.com/pypa/pipx",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "e32daad221b8404f0cd6cfad569fbcd654fe2d23",
+ "head_date": "2026-12-06T18:42:34+00:00",
+ "extras": [],
+ "group_reqs": 44,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 4.1,
+ "collected": 3435,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

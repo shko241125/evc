@@ -1,0 +1,77 @@
+{
+ "base": "354fa58b9af9d1272903b7a3483626e8b6e4d83d",
+ "head": "67804347f253ee16bad485fbba122e1feb563dbf",
+ "changed_functions": [
+  "src/cart/core.py::bulk_rate",
+  "src/cart/core.py::total",
+  "src/cart/core.py::average_unit_price",
+  "src/cart/report.py::export_csv"
+ ],
+ "errors": [
+  {
+   "claim": "safe",
+   "function": "src/cart/core.py::average_unit_price",
+   "test": "tests/test_report.py::test_summary_of_empty_lines_does_not_break",
+   "call": 0,
+   "args": {
+    "items": "[Item(price=10, qty=0)]"
+   },
+   "base": "0",
+   "head": "raises ZeroDivisionError: integer division or modulo by zero",
+   "new_raise": true
+  }
+ ],
+ "functions": {
+  "src/cart/core.py::total": {
+   "compared": 6,
+   "same": 5,
+   "changed": 1,
+   "new_raise": 0,
+   "drift": 0,
+   "unstable": 0,
+   "missing_in_head": 0,
+   "witnesses": [
+    {
+     "test": "tests/test_core.py::test_total_is_positive_for_bulk",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=100, qty=12), Item(price=50, qty=3)]"
+     },
+     "base": "1350",
+     "head": "1230",
+     "new_raise": false
+    }
+   ]
+  },
+  "src/cart/core.py::average_unit_price": {
+   "compared": 3,
+   "same": 2,
+   "changed": 1,
+   "new_raise": 1,
+   "drift": 0,
+   "unstable": 0,
+   "missing_in_head": 0,
+   "witnesses": [
+    {
+     "test": "tests/test_report.py::test_summary_of_empty_lines_does_not_break",
+     "call": 0,
+     "args": {
+      "items": "[Item(price=10, qty=0)]"
+     },
+     "base": "0",
+     "head": "raises ZeroDivisionError: integer division or modulo by zero",
+     "new_raise": true
+    }
+   ]
+  }
+ },
+ "carriers": 5,
+ "base_run_s": 0.6,
+ "head_run_s": 0.5,
+ "new_functions": [
+  "src/cart/core.py::bulk_rate"
+ ],
+ "no_carrier": [
+  "src/cart/report.py::export_csv"
+ ]
+}

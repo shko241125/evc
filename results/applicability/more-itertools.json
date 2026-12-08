@@ -1,0 +1,491 @@
+{
+ "name": "more-itertools",
+ "stratum": "library",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "4348a0ec0bae76c537765599e2229d6272daabb0",
+   "base": "a6df84dc0cc1ba03a7e54f8e6c5a5450b1bfffe5",
+   "date": "2026-12-07T11:34:42-06:00",
+   "subject": "Issue 1374: Support slicing for more types, take 2",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_more.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "more_itertools/more.py",
+     "qualname": "SequenceView.__getitem__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2996,
+      2997,
+      2998,
+      3000
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 111.0,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": -9,
+     "s": 110.1,
+     "truncated": true,
+     "summary": "614 passed, 11267 subtests passed in 89.91s (0:01:29)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 0,
+     "s": 57.0,
+     "truncated": false,
+     "summary": "776 passed, 21214 subtests passed in 56.23s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "a59ba81be87f92e6b75067837da1e21d8f5dd15e",
+   "base": "2fcba76555fe5dec0ccccc6b30e6dda584b288d2",
+   "date": "2026-12-07T09:15:54-06:00",
+   "subject": "Revert \"Issue 1374: Support slicing for more types\"",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_more.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "more_itertools/more.py",
+     "qualname": "SequenceView.__init__",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      2986
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "more_itertools/more.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      2953
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "more_itertools/more.py",
+     "qualname": "SequenceView.__getitem__",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      2989
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 93.4,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 43.0,
+     "truncated": false,
+     "summary": "629 passed, 11327 subtests passed in 42.34s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 49.6,
+     "truncated": true,
+     "summary": "613 passed, 11261 subtests passed in 46.87s"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 0,
+     "s": 54.5,
+     "truncated": false,
+     "summary": "775 passed, 21208 subtests passed in 53.84s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "8279416f925488312439ee4fa75d6ac1f9b4242e",
+   "base": "4d6bc06fdad609c8b81c93351a486c190ee21a74",
+   "date": "2026-12-04T10:11:45+08:00",
+   "subject": "Correct the batch tuple type for constrained_batches",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "more_itertools/more.pyi",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "98f4b51e548431f5c22812adeb287351c487e566",
+   "base": "1161f9c729a5cfa5a3f3dfedb4448f0706057a84",
+   "date": "2026-12-03T08:59:29+05:30",
+   "subject": "Refactor test cases in test_recipes.py",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_recipes.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "1161f9c729a5cfa5a3f3dfedb4448f0706057a84",
+   "base": "73b4b905e7f8333c5bb3247a3a7dd48a0a3c3a03",
+   "date": "2026-12-02T09:06:35+05:30",
+   "subject": "Test factor() inputs that make Pollard's rho retry",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_recipes.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "bd73996e0d25377a7e7ba88aaa333bae691e374d",
+   "base": "89a867c5191f53519d1823f595bc3081247fa256",
+   "date": "2026-12-01T11:00:37-06:00",
+   "subject": "Reformat",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_recipes.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "9b2f584333716a1e3b6b545e82f76ab1568b3094",
+   "base": "b891e1ff2f13d33dad577a6c99f17044712e6db3",
+   "date": "2026-11-30T14:36:19-06:00",
+   "subject": "Issue 1374: Support slicing for more types",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_more.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "more_itertools/more.py",
+     "qualname": "SequenceView.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2987
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "more_itertools/more.py",
+     "qualname": "SequenceView.__getitem__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2990,
+      2991
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 65.6,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 18.3,
+     "truncated": false,
+     "summary": "630 passed, 11327 subtests passed in 17.55s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 46.3,
+     "truncated": false,
+     "summary": "775 passed, 21203 subtests passed in 45.59s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "50c9b147c9e69f3b27b6ab43306f3639da6a681e",
+   "base": "7807902599b947c941f748a7e3ad624e6bcafc7b",
+   "date": "2026-11-30T09:53:17-08:00",
+   "subject": "fix: limit random_product changes to negative repeat validation",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_recipes.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "more_itertools/recipes.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      40
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "more_itertools/recipes.py",
+     "qualname": "random_product",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      604,
+      605,
+      606
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 90.8,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 30.7,
+     "truncated": false,
+     "summary": "146 passed, 9878 subtests passed in 30.07s"
+    },
+    {
+     "phase": "full",
+     "rc": -2,
+     "s": 59.3,
+     "truncated": true,
+     "summary": "773 passed, 21205 subtests passed in 58.56s"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 0,
+     "s": 44.1,
+     "truncated": false,
+     "summary": "773 passed, 21205 subtests passed in 43.34s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "01f4170c23b53fce1f373b3fd37cc29b56d1d4f5",
+   "base": "aa9977698a5e6ae15d3fdfac08a5fc5621c4e179",
+   "date": "2026-11-30T18:15:04+05:30",
+   "subject": "Cover missed branches in sliced, constrained_batches, and extract",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_more.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "1c87eea3c821edc8d3c9cbf43961a97ac0689e04",
+   "base": "45bb29bbd27daf885ab5bebfa03a79505d373737",
+   "date": "2026-11-23T16:47:59-06:00",
+   "subject": "Keep the testing intro simple",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/testing.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "45bb29bbd27daf885ab5bebfa03a79505d373737",
+   "base": "e3f79f4fde5f7c107f70a20730b17240a05ba99b",
+   "date": "2026-11-23T16:10:03+08:00",
+   "subject": "Clarify how to run the test suite and focused tests",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/testing.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "7807902599b947c941f748a7e3ad624e6bcafc7b",
+   "base": "e3f79f4fde5f7c107f70a20730b17240a05ba99b",
+   "date": "2026-11-21T14:24:26-08:00",
+   "subject": "Validate platform range before random_product consumes inputs",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_recipes.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "more_itertools/recipes.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      40
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "more_itertools/recipes.py",
+     "qualname": "random_product",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      607,
+      608,
+      609,
+      610,
+      611,
+      612,
+      613
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 86.3,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 35.0,
+     "truncated": false,
+     "summary": "150 passed, 9880 subtests passed in 34.36s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 50.5,
+     "truncated": false,
+     "summary": "777 passed, 21207 subtests passed in 49.81s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "d023d35324f3015320700675b47c302221970f34",
+   "base": "c0ede7fcd50340170bc7f428b7b658f6e767a34c",
+   "date": "2026-11-19T19:59:47+08:00",
+   "subject": "Correct the sample() API reference and weighted example",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/api.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 1,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "5f87eb4316aa11877963fca1a755257c39a2b70a",
+   "base": "ceafee8ce96f4bc1eb74c528bc247c91d648a0bb",
+   "date": "2026-11-18T01:27:49+05:30",
+   "subject": "Fix capitalization in combinatoric exception docstrings",
+   "opaque": [],
+   "skipped": [],
+   "non_executable_units": 3,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "9971bedb2db953e9d682892c1964f2d42cc30c82",
+   "base": "4aeb4338ae1407d8da9723e86da99efeb446f719",
+   "date": "2026-11-10T09:26:50+05:00",
+   "subject": "docs: note empty-input behavior in set_partitions docstring",
+   "opaque": [],
+   "skipped": [],
+   "non_executable_units": 1,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

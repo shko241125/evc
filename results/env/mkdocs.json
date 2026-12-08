@@ -1,0 +1,28 @@
+{
+ "name": "mkdocs",
+ "stratum": "tool",
+ "url": "https://github.com/mkdocs/mkdocs",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": false,
+ "head": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+ "head_date": "2025-10-20T14:17:06+01:00",
+ "extras": [],
+ "group_reqs": 0,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 2.4,
+ "collected": 0,
+ "collect_rc": 5,
+ "collect_tail": "\nno tests collected in 0.05s\n"
+}

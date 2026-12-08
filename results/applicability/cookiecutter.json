@@ -1,0 +1,556 @@
+{
+ "name": "cookiecutter",
+ "stratum": "tool",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "c88fbe921c97c58b65f1883ba90a0ab53cc91b34",
+   "base": "083dd3c6104124221e2cbc3e13e0929795861ed5",
+   "date": "2026-03-04T16:13:03+08:00",
+   "subject": "Turn the GitHub Release step into a single command",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG/2.7.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CONTRIBUTING.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "083dd3c6104124221e2cbc3e13e0929795861ed5",
+   "base": "59e7eb18e19556764966eff72ba73e115763f140",
+   "date": "2026-03-04T12:05:01+08:00",
+   "subject": "Release 2.7.1",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG/2.7.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "59e7eb18e19556764966eff72ba73e115763f140",
+   "base": "730d2eb8dde2f7bad61241de0e2b27b5e8c10db6",
+   "date": "2026-03-04T11:25:36+08:00",
+   "subject": "Ground the runtime version in package metadata instead of a hand-maintained file",
+   "opaque": [
+    {
+     "file": "MANIFEST.in",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "cookiecutter/VERSION.txt",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_cli.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "cookiecutter/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3,
+      5
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 7.5,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 2.2,
+     "truncated": false,
+     "summary": "45 passed in 1.33s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 4.7,
+     "truncated": false,
+     "summary": "2 failed, 377 passed, 4 skipped, 2 warnings in 3.73s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "730d2eb8dde2f7bad61241de0e2b27b5e8c10db6",
+   "base": "db674d8b2028f774a05c51a224e743d985651435",
+   "date": "2026-03-03T14:06:42+08:00",
+   "subject": "Run each Python version as its own CI job instead of sequentially",
+   "opaque": [
+    {
+     "file": ".github/workflows/tests.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "db674d8b2028f774a05c51a224e743d985651435",
+   "base": "718f6851a00f71cdbd2f882da97b7cc20ecba9cb",
+   "date": "2026-03-03T14:06:42+08:00",
+   "subject": "Reflect that PyPI publishing runs automatically on tag push",
+   "opaque": [
+    {
+     "file": ".github/workflows/publish.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CONTRIBUTING.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "718f6851a00f71cdbd2f882da97b7cc20ecba9cb",
+   "base": "14da0904d5422a456fd28e069081eea978750f0b",
+   "date": "2026-03-03T14:06:08+08:00",
+   "subject": "Release 2.7.0",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG/2.7.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "14da0904d5422a456fd28e069081eea978750f0b",
+   "base": "a4a7e995f4302cac3c8b60dec4f0d5ea96191d44",
+   "date": "2026-03-02T17:04:49+08:00",
+   "subject": "Let contributors focus on what interests them, not a milestone plan",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CONTRIBUTING.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "a4a7e995f4302cac3c8b60dec4f0d5ea96191d44",
+   "base": "cf3bd2ff4f7329a58e429de088cba2b637e3dfb8",
+   "date": "2026-03-02T17:00:09+08:00",
+   "subject": "Give release managers a safe, documented path from version bump to PyPI",
+   "opaque": [
+    {
+     "file": "justfile",
+     "category": "ci"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CONTRIBUTING.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "cf3bd2ff4f7329a58e429de088cba2b637e3dfb8",
+   "base": "0ff1fa8a2c25659abde1d37cb10250afe8135700",
+   "date": "2026-03-02T16:51:12+08:00",
+   "subject": "Drop the Release Drafter integration",
+   "opaque": [
+    {
+     "file": ".github/release-drafter.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/drafter.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "0ff1fa8a2c25659abde1d37cb10250afe8135700",
+   "base": "154d94673ec4e2eb87a1f1a9a53fc6cb8eafb154",
+   "date": "2026-03-02T16:41:43+08:00",
+   "subject": "Tell template creators what Cookiecutter actually gives them",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "README.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "154d94673ec4e2eb87a1f1a9a53fc6cb8eafb154",
+   "base": "379053c54c803919821b0f8437270af435d451b4",
+   "date": "2026-03-02T16:35:42+08:00",
+   "subject": "Modernize the README around uv and a leaner project page",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "README.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "379053c54c803919821b0f8437270af435d451b4",
+   "base": "ff987875f7dbac569c031fe763bb69f28e698fb0",
+   "date": "2026-03-02T16:18:53+08:00",
+   "subject": "Ship releases with trusted publishing and build provenance attestations",
+   "opaque": [
+    {
+     "file": ".github/workflows/pip-publish.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/publish.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "ff987875f7dbac569c031fe763bb69f28e698fb0",
+   "base": "4858eb70e9ee35976fed283c19b8a539f3b8e1f1",
+   "date": "2026-03-02T15:17:39+08:00",
+   "subject": "Point docs at GitHub releases instead of a local changelog file",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "HISTORY.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/HISTORY.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/index.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/installation.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "4858eb70e9ee35976fed283c19b8a539f3b8e1f1",
+   "base": "7e00f8ac036f8e1556578897c7c37acf224fd051",
+   "date": "2026-03-02T15:14:21+08:00",
+   "subject": "Organize release notes as individual files in CHANGELOG/",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG/0.1.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.2.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.2.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.3.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.4.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.5.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.6.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.6.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.6.2.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.6.3.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.6.4.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.7.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.7.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.7.2.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.8.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/0.9.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.0.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.1.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.2.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.3.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.4.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.5.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.5.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.6.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.7.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.7.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/1.7.2.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.0.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.0.2.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.1.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.1.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.2.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.2.2.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.2.3.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.3.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.3.1.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.4.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.5.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.6.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG/2.7.0.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "HISTORY.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "7e00f8ac036f8e1556578897c7c37acf224fd051",
+   "base": "a97fcd32cda4571607dbe4d2526d8fff69bcb2ce",
+   "date": "2026-03-02T14:51:21+08:00",
+   "subject": "Prevent DoS via marshmallow's many=True deserialization (Dependabot alert 9)",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

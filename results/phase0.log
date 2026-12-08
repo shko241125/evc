@@ -1,0 +1,320 @@
+10:42:31 requests env ok collected 635
+requests 76dfda3d - 0 / 0 Bump the actions group with 2 updates (#7640)
+requests 3c7baaa0 - 0 / 0 Bump the actions group with 4 updates (#7636)
+requests 611c6162 - 0 / 0 Bump the actions group with 3 updates (#7628)
+requests dae7ef63 - 0 / 0 Bump https://github.com/astral-sh/ruff-pre-commit 
+requests 5460f467 - 0 / 0 Update lock-issues.yml to latest dependencies (#76
+requests 6af0b941 - 0 / 0 Bump https://github.com/astral-sh/ruff-pre-commit 
+requests 8f8b212d - 0 / 0 Bump https://github.com/astral-sh/ruff-pre-commit 
+requests 80683562 - 0 / 0 Bump https://github.com/astral-sh/ruff-pre-commit 
+requests 1f6589ec - 0 / 0 Bump https://github.com/astral-sh/ruff-pre-commit 
+requests 414f0513 - 0 / 0 Bump the actions group with 2 updates (#7596)
+requests ded32878 - 0 / 0 Bump https://github.com/astral-sh/ruff-pre-commit 
+requests 69f84847 - 0 / 0 Bump the actions group with 3 updates (#7591)
+requests b17c61b6 - 0 / 0 Bump https://github.com/astral-sh/ruff-pre-commit 
+requests f361ead0 - 0 / 0 Bump https://github.com/astral-sh/ruff-pre-commit 
+requests d38495c9 - 0 / 0 Fix link to AI Policy in CONTRIBUTING.md (#7576)
+10:42:33 attrs env ok collected 1432
+attrs 024bf014 - 0 / 0 Minor dev cleanups (#1676)
+attrs cfc9a33b - 0 / 0 Clarify further
+attrs e3ccc75e - 0 / 0 update
+10:42:34 click env ok collected 33653
+click 34e513b4 ran 2 / 2 Drop `Sentinel.__copy__` and `__deepcopy__`, test 
+attrs d4bd70b1 ran 0 / 1 update
+click 88477208 ran 4 / 5 Use `t.Self` and `catch_warnings()` filter argumen
+attrs 5079a77d ran 0 / 2 typing: Add `__call__` to the `attrs.Converter` st
+attrs 5e1ad15a - 0 / 0 Remove more Tidelift remnants
+attrs c84bddc2 - 0 / 0 Fix docs build
+attrs eb1acfc3 - 0 / 0 RIP Tidelift
+attrs af29c2a4 - 0 / 0 Lock down contributions (#1674)
+click a2b9b2f2 ran 11 / 11 Drop support for Python 3.10
+click cad97558 - 0 / 0 The parameter receives an open file object, not a 
+attrs 505dbea6 ran 0 / 3 typing: update ty, move __attrs_attrs__ to baselin
+attrs 1f2146fd - 0 / 0 Run pyrefly against 3.15, too
+attrs a5c6c877 - 0 / 0 Use better way to force Ty's attrs mode
+attrs 4c142927 - 0 / 0 Update sponsors
+attrs 044a4ac5 - 0 / 0 dev: no need to abbreviate benchmarks
+attrs 2c5e657e - 0 / 0 Switch dev to 3.15 (#1672)
+click 7996a89c ran 3 / 3 Help pages no longer break a line within a hyphena
+click 94ad94f3 - 0 / 0 Document Click UI scope and give `click-contrib` i
+10:43:34 attrs s1 5079a77d errors: 0 changed fns: 0
+click 90a2973f ran 1 / 1 Add `context_settings` parameter to `CliRunner.inv
+click 40134e1a - 0 / 0 Add Python 3.15 to the test matrix
+click cf19179e - 0 / 0 Release version 8.5.1
+click 1ff766d6 - 0 / 0 Remove documentation changelog entry.
+click df7fe0b9 ran 10 / 10 Remove issue and PR references outside the changel
+click 9048ab0c - 0 / 0 Bump `pypa/gh-action-pypi-publish` to `v1.14.3`
+click ff0c3692 - 0 / 0 Add a standalone application guide for Nuitka
+10:43:58 requests mutants address_in_network killed 4 / 4
+click c4dd0cd9 ran 2 / 2 Stop passing a deprecated command's help text thro
+click 5c1963ae - 0 / 0 Document `less` interruption behavior
+10:44:03 attrs mutants define killed 8 / 8
+10:44:10 click s1 34e513b4 errors: 0 changed fns: 0
+10:44:18 click s1 88477208 errors: 0 changed fns: 0
+10:44:25 attrs mutants astuple killed 7 / 8
+10:44:28 click s1 a2b9b2f2 errors: 0 changed fns: 0
+10:44:33 attrs mutants validate killed 5 / 5
+10:44:38 click s1 7996a89c errors: 0 changed fns: 2
+10:44:51 click mutants version_option killed 3 / 8
+10:44:54 click mutants split_arg_string killed 1 / 2
+10:44:55 attrs mutants asdict killed 8 / 8
+10:44:55 attrs done
+10:44:59 more-itertools env ok collected 776
+10:46:34 click mutants confirm killed 8 / 8
+10:46:49 click mutants resolve_color_default killed 5 / 5
+10:46:49 click done
+10:46:56 packaging env ok collected 64657
+packaging 97acbde3 - 0 / 0 perf: benchmark filename parsers (#1602)
+packaging e159f64b - 0 / 0 docs: document prepared extra sets as snapshots (#
+more-itertools 4348a0ec ran 1 / 1 Issue 1374: Support slicing for more types, take 2
+packaging 17517100 ran 1 / 1 fix: recognize iPadOS in platform_tags() (#1610)
+10:49:31 requests mutants to_key_val_list killed 4 / 4
+packaging 1eb66ee0 ran 1 / 1 Reject backslashes in marker values (#1403)
+packaging 04270c6e - 0 / 0 ci: update the build downstream fixture (#1576)
+packaging 2fc1d902 - 0 / 0 ci: isolate downstream test environments (#1575)
+packaging 0b488921 - 0 / 0 chore(deps): bump the pre-commit group with 6 upda
+packaging 6c8e7914 - 0 / 0 chore(deps): bump the github-actions group with 4 
+packaging 38b09627 - 0 / 0 chore(nox): print release commit SHA for publish w
+10:49:40 requests mutants info killed 3 / 6
+10:49:49 requests mutants stream_decode_response_unicode killed 2 / 5
+10:49:49 requests done
+10:49:54 rich env ok collected 981
+rich 364ce24a ran 358 / 371 modern typing
+more-itertools a59ba81b ran 3 / 3 Revert "Issue 1374: Support slicing for more types
+more-itertools 8279416f - 0 / 0 Correct the batch tuple type for constrained_batch
+more-itertools 98f4b51e - 0 / 0 Refactor test cases in test_recipes.py
+more-itertools 1161f9c7 - 0 / 0 Test factor() inputs that make Pollard's rho retry
+more-itertools bd73996e - 0 / 0 Reformat
+rich b502fbdd ran 7 / 13 formatting
+rich a335ea4b - 0 / 0 disable black check for now
+rich bde311ee ran 1 / 1 udpate black
+rich 90ee1ffc - 0 / 0 bump
+rich 1d8bccaa - 0 / 0 bump
+rich 69536ecb ran 5 / 5 Bump Python, switch to uv
+rich ce51a2f8 - 0 / 0 Update README URLs from master to main branch
+rich 46cebbb0 - 0 / 0 fix changelog
+rich 6ac483cb - 0 / 0 correction
+rich 82e06e0d - 0 / 0 changelog
+rich d6556bc4 - 0 / 0 bump to 15.0.0
+rich cf3b5a16 - 0 / 0 changelog
+packaging 8fb1b46e ran 1 / 1 Bump for development
+rich 77f0edbd ran 1 / 1 remove comments
+rich 7ef2d05c ran 1 / 1 fix inline code in table cells
+more-itertools 9b2f5843 ran 2 / 2 Issue 1374: Support slicing for more types
+10:51:45 rich s1 364ce24a errors: 0 changed fns: 0
+10:52:02 rich s1 b502fbdd errors: 0 changed fns: 0
+packaging 19a13d06 ran 1 / 1 Bump for release
+packaging 20de131f - 0 / 0 docs(changelog): notes for 26.4 (#1535)
+10:52:11 rich s1 bde311ee errors: 0 changed fns: 0
+10:52:24 rich s1 69536ecb errors: 0 changed fns: 0
+10:52:41 rich mutants chop_cells killed 8 / 8
+packaging 56402fd8 ran 2 / 2 perf(specifiers): avoid canonicalize_version in Sp
+packaging 641a31f7 - 0 / 0 chore(bench): rename pubgrub benchmark to resolver
+more-itertools 50c9b147 ran 2 / 2 fix: limit random_product changes to negative repe
+more-itertools 01f4170c - 0 / 0 Cover missed branches in sliced, constrained_batch
+more-itertools 1c87eea3 - 0 / 0 Keep the testing intro simple
+more-itertools 45bb29bb - 0 / 0 Clarify how to run the test suite and focused test
+packaging efc0071b ran 39 / 39 perf(ranges): use binary search for version filter
+more-itertools 78079025 ran 2 / 2 Validate platform range before random_product cons
+more-itertools d023d353 - 0 / 0 Correct the sample() API reference and weighted ex
+more-itertools 5f87eb43 - 0 / 0 Fix capitalization in combinatoric exception docst
+more-itertools 9971bedb - 0 / 0 docs: note empty-input behavior in set_partitions 
+10:55:19 more-itertools s1 4348a0ec errors: 0 changed fns: 0
+10:55:34 more-itertools s1 a59ba81b errors: 2 changed fns: 1
+10:55:35 packaging s1 17517100 errors: 0 changed fns: 0
+10:55:50 rich mutants ratio_reduce killed 6 / 8
+10:55:57 more-itertools s1 9b2f5843 errors: 0 changed fns: 0
+10:56:03 rich mutants ratio_distribute killed 6 / 8
+10:56:10 rich mutants make_test_card killed 6 / 8
+10:56:10 rich done
+10:56:11 more-itertools s1 50c9b147 errors: 7 changed fns: 1
+10:56:15 marshmallow env ok collected 1195
+marshmallow 567dfde1 - 0 / 0 Update astral-sh/setup-uv action to v10.4.0 (#3129
+marshmallow 6343f29e - 0 / 0 Lock file maintenance (#3130)
+marshmallow 215681db - 0 / 0 Update CHANGELOG
+10:56:17 packaging s1 1eb66ee0 errors: 0 changed fns: 1
+marshmallow b4bdecd4 ran 2 / 2 Improve TimeDelta error handling (overflow, boolea
+marshmallow 8dd74114 - 0 / 0 Update dependency soupsieve to v4 [SECURITY]
+marshmallow 80554f65 - 0 / 0 Update dependency soupsieve to v4 [SECURITY]
+marshmallow fa913ca6 - 0 / 0 Update dependency soupsieve to v4 [SECURITY]
+marshmallow f268f0c4 - 0 / 0 Include the full AI policy in a collapsed note
+marshmallow 7bc5ad52 - 0 / 0 Require a closing issue reference
+marshmallow 3e2276c1 - 0 / 0 Allow authorized app integration
+marshmallow 95766783 - 0 / 0 pull_request_target is safe without a downstream c
+marshmallow 43bc7e45 - 0 / 0 Enforce issue assignment for PRs
+marshmallow 09816109 - 0 / 0 Allow renovate bot PRs without issues
+marshmallow ee2e2612 - 0 / 0 Update dependency soupsieve to v4 [SECURITY] (#311
+marshmallow 777ff660 - 0 / 0 Update dependency soupsieve to v4 [SECURITY]
+10:56:27 marshmallow s1 b4bdecd4 errors: 0 changed fns: 0
+10:56:52 marshmallow mutants merge_errors killed 8 / 8
+10:56:59 marshmallow mutants set_hook killed 4 / 5
+10:57:04 packaging s1 56402fd8 errors: 0 changed fns: 0
+10:57:10 more-itertools mutants rstrip killed 1 / 1
+10:57:12 more-itertools mutants repeat_last killed 1 / 1
+10:57:14 marshmallow mutants register killed 8 / 8
+10:57:14 marshmallow done
+10:57:14 pluggy env ok collected 229
+10:57:17 pluggy s1 ae49d274 errors: 0 changed fns: 0
+10:57:20 pluggy s1 773d8282 errors: 0 changed fns: 0
+10:57:23 more-itertools mutants running_median killed 7 / 7
+10:57:29 pluggy mutants varnames killed 2 / 8
+10:57:34 pluggy mutants run_old_style_hookwrapper killed 0 / 3
+10:57:34 pluggy done
+10:57:41 more-itertools mutants interleave_evenly killed 8 / 8
+10:57:41 more-itertools done
+10:57:43 httpie env ok collected 1028
+httpie 5b604c37 - 0 / 0 Fix `https` behaviour in fish (#1611)
+10:57:44 mkdocs env FAILED collected 0
+httpie 2843b874 - 0 / 0 [automated] Update generated content (#1607)
+mkdocs 28625367 - 0 / 0 Change mkdocs theme <hr> color variable to be ligh
+mkdocs 26212481 - 0 / 0 Documentation... add missing trailing slash to tab
+mkdocs f68e5fc1 - 0 / 1 Remove outdated comment related to Python 2 (#4013
+mkdocs 4c740448 - 0 / 0 Update CI badge (#3933)
+mkdocs 7e4892ab - 0 / 0 Fix documentation of `draft_docs` and `exclude_doc
+mkdocs bb7e8b62 - 0 / 1 Version 1.6.1. (#3819)
+mkdocs 200f6f98 - 0 / 0 Update configuration.md
+mkdocs 05a64b4b - 0 / 1 Use utc timezones consistently
+mkdocs e9d0c5c0 - 0 / 1 Allow controlling Python warnings with `python -W`
+mkdocs c722a0f0 - 0 / 0 Update docs/user-guide/writing-your-docs.md
+mkdocs 7285c75a - 0 / 0 Remove redundant quotes in navigation part of writ
+mkdocs c8508b7a - 0 / 0 Adding Dutch translations
+mkdocs f12315d7 - 0 / 0 Updated description of use_directory_urls (#3798)
+mkdocs 7ae7068d - 0 / 1 Resolve `SOURCE_DATE_EPOCH=0` bug.
+mkdocs 2dd690b6 - 0 / 0 Fix prev/next keyboard navigation
+10:57:49 cookiecutter env ok collected 383
+cookiecutter c88fbe92 - 0 / 0 Turn the GitHub Release step into a single command
+cookiecutter 083dd3c6 - 0 / 0 Release 2.7.1
+cookiecutter 59e7eb18 ran 1 / 1 Ground the runtime version in package metadata ins
+cookiecutter 730d2eb8 - 0 / 0 Run each Python version as its own CI job instead 
+cookiecutter db674d8b - 0 / 0 Reflect that PyPI publishing runs automatically on
+cookiecutter 718f6851 - 0 / 0 Release 2.7.0
+cookiecutter 14da0904 - 0 / 0 Let contributors focus on what interests them, not
+cookiecutter a4a7e995 - 0 / 0 Give release managers a safe, documented path from
+cookiecutter cf3bd2ff - 0 / 0 Drop the Release Drafter integration
+cookiecutter 0ff1fa8a - 0 / 0 Tell template creators what Cookiecutter actually 
+cookiecutter 154d9467 - 0 / 0 Modernize the README around uv and a leaner projec
+cookiecutter 379053c5 - 0 / 0 Ship releases with trusted publishing and build pr
+cookiecutter ff987875 - 0 / 0 Point docs at GitHub releases instead of a local c
+cookiecutter 4858eb70 - 0 / 0 Organize release notes as individual files in CHAN
+cookiecutter 7e00f8ac - 0 / 0 Prevent DoS via marshmallow's many=True deserializ
+10:57:57 cookiecutter done
+10:57:59 packaging s1 efc0071b errors: 0 changed fns: 7
+10:58:02 pre-commit env ok collected 824
+pre-commit 5b47deb4 - 0 / 0 set up julia
+pre-commit 668f81eb - 0 / 0 set up conda
+pre-commit 47d7163f - 0 / 0 [pre-commit.ci] pre-commit autoupdate
+pre-commit cea41295 - 0 / 0 [pre-commit.ci] pre-commit autoupdate
+pre-commit e5f7fb98 - 0 / 0 fix zipapp Dockerfile
+pre-commit a49e0395 - 0 / 0 [pre-commit.ci] pre-commit autoupdate
+pre-commit 65bb884a - 0 / 0 v4.7.0
+10:59:00 packaging mutants platform_tags killed 8 / 8
+10:59:13 packaging mutants parse_sdist_filename killed 6 / 6
+10:59:31 packaging mutants parse_email killed 8 / 8
+10:59:37 packaging mutants create_compatible_tags_selector killed 2 / 2
+10:59:37 packaging done
+10:59:41 black env ok collected 249
+black 1ffeb279 ran 1 / 3 Remove preview features from the --enable-unstable
+black 232a97f6 ran 0 / 1 wrap_long_dict_values_in_parens: Don't wrap if it 
+black ee08d215 - 0 / 0 Explain how to preserve diagrams in docstrings (#5
+black 5c8f5253 ran 0 / 1 Preserve CRLF in blackd-format diffs on Windows (#
+black 5b394956 ran 1 / 1 Report non-table project metadata as a configurati
+black c8c05c32 - 0 / 0 Add tests for ipynb_diff, supports_feature guard, 
+black 0981652b - 0 / 0 Add new changelog (#5806)
+black d90b5233 - 0 / 0 Prepare release 26.12.0 (#5789)
+black aca9caea ran 3 / 3 Don't normalize parens around splittable long stri
+black 526fb762 ran 0 / 2 Keep a comment after a `# fmt: skip` line on its o
+black 05b95ee0 ran 4 / 16 perf: precompile parser DFA tables and reduce hot-
+httpie 2105caa4 ran 1 / 1 3.2.4
+httpie 8560d119 - 0 / 0 Update test.yml
+black ffc2ab3e ran 2 / 2 Handle non-table tool values in pyproject.toml (#5
+black 3bbb5512 - 0 / 2 Keep the parentheses of a tuple used as a with ite
+black ed4f31b8 - 0 / 2 Fix crash on a doubly parenthesized walrus as a wi
+black 21262174 - 0 / 3 Fix wrap_comprehension_in crash on a parenthesized
+11:02:07 black s1 1ffeb279 errors: 0 changed fns: 0
+11:02:09 black s1 232a97f6 errors: 0 changed fns: 0
+11:02:10 black s1 5c8f5253 errors: 0 changed fns: 0
+11:02:12 black s1 5b394956 errors: 0 changed fns: 0
+11:02:12 black done
+11:02:20 pipx env ok collected 3435
+pipx e32daad2 - 0 / 0 release 1.19.3
+pre-commit 860d07d1 ran 2 / 2 don't leak GIT_* env into `npm install` for `langu
+pre-commit 9905e88a - 0 / 0 use contextlib.chdir
+pre-commit 2be17014 - 0 / 0 remove triple-nested withs for 3.14 coverage
+pre-commit 4c8d22aa - 0 / 0 py311+
+pre-commit f49e251f - 0 / 0 [pre-commit.ci] pre-commit autoupdate
+pre-commit 8c508eb7 - 0 / 0 use haskell-actions/setup
+pre-commit 1f1028d3 - 0 / 0 [pre-commit.ci] pre-commit autoupdate
+pre-commit 080ab707 - 0 / 0 [pre-commit.ci] pre-commit autoupdate
+httpie 2ef4a57d ran 4 / 4 Fix/refactor default cert loading
+pipx 6e9c27e5 ran 0 / 4 🐛 fix(venv): report files in place of environments
+httpie ff742581 ran 3 / 3 Cleanup default cert loading
+11:12:36 pre-commit s1 860d07d1 errors: 0 changed fns: 0
+11:12:36 pre-commit done
+11:12:40 flask env ok collected 494
+flask bfc8f983 ran 1 / 1 add `versionchanged` for ctx signature change
+flask d04a0c15 - 0 / 0 fix example typo
+flask f2ef7a55 ran 4 / 4 werkzeug 3.2 compat
+flask d086db85 ran 1 / 1 fix typing
+flask 329c32b9 ran 1 / 1 fix dev
+flask 41cb747c - 0 / 0 fix link
+flask 7689f984 ran 4 / 4 drop support for Python 3.10
+flask d73fa1cd - 0 / 0 fix docs ref
+flask d318b683 - 0 / 0 explain seek
+flask 2a8a38b0 ran 1 / 1 support query in methodview
+flask 89992954 ran 2 / 2 add app.query route decorator
+flask 3596b1ab - 0 / 0 add entry
+flask 7203feab ran 2 / 2 Fix IPv6 server name parsing
+flask de8429ff - 0 / 1 Fix IPv6 session transactions
+flask 81798b40 - 0 / 0 fix typos
+pipx 04ee7754 ran 0 / 1 🐛 fix(inspect): count only other active packages a
+11:13:35 flask s1 bfc8f983 errors: 0 changed fns: 0
+11:13:42 flask s1 f2ef7a55 errors: 1 changed fns: 1
+11:13:50 flask s1 7689f984 errors: 0 changed fns: 0
+11:13:53 flask s1 89992954 errors: 0 changed fns: 0
+11:13:53 flask done
+11:13:56 httpx env FAILED collected 0
+httpx e347fb5e - 0 / 0 Fix Python version in publish.yml (#3872)
+httpx c894c553 - 0 / 1 Release 0.29 (#3871)
+httpx 7cff5f79 - 0 / 0 Add Python 3.14 to the test matrix (#3836)
+httpx 08cf535b - 0 / 0 Update PR template (#3834)
+httpx fdc0b4d6 - 0 / 0 Revise contributing guidelines for HTTPX (#3831)
+httpx c34809e8 - 0 / 1 Version 1.0 (#3832)
+httpx b5addb64 - 0 / 0 Adapt test_response_decode_text_using_autodetect f
+httpx ae1b9f66 - 0 / 2 Expose `FunctionAuth` in `__all__` (#3699)
+httpx ca097c96 - 0 / 0 docs/ssl: fix typo (#3703)
+httpx def4778d - 0 / 0 Fixed a syntax error in the file upload example (#
+httpx 435e1dac - 0 / 0 Bump actions/setup-python from 5 to 6 (#3677)
+httpx 4b23574c - 0 / 0 Update dependencies (#3665)
+httpx 652f051f - 0 / 0 Documentation for SSL_CERT_FILE and SSL_CERT_DIR (
+httpx 3fee2783 - 0 / 0 [docs] Remove load_ssl_context & load_verify_locat
+httpx bc00d2bd - 0 / 0 Update compatibility.md with documentation of exce
+11:14:11 datasette env ok collected 5143
+httpie fd30c4ef ran 1 / 1 Explicitly load default certificates when creating
+httpie cee82c82 - 0 / 0 Fix link to CurliPie tool (#1582)
+httpie 9eb86998 - 0 / 0 Added an alias for HTTPS in fish completions (#159
+httpie 30373274 - 0 / 0 Update the raw json fields example (#1606)
+httpie 50e15646 - 0 / 0 Update the Forms section of README.md (#1593)
+httpie f4cf43ec - 0 / 0 Cleanup
+pipx 79c33b1b ran 0 / 2 🐛 fix(list): identify standalone Python by its res
+httpie 7f03c52d ran 1 / 1 Fix SSL connections by pinning the `requests` vers
+httpie 5c068f81 - 0 / 0 Re-add conditional colorama dependency
+httpie 10b7d317 - 0 / 0 Migrate setup.py to setup.cfg (#1553)
+datasette 3eeecaa9 ran 2 / 2 Database metadata on the homepage (#3190)
+11:22:26 httpie s1 2ef4a57d errors: 0 changed fns: 0
+pipx f05f89e3 ran 22 / 395 🐛 fix(pipx): preserve managed app state (#2705)
+11:25:38 httpie s1 ff742581 errors: 0 changed fns: 0
+datasette 60476d51 ran 5 / 5 Remember only the 100 most recently finished backg
+datasette ac06d391 - 0 / 0 Bump terser from 5.15.1 to 5.51.4
+datasette 56c9fa88 - 0 / 0 Changelog for changes since 1.0a47
+11:28:41 httpie s1 fd30c4ef errors: 0 changed fns: 0
+11:28:41 httpie done
+11:29:09 celery env ok collected 6015
+pipx b638520f ran 5 / 25 🐛 fix(pip): reject conflicting upload cutoffs (#26
+datasette a384ab42 ran 1 / 1 Forced schema refresh waits for a refresh that is 
+datasette bdba8e31 - 0 / 0 Create table preview does not focus the primary ke
+datasette c821079a - 0 / 0 Mobile footer test waits for the dialog to finish 
+datasette 8caa5817 - 0 / 0 Create table from several dropped files at once
+datasette ccc087cc - 0 / 0 Fix flaky mobile footer test: measure after the di
+celery 88615b3f ran 0 / 4 Fix canvas issues with group result order, signatu
+celery 36fd466f - 0 / 0 Fix typos in first-steps-with-django.rst (#11212)
+pipx d3ccd9f1 ran 2 / 19 🐛 fix(venv): check interpreters during maintenance

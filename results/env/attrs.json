@@ -1,0 +1,33 @@
+{
+ "name": "attrs",
+ "stratum": "library",
+ "url": "https://github.com/python-attrs/attrs",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "024bf0140284fa1c8134d3b0e2d950438c54ee4a",
+ "head_date": "2026-12-04T11:01:21+01:00",
+ "extras": [],
+ "group_reqs": 16,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 5.4,
+ "collected": 1432,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

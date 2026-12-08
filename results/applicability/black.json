@@ -1,0 +1,1210 @@
+{
+ "name": "black",
+ "stratum": "tool",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "1ffeb279aa37a737e8dd976e1b7f9b09f144821c",
+   "base": "232a97f664ceb1f31981255994ab6d59c808e485",
+   "date": "2026-12-06T22:16:44-07:00",
+   "subject": "Remove preview features from the --enable-unstable-feature list without rejecting them (#5818)",
+   "opaque": [
+    {
+     "file": ".prettierrc.yaml",
+     "category": "data-config"
+    },
+    {
+     "file": "src/black/resources/black.schema.json",
+     "category": "data-config"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/black/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      64,
+      286
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/__init__.py",
+     "qualname": "enable_unstable_feature_callback",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      261
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/__init__.py",
+     "qualname": "LenientChoice.convert",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      295,
+      296,
+      298
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 4.9,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 2,
+     "s": 2.1,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 1.26s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 1.8,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.93s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "232a97f664ceb1f31981255994ab6d59c808e485",
+   "base": "ee08d215ab29e8b49f7b4b533c5808f2abde1e14",
+   "date": "2026-12-06T22:16:41-07:00",
+   "subject": "wrap_long_dict_values_in_parens: Don't wrap if it introduces another level of splitting (#5817)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/preview_long_dict_values.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "_prefer_split_rhs_oop_over_rhs",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1552
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 2.7,
+   "phases": [
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 1.6,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.89s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "ee08d215ab29e8b49f7b4b533c5808f2abde1e14",
+   "base": "5c8f52531051e54d2e8caec19c5cf493f214f30b",
+   "date": "2026-12-06T18:54:29-07:00",
+   "subject": "Explain how to preserve diagrams in docstrings (#5810)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/the_black_code_style/current_style.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "5c8f52531051e54d2e8caec19c5cf493f214f30b",
+   "base": "5b3949565efd22bb9e73c836fff31ffd422e4b2c",
+   "date": "2026-12-06T18:54:12-07:00",
+   "subject": "Preserve CRLF in blackd-format diffs on Windows (#5814)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_blackd_format.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/blackd_format/__init__.py",
+     "qualname": "main",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      331,
+      332,
+      333,
+      336
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 4.1,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 1.1,
+     "truncated": false,
+     "summary": "18 passed, 13 skipped in 0.51s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 1.6,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.85s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "5b3949565efd22bb9e73c836fff31ffd422e4b2c",
+   "base": "c8c05c329cfb04a0f234cb88587525d21c6ac48f",
+   "date": "2026-12-06T18:46:11-07:00",
+   "subject": "Report non-table project metadata as a configuration error (#5812)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_black.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/black/files.py",
+     "qualname": "infer_target_version",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      171,
+      172
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 14.5,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 1,
+     "s": 11.9,
+     "truncated": false,
+     "summary": "2 failed, 236 passed, 41 subtests passed in 11.09s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 1.6,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.93s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "c8c05c329cfb04a0f234cb88587525d21c6ac48f",
+   "base": "0981652bfc6a7cba4bd1a07c2e4e0dfe674444e7",
+   "date": "2026-12-06T18:44:20-07:00",
+   "subject": "Add tests for ipynb_diff, supports_feature guard, and cache stat OSError (#5807)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_black.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_ipynb.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "0981652bfc6a7cba4bd1a07c2e4e0dfe674444e7",
+   "base": "d90b523343f036139c25bec90a5f3cc13945b33f",
+   "date": "2026-12-05T20:41:07-07:00",
+   "subject": "Add new changelog (#5806)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "d90b523343f036139c25bec90a5f3cc13945b33f",
+   "base": "aca9caea43ac25e4f4ceffcaed763af830a7ab07",
+   "date": "2026-12-05T20:33:31-07:00",
+   "subject": "Prepare release 26.12.0 (#5789)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/guides/using_black_with_jupyter_notebooks.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/integrations/pre-commit.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/usage_and_configuration/the_basics.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "aca9caea43ac25e4f4ceffcaed763af830a7ab07",
+   "base": "526fb76266b487d30350ee50cc1f1c3f73fb2652",
+   "date": "2026-12-05T19:47:50-07:00",
+   "subject": "Don't normalize parens around splittable long string return types in stable (#5805)",
+   "opaque": [
+    {
+     "file": "src/black/resources/black.schema.json",
+     "category": "data-config"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/the_black_code_style/future_style.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/long_strings__type_annotations.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/preview_return_annotation_brackets_string.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/unstable_return_annotation_brackets_string.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "LineGenerator.visit_funcdef",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      315,
+      317,
+      329,
+      331,
+      332,
+      337,
+      340,
+      341,
+      344,
+      354,
+      359,
+      360,
+      361,
+      362,
+      364
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "should_split_funcdef_with_rhs",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1113,
+      1135,
+      1136,
+      1142
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/mode.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      296
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 91.3,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 3,
+     "rc": 2,
+     "s": 90.6,
+     "truncated": true,
+     "summary": "2 failed, 553 passed, 39 subtests passed in 89.82s (0:01:29)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 2,
+     "s": 1.4,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.80s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "526fb76266b487d30350ee50cc1f1c3f73fb2652",
+   "base": "05b95ee09963190308d9f5b348751b455c52d344",
+   "date": "2026-12-05T16:38:15-07:00",
+   "subject": "Keep a comment after a `# fmt: skip` line on its own line before a closing bracket (#5792)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/fmtskip_comment_before_closing_bracket.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/fmtskip_in_fstring.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/black/comments.py",
+     "qualname": "_is_valid_standalone_fmt_comment",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      271,
+      275
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/comments.py",
+     "qualname": "_generate_ignored_nodes_from_fmt_skip",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1213
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 2.4,
+   "phases": [
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 1.5,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.86s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "05b95ee09963190308d9f5b348751b455c52d344",
+   "base": "ffc2ab3ea76c5d6e3eaabf0e3be2ff8da129b44e",
+   "date": "2026-12-05T16:26:02-07:00",
+   "subject": "perf: precompile parser DFA tables and reduce hot-path allocations (#5754)",
+   "opaque": [],
+   "skipped": [],
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "src/black/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      22,
+      67,
+      1635,
+      1636,
+      1637,
+      1638,
+      1639,
+      1640,
+      1641,
+      1642,
+      1643,
+      1649,
+      1650,
+      1651
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/__init__.py",
+     "qualname": "get_features_used",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1690,
+      1698,
+      1700,
+      1701,
+      1702,
+      1703,
+      1704,
+      1706,
+      1707,
+      1708,
+      1710,
+      1712,
+      1714,
+      1721,
+      1725,
+      1726,
+      1729,
+      1731,
+      1734,
+      1737,
+      1738,
+      1744,
+      1749,
+      1754,
+      1763,
+      1771,
+      1778,
+      1783,
+      1792,
+      1795,
+      1800,
+      1807,
+      1810,
+      1813,
+      1818,
+      1824,
+      1831
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/__init__.py",
+     "qualname": "is_unpacking_comprehension",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1841,
+      1844,
+      1845,
+      1848
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/comments.py",
+     "qualname": "_list_comments_cached",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      112,
+      113
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/comments.py",
+     "qualname": "list_comments",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      161,
+      162,
+      163
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      15,
+      30,
+      35,
+      37,
+      174
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "_compile_grammar",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      41,
+      42,
+      43,
+      44,
+      46,
+      47,
+      48,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      71,
+      72,
+      73,
+      74
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "stack_copy",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      90
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "Parser.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      249
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "Parser.setup",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      274,
+      275
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "Parser.addtoken",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      295,
+      296,
+      297,
+      298,
+      300,
+      301,
+      302,
+      303
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "Parser._addtoken",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      343,
+      344,
+      346,
+      347,
+      348,
+      349,
+      350,
+      352,
+      353,
+      355,
+      356,
+      357,
+      362,
+      363,
+      364,
+      365,
+      367,
+      368,
+      374,
+      376,
+      377,
+      379,
+      380,
+      381,
+      382,
+      383,
+      385,
+      386,
+      387,
+      388,
+      390,
+      391,
+      392,
+      397,
+      398,
+      399,
+      400,
+      402,
+      403,
+      405,
+      406,
+      408,
+      409,
+      412,
+      413,
+      414,
+      415,
+      417,
+      418
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "Parser.classify",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      425,
+      430,
+      431,
+      432,
+      433,
+      434,
+      435,
+      441,
+      442,
+      443,
+      448
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/parse.py",
+     "qualname": "Parser.push",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      470
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/tokenize.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      32,
+      105,
+      106,
+      107,
+      114
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/blib2to3/pgen2/tokenize.py",
+     "qualname": "tokenize",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      173,
+      182,
+      183,
+      184,
+      185,
+      186,
+      190,
+      191,
+      192,
+      195,
+      196,
+      197,
+      198,
+      200,
+      201,
+      203,
+      204,
+      205,
+      206,
+      207,
+      214,
+      215,
+      216,
+      217,
+      219,
+      220,
+      221,
+      222,
+      223,
+      225,
+      226,
+      233,
+      234,
+      242,
+      249,
+      250,
+      251,
+      253,
+      254,
+      255,
+      256,
+      257,
+      263,
+      266,
+      267,
+      276,
+      277,
+      284,
+      285,
+      286,
+      287,
+      289,
+      291,
+      292,
+      294,
+      295,
+      303,
+      305,
+      306,
+      315,
+      319,
+      322,
+      323,
+      324,
+      331,
+      332,
+      333
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 4.5,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 2,
+     "s": 1.8,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.98s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 1.8,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.87s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "ffc2ab3ea76c5d6e3eaabf0e3be2ff8da129b44e",
+   "base": "3bbb5512884f44da4adcb11dc5431c72dcd0729f",
+   "date": "2026-12-04T10:41:26-07:00",
+   "subject": "Handle non-table tool values in pyproject.toml (#5757)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_black.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/black/files.py",
+     "qualname": "_find_project_root_cached",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      107,
+      108
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/black/files.py",
+     "qualname": "parse_pyproject_toml",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      144,
+      145,
+      146,
+      147
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 15.7,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 1,
+     "s": 13.1,
+     "truncated": false,
+     "summary": "2 failed, 234 passed, 39 subtests passed in 12.39s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 1.4,
+     "truncated": false,
+     "summary": "1 skipped, 1 error in 0.80s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "3bbb5512884f44da4adcb11dc5431c72dcd0729f",
+   "base": "ed4f31b842abbf2c9e0b87f66b790544d0c67656",
+   "date": "2026-12-04T10:39:26-07:00",
+   "subject": "Keep the parentheses of a tuple used as a with item (#5788)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/with_parenthesized_tuple.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": true,
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "_is_parenthesized_tuple",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2831,
+      2837,
+      2838,
+      2843,
+      2844
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "remove_with_parens",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2868,
+      2871,
+      2885,
+      2887
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "ed4f31b842abbf2c9e0b87f66b790544d0c67656",
+   "base": "21262174127b07ebd8ad8a25909a7be473a40895",
+   "date": "2026-12-03T17:20:19-07:00",
+   "subject": "Fix crash on a doubly parenthesized walrus as a with item (#5725)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/with_double_parenthesized_walrus.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": true,
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "_is_parenthesized_walrus",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2815,
+      2821,
+      2822
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "remove_with_parens",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2854,
+      2856,
+      2857
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "21262174127b07ebd8ad8a25909a7be473a40895",
+   "base": "c702d582c74e54f49b8faccc3beabbddbeb76813",
+   "date": "2026-12-03T17:14:53-07:00",
+   "subject": "Fix wrap_comprehension_in crash on a parenthesized walrus or bare yield iterable (preview) (#5726)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGES.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/data/cases/preview_wrap_comprehension_in_walrus_yield.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": true,
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "LineGenerator.visit_comp_for",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      835,
+      838,
+      861
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "_is_required_comprehension_iterable",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2311
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "src/black/linegen.py",
+     "qualname": "_comprehension_iterable_needs_parens",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2322,
+      2328,
+      2329,
+      2330,
+      2331
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  }
+ ]
+}

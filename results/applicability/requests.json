@@ -1,0 +1,283 @@
+{
+ "name": "requests",
+ "stratum": "library",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+   "base": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+   "date": "2026-12-03T15:56:05-07:00",
+   "subject": "Bump the actions group with 2 updates (#7640)",
+   "opaque": [
+    {
+     "file": ".github/workflows/lint.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/publish.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/run-tests.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/typecheck.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/zizmor.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "3c7baaa05ab4aa49cc819ce3a819d260de19c157",
+   "base": "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60",
+   "date": "2026-10-26T11:14:41-06:00",
+   "subject": "Bump the actions group with 4 updates (#7636)",
+   "opaque": [
+    {
+     "file": ".github/workflows/codeql-analysis.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/zizmor.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "611c6162cbc4ac2020a2f91c7cfa4f3abf9bbb60",
+   "base": "dae7ef63b4df6eded86637f251fc4e3a06c3b479",
+   "date": "2026-09-21T13:22:33-07:00",
+   "subject": "Bump the actions group with 3 updates (#7628)",
+   "opaque": [
+    {
+     "file": ".github/workflows/codeql-analysis.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "dae7ef63b4df6eded86637f251fc4e3a06c3b479",
+   "base": "5460f467b02e49471c0fd6cfc9ca0adab6351f98",
+   "date": "2026-09-02T12:15:52-06:00",
+   "subject": "Bump https://github.com/astral-sh/ruff-pre-commit (#7616)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "5460f467b02e49471c0fd6cfc9ca0adab6351f98",
+   "base": "6af0b94158bbe10c45e754e85f9701f401e6aa9c",
+   "date": "2026-08-24T18:45:57-06:00",
+   "subject": "Update lock-issues.yml to latest dependencies (#7609)",
+   "opaque": [
+    {
+     "file": ".github/workflows/lock-issues.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "6af0b94158bbe10c45e754e85f9701f401e6aa9c",
+   "base": "8f8b212de8c2129d7954c6cd373762880375620a",
+   "date": "2026-08-24T11:33:15-06:00",
+   "subject": "Bump https://github.com/astral-sh/ruff-pre-commit (#7608)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "8f8b212de8c2129d7954c6cd373762880375620a",
+   "base": "8068356288978c4f54661ae6f95afe0e0831885e",
+   "date": "2026-08-17T13:03:13-06:00",
+   "subject": "Bump https://github.com/astral-sh/ruff-pre-commit (#7606)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "8068356288978c4f54661ae6f95afe0e0831885e",
+   "base": "1f6589ec3a1ee910f9a65cc3ceac60b26677bc0e",
+   "date": "2026-08-11T11:14:26-05:00",
+   "subject": "Bump https://github.com/astral-sh/ruff-pre-commit (#7603)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "1f6589ec3a1ee910f9a65cc3ceac60b26677bc0e",
+   "base": "414f0513c33883adf6f2b46901d4f0b38a455851",
+   "date": "2026-08-03T11:52:44-06:00",
+   "subject": "Bump https://github.com/astral-sh/ruff-pre-commit (#7598)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "414f0513c33883adf6f2b46901d4f0b38a455851",
+   "base": "ded32878c0090f6b7b32a008176df6cecf36481f",
+   "date": "2026-07-27T11:25:09-06:00",
+   "subject": "Bump the actions group with 2 updates (#7596)",
+   "opaque": [
+    {
+     "file": ".github/workflows/lint.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/publish.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/run-tests.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/typecheck.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/zizmor.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "ded32878c0090f6b7b32a008176df6cecf36481f",
+   "base": "69f84847045bef7a849cc994a26fe7ba8a169e95",
+   "date": "2026-07-27T11:18:18-06:00",
+   "subject": "Bump https://github.com/astral-sh/ruff-pre-commit (#7597)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "69f84847045bef7a849cc994a26fe7ba8a169e95",
+   "base": "b17c61b618b1824f1f5d9edcacaf16801343a295",
+   "date": "2026-07-20T12:41:16-06:00",
+   "subject": "Bump the actions group with 3 updates (#7591)",
+   "opaque": [
+    {
+     "file": ".github/workflows/codeql-analysis.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "b17c61b618b1824f1f5d9edcacaf16801343a295",
+   "base": "f361ead047be5cb873174218582f7d8b9fcd9f49",
+   "date": "2026-07-20T11:55:26-06:00",
+   "subject": "Bump https://github.com/astral-sh/ruff-pre-commit (#7590)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "f361ead047be5cb873174218582f7d8b9fcd9f49",
+   "base": "d38495c90653496c3c81f31e8f9bef162b400b44",
+   "date": "2026-07-09T08:12:40-07:00",
+   "subject": "Bump https://github.com/astral-sh/ruff-pre-commit (#7562)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "d38495c90653496c3c81f31e8f9bef162b400b44",
+   "base": "4c800e9aea2059660b8306b0fc8f9e9a4232cb3e",
+   "date": "2026-07-09T08:10:39-07:00",
+   "subject": "Fix link to AI Policy in CONTRIBUTING.md (#7576)",
+   "opaque": [
+    {
+     "file": ".github/CONTRIBUTING.md",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

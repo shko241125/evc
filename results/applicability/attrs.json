@@ -1,0 +1,494 @@
+{
+ "name": "attrs",
+ "stratum": "library",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "024bf0140284fa1c8134d3b0e2d950438c54ee4a",
+   "base": "cfc9a33b8f8624b8d02075b18a1984fa2f367377",
+   "date": "2026-12-04T11:01:21+01:00",
+   "subject": "Minor dev cleanups (#1676)",
+   "opaque": [
+    {
+     "file": ".github/SECURITY.md",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/build-docset.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/ci.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".readthedocs.yaml",
+     "category": "ci"
+    },
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "tox.ini",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "cfc9a33b8f8624b8d02075b18a1984fa2f367377",
+   "base": "e3ccc75e6baf401253686d11eb206038ca002498",
+   "date": "2026-12-02T10:21:17+01:00",
+   "subject": "Clarify further",
+   "opaque": [
+    {
+     "file": ".github/SECURITY.md",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "e3ccc75e6baf401253686d11eb206038ca002498",
+   "base": "d4bd70b1bfd4091e5259a6ca9bcf36aa2dc8a992",
+   "date": "2026-12-02T10:12:40+01:00",
+   "subject": "update",
+   "opaque": [
+    {
+     "file": ".github/workflows/actions.lock",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/codspeed.yml",
+     "category": "ci"
+    },
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "d4bd70b1bfd4091e5259a6ca9bcf36aa2dc8a992",
+   "base": "5079a77d5e4a6ba394611f54aee3be649ef41837",
+   "date": "2026-12-01T15:51:01+01:00",
+   "subject": "update",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "typing_tests/baseline.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      436
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ],
+   "v2_s": 17.3,
+   "phases": [
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 16.7,
+     "truncated": false,
+     "summary": "3 failed, 1422 passed, 6 skipped, 1 xfailed in 15.10s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "5079a77d5e4a6ba394611f54aee3be649ef41837",
+   "base": "5e1ad15afe406f8696c86fbc94cff3f2bd6191fe",
+   "date": "2026-12-01T09:25:48+00:00",
+   "subject": "typing: Add `__call__` to the `attrs.Converter` stubs (#1675)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "changelog.d/1675.change.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "src/attr/__init__.pyi",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "typing_tests/converters.py",
+     "qualname": "check_converter",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      107,
+      110,
+      111
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "typing_tests/converters.py",
+     "qualname": "check_converter.parse",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      108
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ],
+   "v2_s": 15.9,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 0,
+     "s": 1.3,
+     "truncated": false,
+     "summary": "74 passed in 0.19s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 14.1,
+     "truncated": false,
+     "summary": "3 failed, 1422 passed, 6 skipped, 1 xfailed in 12.55s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "5e1ad15afe406f8696c86fbc94cff3f2bd6191fe",
+   "base": "c84bddc2540e4ee510898964aa6ced1403065eac",
+   "date": "2026-12-01T07:38:12+01:00",
+   "subject": "Remove more Tidelift remnants",
+   "opaque": [
+    {
+     "file": ".github/FUNDING.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "docs/_static/sponsors/Tidelift.svg",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "c84bddc2540e4ee510898964aa6ced1403065eac",
+   "base": "eb1acfc3574debe5525dcfa77da91f1b15c9a8eb",
+   "date": "2026-12-01T06:15:51+01:00",
+   "subject": "Fix docs build",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/index.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "eb1acfc3574debe5525dcfa77da91f1b15c9a8eb",
+   "base": "af29c2a4a6f6a874a7b9c5873f5222d131a1f8d2",
+   "date": "2026-12-01T06:09:38+01:00",
+   "subject": "RIP Tidelift",
+   "opaque": [
+    {
+     "file": ".github/ISSUE_TEMPLATE/config.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/SECURITY.md",
+     "category": "ci"
+    },
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "README.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/index.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/license.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "af29c2a4a6f6a874a7b9c5873f5222d131a1f8d2",
+   "base": "505dbea6aff7ac1b64407ea74aa83a6b3de74813",
+   "date": "2026-11-27T10:40:35+01:00",
+   "subject": "Lock down contributions (#1674)",
+   "opaque": [
+    {
+     "file": ".github/AI_POLICY.md",
+     "category": "ci"
+    },
+    {
+     "file": ".github/CONTRIBUTING.md",
+     "category": "ci"
+    },
+    {
+     "file": ".github/ISSUE_TEMPLATE/1-bug.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/ISSUE_TEMPLATE/2-feature.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/ISSUE_TEMPLATE/3-docs.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/ISSUE_TEMPLATE/config.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "505dbea6aff7ac1b64407ea74aa83a6b3de74813",
+   "base": "1f2146fd7fe64ee2f49448bf7c99a9499162ed1c",
+   "date": "2026-11-27T07:23:25+01:00",
+   "subject": "typing: update ty, move __attrs_attrs__ to baseline",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "typing_tests/baseline.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      16,
+      434,
+      435,
+      436
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "typing_tests/converters.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      66,
+      74
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "typing_tests/mypy.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      11,
+      105
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ],
+   "v2_s": 16.5,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 0,
+     "s": 1.4,
+     "truncated": false,
+     "summary": "74 passed in 0.16s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 14.5,
+     "truncated": false,
+     "summary": "3 failed, 1422 passed, 6 skipped, 1 xfailed in 13.07s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "1f2146fd7fe64ee2f49448bf7c99a9499162ed1c",
+   "base": "a5c6c8779d8beae9a8b13e531d59a69799da58c7",
+   "date": "2026-11-26T16:16:17+01:00",
+   "subject": "Run pyrefly against 3.15, too",
+   "opaque": [
+    {
+     "file": "tox.ini",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "a5c6c8779d8beae9a8b13e531d59a69799da58c7",
+   "base": "4c1429279ed776b535ca33f7a126aae843ba3ce9",
+   "date": "2026-11-26T16:14:51+01:00",
+   "subject": "Use better way to force Ty's attrs mode",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "tox.ini",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "4c1429279ed776b535ca33f7a126aae843ba3ce9",
+   "base": "044a4ac5c04f8d33a58d5fe5bf0e33fbdf8394fd",
+   "date": "2026-11-26T15:16:17+01:00",
+   "subject": "Update sponsors",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "README.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/index.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "044a4ac5c04f8d33a58d5fe5bf0e33fbdf8394fd",
+   "base": "2c5e657e4eea06c39dcf48fe000e96ff1ac6468e",
+   "date": "2026-11-26T15:02:28+01:00",
+   "subject": "dev: no need to abbreviate benchmarks",
+   "opaque": [
+    {
+     "file": ".github/workflows/codspeed.yml",
+     "category": "ci"
+    },
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "tox.ini",
+     "category": "ci"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "benchmarks/test_benchmarks.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "2c5e657e4eea06c39dcf48fe000e96ff1ac6468e",
+   "base": "c9efbf15a44d364989286658100390849db5aa72",
+   "date": "2026-11-26T14:53:15+01:00",
+   "subject": "Switch dev to 3.15 (#1672)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": ".python-version-default",
+     "category": "other",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

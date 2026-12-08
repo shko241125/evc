@@ -1,0 +1,231 @@
+"""The base-version oracle: run the pre-change tests against HEAD and against the working copy, compare.
+
+Nothing here touches the user's working tree. Both versions are materialised
+under .evc/cache/<HEAD>/:
+    base/   `git archive HEAD`
+    head/   base (hard links) + the uncommitted changes to NON-test files
+So the "head" run uses the tests exactly as they were before the change. A
+change cannot make itself look good by editing its own tests.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import signal
+import subprocess
+import time
+from collections import defaultdict
+from pathlib import Path
+
+from .gitio import git, is_test_path
+
+PLUGIN_DIR = Path(__file__).resolve().parent / "plugin"
+MAX_CARRIERS = 300
+
+
+def python_for(root: Path) -> str:
+    """The interpreter that can run the project's tests."""
+    if os.environ.get("EVC_PYTHON"):
+        return os.environ["EVC_PYTHON"]
+    for cand in (".venv/bin/python", "venv/bin/python", ".venv/Scripts/python.exe"):
+        if (root / cand).exists():
+            return str(root / cand)
+    return shutil.which("python3") or "python3"
+
+
+def probe_python(py: str):
+    """(ok, reason, pytest flags that neutralise plugins which break tracing)."""
+    code = ("import sys, importlib.metadata as m\n"
+            "import pytest\n"
+            "names = {(d.metadata['Name'] or '').lower().replace('_', '-') for d in m.distributions()}\n"
+            "print(int(sys.version_info >= (3, 12)), ' '.join(sorted(names & {'pytest-xdist', 'pytest-cov', 'pytest-randomly'})))\n")
+    try:
+        p = subprocess.run([py, "-c", code], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return False, f"{py} 를 실행할 수 없다 ({e.__class__.__name__})", []
+    if p.returncode != 0:
+        return False, f"{py} 에 pytest 가 없다. EVC_PYTHON 으로 프로젝트의 인터프리터를 지정한다", []
+    parts = p.stdout.split()
+    if parts[0] != "1":
+        return False, "동작 비교에는 Python 3.12 이상이 필요하다 (sys.monitoring)", []
+    flags = ["-p", "no:cacheprovider"]
+    if "pytest-cov" in parts:
+        flags.append("--no-cov")
+    if "pytest-xdist" in parts:
+        flags += ["-n", "0"]
+    if "pytest-randomly" in parts:
+        flags += ["-p", "no:randomly"]
+    return True, "", flags
+
+
+def cache_dir(root: Path, sha: str) -> Path:
+    return root / ".evc" / "cache" / sha[:12]
+
+
+def snapshot_base(root: Path, sha: str) -> Path:
+    d = cache_dir(root, sha) / "base"
+    if not d.exists():
+        tmp = d.with_name("base.tmp")
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        ar = subprocess.Popen(["git", "-C", str(root), "archive", "--format=tar", sha], stdout=subprocess.PIPE)
+        subprocess.run(["tar", "-x", "-C", str(tmp)], stdin=ar.stdout, check=True)
+        ar.wait()
+        tmp.rename(d)
+        _prune(root, keep=sha[:12])
+    return d
+
+
+def _prune(root: Path, keep: str):
+    for old in (root / ".evc" / "cache").iterdir():
+        if old.is_dir() and old.name != keep:
+            shutil.rmtree(old, ignore_errors=True)
+
+
+def snapshot_head(root: Path, sha: str, changes) -> Path:
+    base = snapshot_base(root, sha)
+    d = cache_dir(root, sha) / "head"
+    shutil.rmtree(d, ignore_errors=True)
+    shutil.copytree(base, d, copy_function=os.link, symlinks=True)
+    for status, path in changes:
+        if is_test_path(path):
+            continue                       # tests stay as they were at HEAD; new tests are not carriers
+        dst, src = d / path, root / path
+        if dst.exists() or dst.is_symlink():
+            dst.unlink()                   # break the hard link before writing, or base would change too
+        if status != "D" and src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+    return d
+
+
+def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: float):
+    """One traced pytest run inside a snapshot. targets: [(relative file, co_qualname)]."""
+    work = snap.parent
+    tfile, ofile = work / f"{tag}.targets.json", work / f"{tag}.jsonl"
+    tfile.write_text(json.dumps([dict(file=str((snap / f).resolve()), qualname=q, key=f"{f}::{q}")
+                                 for f, q in targets]))
+    ofile.unlink(missing_ok=True)
+    env = dict(os.environ)
+    paths = [str(PLUGIN_DIR)] + [str(snap / c) for c in ("src", ".") if (snap / c).is_dir()]
+    env.update(PYTHONPATH=os.pathsep.join(paths), PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0",
+               EVC_TRACE_TARGETS=str(tfile), EVC_TRACE_OUT=str(ofile))
+    args = list(tests)
+    if len(args) > 40:
+        af = work / f"{tag}.args"
+        af.write_text("\n".join(args))
+        args = [f"@{af}"]
+    t0 = time.time()
+    p = subprocess.Popen([py, "-m", "pytest", "-q", "-p", "evc_trace", *flags, *args], cwd=snap, env=env,
+                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace",
+                         start_new_session=True)
+    truncated = False
+    try:
+        out, _ = p.communicate(timeout=max(2.0, budget))
+    except subprocess.TimeoutExpired:
+        truncated = True
+        for sig, wait in ((signal.SIGINT, 10), (signal.SIGKILL, None)):
+            try:
+                os.killpg(p.pid, sig)
+                out, _ = p.communicate(timeout=wait)
+                break
+            except (subprocess.TimeoutExpired, ProcessLookupError):
+                out = ""
+    calls, outcomes, lines, collect_errors = defaultdict(list), {}, {}, []
+    if ofile.exists():
+        for line in ofile.read_text().splitlines():
+            r = json.loads(line)
+            if "lines" in r:
+                lines = r["lines"]
+            elif r.get("when") == "collect":
+                collect_errors.append(r["t"])
+            elif "outcome" in r:
+                if r["outcome"] != "passed" or r["t"] not in outcomes:
+                    outcomes[r["t"]] = r["outcome"]
+            else:
+                calls[f"{r['t']}\t{r['f']}"].append(r)
+    for v in calls.values():
+        v.sort(key=lambda r: r["i"])
+    return dict(calls=dict(calls), outcomes=outcomes, lines=lines, collect_errors=collect_errors,
+                rc=p.returncode, s=round(time.time() - t0, 2), truncated=truncated, tail=(out or "")[-400:])
+
+
+def _out(r):
+    return (r.get("k"), r.get("v"), tuple(r.get("y", ())))
+
+
+def fmt(r):
+    k = r.get("k")
+    if k == "return":
+        return r.get("v")
+    if k == "raise":
+        return "raises " + str(r.get("v"))
+    return f"{k} yields={list(r.get('y', []))[:8]}"
+
+
+def unstable_calls(b1, b2):
+    """Calls recorded differently by two runs of the same base: useless as evidence, so masked."""
+    bad = set()
+    for ck in set(b1["calls"]) | set(b2["calls"]):
+        x, y = b1["calls"].get(ck, []), b2["calls"].get(ck, [])
+        for i in range(max(len(x), len(y))):
+            if i >= len(x) or i >= len(y) or x[i]["a"] != y[i]["a"] or _out(x[i]) != _out(y[i]):
+                bad.add(f"{ck}\t{i}")
+    return bad
+
+
+def compare(base_calls, head_calls, unstable):
+    """Call-by-call comparison. Returns {function key: stats with witnesses}."""
+    per = defaultdict(lambda: dict(compared=0, changed=0, drift=0, unstable=0, witnesses=[]))
+    for ck, bcalls in base_calls.items():
+        test, func = ck.split("\t")
+        st = per[func]
+        hcalls = head_calls.get(ck, [])
+        for i, b in enumerate(bcalls):
+            if f"{ck}\t{i}" in unstable:
+                st["unstable"] += 1
+                continue
+            if i >= len(hcalls):
+                st["drift"] += 1
+                continue
+            h = hcalls[i]
+            common = b["a"].keys() & h["a"].keys()          # tolerate a changed signature
+            if any(b["a"][k] != h["a"][k] for k in common):
+                st["drift"] += len(bcalls) - i               # an upstream change reached this call
+                break
+            st["compared"] += 1
+            if _out(b) != _out(h):
+                st["changed"] += 1
+                new_raise = h.get("k") == "raise" and b.get("k") != "raise"
+                if len(st["witnesses"]) < 6:
+                    st["witnesses"].append(dict(test=test, args=b["a"], base=fmt(b), head=fmt(h),
+                                                new_raise=new_raise))
+    return dict(per)
+
+
+def base_evidence(root: Path, sha: str, py: str, flags, targets, budget: float):
+    """Traced base runs, cached per (HEAD, target set): the expensive half happens once per edit session."""
+    key = hashlib.sha1(json.dumps(sorted(targets)).encode()).hexdigest()[:12]
+    cfile = cache_dir(root, sha) / f"base-{key}.json"
+    if cfile.exists():
+        return json.loads(cfile.read_text()), True
+    base = snapshot_base(root, sha)
+    b1 = run_trace(base, py, flags, targets, [], "b1", budget)
+    hit = sorted({ck.split("\t")[0] for ck in b1["calls"] if "::" in ck.split("\t")[0]})[:MAX_CARRIERS]
+    hitset = set(hit)
+    calls = {ck: v for ck, v in b1["calls"].items() if ck.split("\t")[0] in hitset}
+    unstable, stable_pass = [], dict(b1["outcomes"])
+    if hit:
+        b2 = run_trace(base, py, flags, targets, hit, "b2", budget)
+        calls2 = {ck: v for ck, v in b2["calls"].items() if ck.split("\t")[0] in hitset}
+        unstable = sorted(unstable_calls(dict(calls=calls), dict(calls=calls2)))
+        for t in hit:                                   # a test that flips between runs proves nothing
+            if b2["outcomes"].get(t, "passed") != b1["outcomes"].get(t):
+                stable_pass[t] = "flaky"
+    ev = dict(calls=calls, outcomes=stable_pass, hit=hit, unstable=unstable, truncated=b1["truncated"],
+              collect_errors=b1["collect_errors"], s=b1["s"], tail=b1["tail"] if not b1["outcomes"] else "")
+    if not b1["truncated"]:
+        cfile.write_text(json.dumps(ev))
+    return ev, False

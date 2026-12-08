@@ -1,0 +1,33 @@
+{
+ "name": "black",
+ "stratum": "tool",
+ "url": "https://github.com/psf/black",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "1ffeb279aa37a737e8dd976e1b7f9b09f144821c",
+ "head_date": "2026-12-06T22:16:44-07:00",
+ "extras": [],
+ "group_reqs": 8,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 2.9,
+ "collected": 249,
+ "collect_rc": 1,
+ "collect_tail": ""
+}

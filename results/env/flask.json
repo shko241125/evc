@@ -1,0 +1,33 @@
+{
+ "name": "flask",
+ "stratum": "service",
+ "url": "https://github.com/pallets/flask",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "49943b5a94413a530761350f04e896f76e8d620e",
+ "head_date": "2026-10-30T08:05:20-07:00",
+ "extras": [],
+ "group_reqs": 14,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 2.3,
+ "collected": 494,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

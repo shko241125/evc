@@ -1,0 +1,33 @@
+{
+ "name": "packaging",
+ "stratum": "library",
+ "url": "https://github.com/pypa/packaging",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "97acbde30c9855f2e963b574a6b73df4ded2198c",
+ "head_date": "2026-12-07T20:57:23-05:00",
+ "extras": [],
+ "group_reqs": 16,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 2.0,
+ "collected": 64657,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

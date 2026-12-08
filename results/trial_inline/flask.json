@@ -1,0 +1,215 @@
+[
+ {
+  "repo": "flask",
+  "sha": "bfc8f983871dcadf0492578d9ab72d951b34c19c",
+  "subject": "add `versionchanged` for ctx signature change",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 3.96,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.18,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 1,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 8,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "flask",
+  "sha": "f2ef7a553e800989f5e7c4ed4487dfd011c6dd40",
+  "subject": "werkzeug 3.2 compat",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 7.71,
+    "rc": 1
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.79,
+    "rc": 1
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 300,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "regress",
+    "file": "src/flask/app.py",
+    "line": 506,
+    "message": "변경 전 테스트 1개가 실패한다: test_trusted_hosts_config",
+    "symbol": "Flask.create_url_adapter#tests",
+    "detail": [
+     "tests/test_request.py::test_trusted_hosts_config"
+    ],
+    "severity": "error",
+    "gate": "block",
+    "id": "b93d696d"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_basic.py",
+    "line": 1059,
+    "message": "테스트 test_trap_bad_request_key_error 의 검증이 줄었다 (assert 7개 → 6개)",
+    "symbol": "test_trap_bad_request_key_error",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "55f2fde6"
+   },
+   {
+    "kind": "changed",
+    "file": "src/flask/app.py",
+    "line": 506,
+    "message": "Flask.create_url_adapter: 기록된 호출 544개 중 1개에서 결과가 달라졌다",
+    "symbol": "Flask.create_url_adapter#changed",
+    "detail": [
+     "입력 {'self': \"<Flask 'flask_test'>\", 'request': \"<Request 'http://bad.test/' [GET]>\"}  기준 raises SecurityError: 400 Bad Request: Host 'bad.test' is not trusted.  변경 <werkzeug.routing.map.MapAdapter object at 0x?>"
+    ],
+    "severity": "info",
+    "gate": "inform",
+    "id": "7fc64803"
+   }
+  ]
+ },
+ {
+  "repo": "flask",
+  "sha": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+  "subject": "drop support for Python 3.10",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 7.53,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.11,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 12,
+   "functions": 3,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "carriers": 300,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "integrity",
+    "file": "tests/test_appctx.py",
+    "line": 214,
+    "message": "테스트 test_robust_teardown 의 검증이 줄었다 (assert 10개 → 9개)",
+    "symbol": "test_robust_teardown",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "29c6f7ae"
+   },
+   {
+    "kind": "unverified",
+    "file": "src/flask/cli.py",
+    "line": 873,
+    "message": "SeparatedPathType.convert: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 1, 불안정한 호출 0)",
+    "symbol": "SeparatedPathType.convert",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "a501be67"
+   }
+  ]
+ },
+ {
+  "repo": "flask",
+  "sha": "89992954ec71b594b1b911f98977cdc8ad46a057",
+  "subject": "add app.query route decorator",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 5.71,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.27,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "carriers": 0,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/flask/sansio/scaffold.py",
+    "line": 304,
+    "message": "Scaffold.query: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "Scaffold.query",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d02ad90b"
+   }
+  ]
+ },
+ {
+  "repo": "flask",
+  "sha": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+  "subject": "Fix IPv6 server name parsing",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 6.86,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.04,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 34,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ }
+]

@@ -1,0 +1,71 @@
+{
+ "name": "celery",
+ "stratum": "service",
+ "url": "https://github.com/celery/celery",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/default.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/dev.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/test-ci-base.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/test-ci-default.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/test-integration.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/test-pypy3.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements/test.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "88615b3f18c635fe0a6af58ecc08dc30dd296097",
+ "head_date": "2026-12-07T17:45:43+06:00",
+ "extras": [],
+ "group_reqs": 0,
+ "req_files": [
+  "requirements/default.txt",
+  "requirements/dev.txt",
+  "requirements/test-ci-base.txt",
+  "requirements/test-ci-default.txt",
+  "requirements/test-integration.txt",
+  "requirements/test-pypy3.txt",
+  "requirements/test.txt"
+ ],
+ "install_ok": true,
+ "setup_s": 15.1,
+ "collected": 6015,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

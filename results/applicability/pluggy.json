@@ -1,0 +1,358 @@
+{
+ "name": "pluggy",
+ "stratum": "library",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "38e558f33f11065c7437d4cf420e675cd1b62660",
+   "base": "baa68a21ffe26127eefd4a30b45c42c3707c4a53",
+   "date": "2026-11-30T23:41:33+01:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate (#854)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "609864b099e062aadc74b245a5f78a9a42975fce",
+   "base": "baa68a21ffe26127eefd4a30b45c42c3707c4a53",
+   "date": "2026-11-30T16:43:03+00:00",
+   "subject": "build(deps): bump astral-sh/setup-uv",
+   "opaque": [
+    {
+     "file": ".github/workflows/downstream.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "a0e47471d7f5147e72d82fc434c97596df20e642",
+   "base": "93de545c3a31880feaf0f6bb8870b30d602cf681",
+   "date": "2026-11-24T07:16:12+01:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate (#848)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "9d42e9d14edf93cbecdea30b50c89699185ed020",
+   "base": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a",
+   "date": "2026-11-23T08:04:45+02:00",
+   "subject": "Exclude the never-called staticmethod spec stubs from coverage",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "testing/test_pluginmanager.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a",
+   "base": "be9d471a480b1a1044209f0ccb7c044382167f2e",
+   "date": "2026-11-22T08:06:21+02:00",
+   "subject": "Detect a staticmethod hookspec on an instance namespace too",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "testing/test_pluginmanager.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/pluggy/_decorators.py",
+     "qualname": "HookSpec.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      349
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 1.9,
+   "phases": [
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 1.5,
+     "truncated": false,
+     "summary": "229 passed in 0.72s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "be9d471a480b1a1044209f0ccb7c044382167f2e",
+   "base": "773d82826ac7ede277ef410447a9c0dc28bde1d5",
+   "date": "2026-11-21T08:19:53+02:00",
+   "subject": "Add changelog entry for #844",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "changelog/844.bugfix.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "773d82826ac7ede277ef410447a9c0dc28bde1d5",
+   "base": "93de545c3a31880feaf0f6bb8870b30d602cf681",
+   "date": "2026-11-21T08:19:19+02:00",
+   "subject": "Keep a staticmethod's first parameter when it is named cls",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "testing/test_helpers.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "testing/test_pluginmanager.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/pluggy/_decorators.py",
+     "qualname": "varnames",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      267,
+      314
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/pluggy/_decorators.py",
+     "qualname": "HookSpec.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      349,
+      352
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/pluggy/_impl.py",
+     "qualname": "HookImpl.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      54,
+      55
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/pluggy/_manager.py",
+     "qualname": "PluginManager.register",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      232
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 3.2,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 1.1,
+     "truncated": false,
+     "summary": "80 passed in 0.34s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 1.7,
+     "truncated": false,
+     "summary": "228 passed in 0.95s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "cd05478c8ead668f969cc0da17d85baf46bf413f",
+   "base": "4d504d8cb5f8b337965343b9c05e53a7d019d861",
+   "date": "2026-11-17T03:59:04+01:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate (#841)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "4d504d8cb5f8b337965343b9c05e53a7d019d861",
+   "base": "46a80723004b2f6c3a57c387c3a1d50e17fb8c25",
+   "date": "2026-11-16T18:39:44+01:00",
+   "subject": "build(deps): bump astral-sh/setup-uv (#828)",
+   "opaque": [
+    {
+     "file": ".github/workflows/downstream.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "42204229bdf3450910940a497bf56e13a8145894",
+   "base": "9585e23afeb989adf1db09d63f8b1e5ff454d2ab",
+   "date": "2026-11-15T09:12:31+00:00",
+   "subject": "Make Chronographer honour the 'skip news' label",
+   "opaque": [
+    {
+     "file": ".github/chronographer.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "33881320c56448995fb9e66c17e65ad9fcadf69b",
+   "base": "9d5cfafe1a476be5376449e653970733955533f2",
+   "date": "2026-11-15T07:41:31+01:00",
+   "subject": "README: replace Gitter badge with pytest-dev Discord badge",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "README.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "9d5cfafe1a476be5376449e653970733955533f2",
+   "base": "30b8ae208f5955125f2a2edcb038c03893774b49",
+   "date": "2026-11-09T23:47:50+01:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate (#829)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "30b8ae208f5955125f2a2edcb038c03893774b49",
+   "base": "5b523e3a7d7c1efd5c987982706066e749696cf4",
+   "date": "2026-11-03T21:24:42+01:00",
+   "subject": "build(deps): bump the github-actions group with 5 updates (#826)",
+   "opaque": [
+    {
+     "file": ".github/workflows/deploy.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/downstream.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/test.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "5b523e3a7d7c1efd5c987982706066e749696cf4",
+   "base": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+   "date": "2026-11-03T21:12:33+01:00",
+   "subject": "build(deps): bump astral-sh/setup-uv from 10.2.0 to 10.3.2 (#819)",
+   "opaque": [
+    {
+     "file": ".github/workflows/downstream.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "83ecca46129a375743c3f58696a3261ba24bd5e6",
+   "base": "6f948fe2d144681223192d301bdff24c4015b7b7",
+   "date": "2026-11-03T21:10:45+01:00",
+   "subject": "Group dependabot updates for github actions and the uv lockfile (#823)",
+   "opaque": [
+    {
+     "file": ".github/dependabot.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

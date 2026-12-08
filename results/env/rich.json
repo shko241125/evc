@@ -1,0 +1,33 @@
+{
+ "name": "rich",
+ "stratum": "library",
+ "url": "https://github.com/Textualize/rich",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "3a109ccdffe5b2d0e30684a304fbd388e99ce57b",
+ "head_date": "2026-11-07T11:26:07+00:00",
+ "extras": [],
+ "group_reqs": 7,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 2.7,
+ "collected": 981,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

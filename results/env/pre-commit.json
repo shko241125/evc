@@ -1,0 +1,35 @@
+{
+ "name": "pre-commit",
+ "stratum": "tool",
+ "url": "https://github.com/pre-commit/pre-commit",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "-r requirements-dev.txt",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "ba5c4209a6d561b0dff5db24620778d2133d068e",
+ "head_date": "2026-11-09T16:42:11-05:00",
+ "extras": [],
+ "group_reqs": 0,
+ "req_files": [
+  "requirements-dev.txt"
+ ],
+ "install_ok": true,
+ "setup_s": 2.3,
+ "collected": 824,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

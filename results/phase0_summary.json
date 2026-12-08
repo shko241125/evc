@@ -1,0 +1,476 @@
+{
+ "applicability_rows": [
+  {
+   "name": "attrs",
+   "stratum": "library",
+   "env_ok": true,
+   "opaque_build": 30,
+   "commits": 15,
+   "commits_run": 3,
+   "py": 6,
+   "py_v2": 0,
+   "py_ext": 0,
+   "fn": 2,
+   "fn_v2": 0
+  },
+  {
+   "name": "black",
+   "stratum": "tool",
+   "env_ok": true,
+   "py": 29,
+   "py_v2": 11,
+   "py_ext": 11,
+   "fn": 24,
+   "fn_v2": 6,
+   "opaque_runtime": 3,
+   "commits": 12,
+   "commits_run": 8,
+   "units_not_measured": 7
+  },
+  {
+   "name": "click",
+   "stratum": "library",
+   "env_ok": true,
+   "py": 34,
+   "py_v2": 33,
+   "py_ext": 33,
+   "fn": 28,
+   "fn_v2": 27,
+   "commits": 15,
+   "commits_run": 7,
+   "opaque_build": 22
+  },
+  {
+   "name": "cookiecutter",
+   "stratum": "tool",
+   "env_ok": true,
+   "commits": 15,
+   "commits_run": 1,
+   "opaque_build": 13,
+   "py": 1,
+   "py_v2": 1,
+   "py_ext": 1
+  },
+  {
+   "name": "flask",
+   "stratum": "service",
+   "env_ok": true,
+   "py": 16,
+   "py_v2": 16,
+   "py_ext": 16,
+   "fn": 8,
+   "fn_v2": 8,
+   "commits": 14,
+   "commits_run": 8,
+   "opaque_build": 3,
+   "units_not_measured": 1
+  },
+  {
+   "name": "httpie",
+   "stratum": "tool",
+   "env_ok": true,
+   "commits": 15,
+   "commits_run": 5,
+   "py": 10,
+   "py_v2": 10,
+   "py_ext": 10,
+   "opaque_build": 6,
+   "fn": 6,
+   "fn_v2": 6
+  },
+  {
+   "name": "httpx",
+   "stratum": "service",
+   "env_ok": false,
+   "opaque_build": 11,
+   "commits": 15,
+   "commits_run": 0,
+   "py": 4,
+   "py_v2": 0,
+   "py_ext": 0
+  },
+  {
+   "name": "marshmallow",
+   "stratum": "library",
+   "env_ok": true,
+   "opaque_build": 14,
+   "commits": 15,
+   "commits_run": 1,
+   "py": 2,
+   "py_v2": 2,
+   "py_ext": 2,
+   "fn": 1,
+   "fn_v2": 1
+  },
+  {
+   "name": "mkdocs",
+   "stratum": "tool",
+   "env_ok": false,
+   "opaque_runtime": 4,
+   "commits": 15,
+   "commits_run": 0,
+   "py": 5,
+   "py_v2": 0,
+   "py_ext": 0,
+   "fn": 4,
+   "fn_v2": 0
+  },
+  {
+   "name": "more-itertools",
+   "stratum": "library",
+   "env_ok": true,
+   "py": 10,
+   "py_v2": 10,
+   "py_ext": 10,
+   "fn": 7,
+   "fn_v2": 7,
+   "commits": 15,
+   "commits_run": 5
+  },
+  {
+   "name": "packaging",
+   "stratum": "library",
+   "env_ok": true,
+   "commits": 15,
+   "commits_run": 6,
+   "py": 45,
+   "py_v2": 45,
+   "py_ext": 45,
+   "fn": 39,
+   "fn_v2": 39,
+   "opaque_build": 7
+  },
+  {
+   "name": "pluggy",
+   "stratum": "library",
+   "env_ok": true,
+   "opaque_build": 12,
+   "commits": 15,
+   "commits_run": 2,
+   "py": 5,
+   "py_v2": 5,
+   "py_ext": 5,
+   "fn": 5,
+   "fn_v2": 5
+  },
+  {
+   "name": "pre-commit",
+   "stratum": "tool",
+   "env_ok": true,
+   "opaque_build": 17,
+   "commits": 15,
+   "commits_run": 1,
+   "py": 2,
+   "py_v2": 2,
+   "py_ext": 2,
+   "fn": 1,
+   "fn_v2": 1
+  },
+  {
+   "name": "requests",
+   "stratum": "library",
+   "env_ok": true,
+   "opaque_build": 24,
+   "commits": 15,
+   "commits_run": 0
+  },
+  {
+   "name": "rich",
+   "stratum": "library",
+   "env_ok": true,
+   "py": 392,
+   "py_v2": 373,
+   "py_ext": 373,
+   "fn": 328,
+   "fn_v2": 312,
+   "commits": 15,
+   "commits_run": 6,
+   "opaque_build": 15
+  }
+ ],
+ "applicability_totals": {
+  "library": {
+   "opaque_build": 124,
+   "commits": 120,
+   "commits_run": 30,
+   "py": 494,
+   "py_v2": 468,
+   "py_ext": 468,
+   "fn": 410,
+   "fn_v2": 391
+  },
+  "ALL": {
+   "opaque_build": 174,
+   "commits": 221,
+   "commits_run": 53,
+   "py": 561,
+   "py_v2": 508,
+   "py_ext": 508,
+   "fn": 453,
+   "fn_v2": 412,
+   "opaque_runtime": 7,
+   "units_not_measured": 8
+  },
+  "tool": {
+   "py": 47,
+   "py_v2": 24,
+   "py_ext": 24,
+   "fn": 35,
+   "fn_v2": 13,
+   "opaque_runtime": 7,
+   "commits": 72,
+   "commits_run": 15,
+   "units_not_measured": 7,
+   "opaque_build": 36
+  },
+  "service": {
+   "py": 20,
+   "py_v2": 16,
+   "py_ext": 16,
+   "fn": 8,
+   "fn_v2": 8,
+   "commits": 29,
+   "commits_run": 8,
+   "opaque_build": 14,
+   "units_not_measured": 1
+  }
+ },
+ "v2_times": [
+  17.3,
+  15.9,
+  16.5,
+  4.9,
+  2.7,
+  4.1,
+  14.5,
+  91.3,
+  2.4,
+  4.5,
+  15.7,
+  11.8,
+  12.2,
+  12.4,
+  12.4,
+  15.9,
+  10.5,
+  10.3,
+  7.5,
+  6.0,
+  6.4,
+  6.4,
+  7.2,
+  5.8,
+  6.1,
+  4.8,
+  5.7,
+  92.5,
+  92.6,
+  94.7,
+  92.6,
+  92.3,
+  6.0,
+  111.0,
+  93.4,
+  65.6,
+  90.8,
+  86.3,
+  81.7,
+  77.1,
+  78.2,
+  75.2,
+  80.7,
+  83.3,
+  1.9,
+  3.2,
+  90.8,
+  13.0,
+  12.9,
+  11.9,
+  11.8,
+  10.9,
+  10.6
+ ],
+ "mutants": [
+  {
+   "name": "attrs",
+   "functions": 4,
+   "mutants": 29,
+   "killed": 28,
+   "survived": 1,
+   "surv_surfaced": 0,
+   "surv_new_raise": 0
+  },
+  {
+   "name": "click",
+   "functions": 4,
+   "mutants": 23,
+   "survived": 6,
+   "surv_surfaced": 1,
+   "surv_new_raise": 0,
+   "killed": 17
+  },
+  {
+   "name": "marshmallow",
+   "functions": 3,
+   "mutants": 21,
+   "killed": 20,
+   "survived": 1,
+   "surv_surfaced": 0,
+   "surv_new_raise": 0
+  },
+  {
+   "name": "more-itertools",
+   "functions": 4,
+   "mutants": 17,
+   "killed": 17
+  },
+  {
+   "name": "packaging",
+   "functions": 4,
+   "mutants": 24,
+   "killed": 24
+  },
+  {
+   "name": "pluggy",
+   "functions": 2,
+   "mutants": 4,
+   "killed": 2,
+   "survived": 2,
+   "surv_surfaced": 0,
+   "surv_new_raise": 0
+  },
+  {
+   "name": "requests",
+   "functions": 4,
+   "mutants": 19,
+   "killed": 13,
+   "survived": 6,
+   "surv_surfaced": 5,
+   "surv_new_raise": 0
+  },
+  {
+   "name": "rich",
+   "functions": 4,
+   "mutants": 32,
+   "killed": 26,
+   "survived": 6,
+   "surv_surfaced": 0,
+   "surv_new_raise": 0
+  }
+ ],
+ "mutants_total": {
+  "mutants": 169,
+  "killed": 147,
+  "survived": 22,
+  "surv_surfaced": 6,
+  "surv_new_raise": 0
+ },
+ "s1_total": {
+  "commits": 29,
+  "changed_functions": 407,
+  "functions_compared": 51,
+  "functions_with_change": 13,
+  "new_functions": 16,
+  "error_regress": 7,
+  "error_safe": 3
+ },
+ "s1_errors": [
+  {
+   "claim": "regress",
+   "test": "tests/test_request.py::test_trusted_hosts_config",
+   "repo": "flask",
+   "commit": "f2ef7a553e",
+   "subject": "werkzeug 3.2 compat"
+  },
+  {
+   "claim": "regress",
+   "test": "tests/test_more.py::SequenceViewTests::test_slicing_deque",
+   "repo": "more-itertools",
+   "commit": "a59ba81be8",
+   "subject": "Revert \"Issue 1374: Support slicing for more types\""
+  },
+  {
+   "claim": "safe",
+   "function": "more_itertools/more.py::SequenceView.__getitem__",
+   "test": "tests/test_more.py::SequenceViewTests::test_slicing_deque",
+   "call": 0,
+   "args": {
+    "self": "SequenceView(deque(['a', 'b', 'c', 'd', 'e', 'f']))",
+    "index": "slice(-7, -7, -6)"
+   },
+   "base": "deque([])",
+   "head": "raises TypeError: sequence index must be integer, not 'slice'",
+   "new_raise": true,
+   "repo": "more-itertools",
+   "commit": "a59ba81be8",
+   "subject": "Revert \"Issue 1374: Support slicing for more types\""
+  },
+  {
+   "claim": "regress",
+   "test": "tests/test_recipes.py::RandomProductTests::test_invalid_repeat_preserves_input",
+   "repo": "more-itertools",
+   "commit": "50c9b147c9",
+   "subject": "fix: limit random_product changes to negative repeat validation"
+  },
+  {
+   "claim": "regress",
+   "test": "tests/test_recipes.py::RandomProductTests::test_out_of_range_repeat_preserves_input",
+   "repo": "more-itertools",
+   "commit": "50c9b147c9",
+   "subject": "fix: limit random_product changes to negative repeat validation"
+  },
+  {
+   "claim": "regress",
+   "test": "tests/test_recipes.py::RandomProductTests::test_repeat_index_protocol",
+   "repo": "more-itertools",
+   "commit": "50c9b147c9",
+   "subject": "fix: limit random_product changes to negative repeat validation"
+  },
+  {
+   "claim": "regress",
+   "test": "tests/test_recipes.py::RandomProductTests::test_zero_repeat_does_not_open_input",
+   "repo": "more-itertools",
+   "commit": "50c9b147c9",
+   "subject": "fix: limit random_product changes to negative repeat validation"
+  },
+  {
+   "claim": "regress",
+   "test": "tests/test_recipes.py::RandomProductTests::test_zero_repeat_preserves_input",
+   "repo": "more-itertools",
+   "commit": "50c9b147c9",
+   "subject": "fix: limit random_product changes to negative repeat validation"
+  },
+  {
+   "claim": "safe",
+   "function": "more_itertools/recipes.py::random_product",
+   "test": "tests/test_recipes.py::RandomProductTests::test_repeat_index_protocol",
+   "call": 0,
+   "args": {
+    "repeat": "<tests.test_recipes.RandomProductTests.test_repeat_index_protocol.<locals>.Repeat object at 0x?>",
+    "iterables": "([1], [2])"
+   },
+   "base": "(1, 2, 1, 2)",
+   "head": "raises TypeError: '<' not supported between instances of 'Repeat' and 'int'",
+   "new_raise": true,
+   "repo": "more-itertools",
+   "commit": "50c9b147c9",
+   "subject": "fix: limit random_product changes to negative repeat validation"
+  },
+  {
+   "claim": "safe",
+   "function": "more_itertools/recipes.py::random_product",
+   "test": "tests/test_recipes.py::RandomProductTests::test_zero_repeat_does_not_open_input",
+   "call": 0,
+   "args": {
+    "repeat": "0",
+    "iterables": "(<tests.test_recipes.RandomProductTests.test_zero_repeat_does_not_open_input.<locals>.Unused object at 0x?>,)"
+   },
+   "base": "()",
+   "head": "raises AssertionError: input must not be opened",
+   "new_raise": true,
+   "repo": "more-itertools",
+   "commit": "50c9b147c9",
+   "subject": "fix: limit random_product changes to negative repeat validation"
+  }
+ ]
+}

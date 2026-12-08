@@ -1,0 +1,88 @@
+#!/bin/sh
+# PID 1 inside the evc microVM.
+#
+# There is no systemd and no login here. The kernel starts this script, the
+# script runs exactly one command, records its exit code and restarts the
+# machine. With `reboot=k` on the kernel command line a restart makes the VMM
+# (Firecracker, or QEMU with -no-reboot) exit, so "the VM is gone" means "the
+# command finished".
+#
+# Everything it needs to know arrives on the kernel command line (evc.*).
+
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev 2>/dev/null   # already mounted if the kernel has DEVTMPFS_MOUNT
+mkdir -p /dev/pts /dev/shm
+mount -t devpts devpts /dev/pts
+mount -t tmpfs tmpfs /dev/shm
+mount -t tmpfs tmpfs /tmp
+mount -t tmpfs tmpfs /run
+
+NET= ; CMD= ; PROXY= ; NOW=
+for arg in $(cat /proc/cmdline); do
+    case "$arg" in
+        evc.net=*)   NET=${arg#evc.net=} ;;
+        evc.cmd=*)   CMD=${arg#evc.cmd=} ;;
+        evc.proxy=*) PROXY=${arg#evc.proxy=} ;;
+        evc.time=*)  NOW=${arg#evc.time=} ;;
+    esac
+done
+
+# A microVM may have no real-time clock. TLS needs a sane date, so the host passes one.
+[ -n "$NOW" ] && date -s "@$NOW" >/dev/null 2>&1
+
+ip link set lo up
+
+# Drives are found by filesystem label, not by /dev/vdX: the order in which
+# virtio devices appear differs between VMMs.
+WORK_DEV=$(findfs LABEL=evc-work 2>/dev/null)
+CODE_DEV=$(findfs LABEL=evc-code 2>/dev/null)
+if [ -z "$WORK_DEV" ] || ! mount -t ext4 "$WORK_DEV" /work; then
+    echo "evc-init: no work disk (label evc-work)"; FAIL=1
+fi
+if [ -n "$CODE_DEV" ]; then
+    mount -t ext4 -o ro "$CODE_DEV" /opt/evc0 || FAIL=1
+fi
+mkdir -p /work/.evc /work/home /work/results
+
+# Network only exists if the host attached a NIC *and* asked for it.
+if [ -n "$NET" ]; then
+    IP=$(echo "$NET" | cut -d, -f1); GW=$(echo "$NET" | cut -d, -f2); DNS=$(echo "$NET" | cut -d, -f3)
+    ip addr add "$IP" dev eth0 && ip link set eth0 up && ip route add default via "$GW" dev eth0
+    { echo "nameserver $DNS"; echo "options single-request-reopen"; } > /run/resolv.conf
+    echo "evc-init: network up ($IP via $GW)"
+else
+    echo "evc-init: no network"
+fi
+
+export HOME=/work/home USER=root LANG=C.UTF-8
+export EVC0_SANDBOX=0 EVC0_WORK=/work/evc0-work EVC0_RESULTS=/work/results EVC0_IN_VM=1
+[ -z "$NET" ] && export EVC0_OFFLINE=1
+if [ -n "$PROXY" ]; then
+    export HTTPS_PROXY="$PROXY" https_proxy="$PROXY"
+    if [ -f /opt/evc0/.guest/ca-bundle.crt ]; then
+        CA=/opt/evc0/.guest/ca-bundle.crt
+        export SSL_CERT_FILE=$CA REQUESTS_CA_BUNDLE=$CA PIP_CERT=$CA GIT_SSL_CAINFO=$CA
+    fi
+fi
+
+cd /opt/evc0 2>/dev/null || cd /
+if [ -n "$FAIL" ]; then
+    echo 97 > /work/.evc/exit 2>/dev/null
+elif [ -n "$CMD" ]; then
+    LINE=$(echo "$CMD" | base64 -d)
+    echo "evc-init: running: $LINE"
+    rm -f /work/.evc/exit
+    { sh -c "$LINE"; echo $? > /work/.evc/exit; } 2>&1 | tee /work/.evc/last.log
+    echo "evc-init: exit code $(cat /work/.evc/exit)"
+else
+    echo "evc-init: no command given, starting a shell on the console. Type 'exit' to shut down."
+    setsid sh -c 'exec sh </dev/ttyS0 >/dev/ttyS0 2>&1'
+fi
+
+sync
+umount /work 2>/dev/null
+# LINUX_REBOOT_CMD_RESTART. minbase has no /sbin/reboot, python is always there.
+python3 -c "import ctypes, os; os.sync(); ctypes.CDLL(None).reboot(0x01234567)"

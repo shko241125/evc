@@ -1,0 +1,22 @@
+[microvm] backend=qemu net=OFF (no NIC) mem=2048MiB vcpus=2
+[    0.345551] PCI: Fatal: No config space access function found
+evc-init: no network
+evc-init: running: python3 -m evc0.applicability pluggy
+pluggy 38e558f3 - 0 / 0 [pre-commit.ci] pre-commit autoupdate (#854)
+pluggy 609864b0 - 0 / 0 build(deps): bump astral-sh/setup-uv
+pluggy a0e47471 - 0 / 0 [pre-commit.ci] pre-commit autoupdate (#848)
+pluggy 9d42e9d1 - 0 / 0 Exclude the never-called staticmethod spec stubs f
+pluggy ae49d274 ran 1 / 1 Detect a staticmethod hookspec on an instance name
+pluggy be9d471a - 0 / 0 Add changelog entry for #844
+pluggy 773d8282 ran 4 / 4 Keep a staticmethod's first parameter when it is n
+pluggy cd05478c - 0 / 0 [pre-commit.ci] pre-commit autoupdate (#841)
+pluggy 4d504d8c - 0 / 0 build(deps): bump astral-sh/setup-uv (#828)
+pluggy 42204229 - 0 / 0 Make Chronographer honour the 'skip news' label
+pluggy 33881320 - 0 / 0 README: replace Gitter badge with pytest-dev Disco
+pluggy 9d5cfafe - 0 / 0 [pre-commit.ci] pre-commit autoupdate (#829)
+pluggy 30b8ae20 - 0 / 0 build(deps): bump the github-actions group with 5 
+pluggy 5b523e3a - 0 / 0 build(deps): bump astral-sh/setup-uv from 10.2.0 t
+pluggy 83ecca46 - 0 / 0 Group dependabot updates for github actions and th
+evc-init: exit code 0
+[  131.624096] reboot: Restarting system
+[microvm] VM gone after 133.8s, VMM exit 0, guest command exit 0

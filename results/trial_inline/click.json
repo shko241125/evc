@@ -1,0 +1,323 @@
+[
+ {
+  "repo": "click",
+  "sha": "34e513b402804d0ab489b586ab3d7eb90a261bda",
+  "subject": "Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 13.47,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 6.27,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 3,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "click",
+  "sha": "884772088134d701385458a99bb6da0a5bb80d42",
+  "subject": "Use `t.Self` and `catch_warnings()` filter arguments",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 9.99,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.93,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 7,
+   "functions": 5,
+   "compared": 3,
+   "unchanged": 3,
+   "behavior": "ran",
+   "carriers": 73,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/click/_compat.py",
+    "line": 476,
+    "message": "_AtomicFile.__enter__: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "_AtomicFile.__enter__",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f75f0503"
+   },
+   {
+    "kind": "unverified",
+    "file": "src/click/utils.py",
+    "line": 179,
+    "message": "_LazyFile.__enter__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+    "symbol": "_LazyFile.__enter__",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "004462fe"
+   }
+  ]
+ },
+ {
+  "repo": "click",
+  "sha": "a2b9b2f29580aa253fdbc210718f047a1e98b916",
+  "subject": "Drop support for Python 3.10",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 16.78,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 7.29,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 33,
+   "functions": 7,
+   "compared": 3,
+   "unchanged": 3,
+   "behavior": "ran",
+   "carriers": 300,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/click/decorators.py",
+    "line": 47,
+    "message": "make_pass_decorator: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "make_pass_decorator",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "6d9110ac"
+   },
+   {
+    "kind": "unverified",
+    "file": "src/click/decorators.py",
+    "line": 96,
+    "message": "pass_meta_key: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "pass_meta_key",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "70c4f27d"
+   }
+  ]
+ },
+ {
+  "repo": "click",
+  "sha": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+  "subject": "Help pages no longer break a line within a hyphenated word",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 11.45,
+    "rc": 1
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.31,
+    "rc": 1
+   }
+  ],
+  "stats": {
+   "changed_files": 6,
+   "functions": 2,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "carriers": 267,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "regress",
+    "file": "src/click/_textwrap.py",
+    "line": 1,
+    "message": "변경 전 테스트 168개가 실패한다: test_ansi_re_matches_whole_sequence[\\x1b[0 q], test_ansi_re_matches_whole_sequence[\\x1b[0m], test_ansi_re_matches_whole_sequence[\\x1b[1;1H] 외",
+    "symbol": "tests/test_compat.py#tests",
+    "detail": [
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[0 q]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[0m]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[1;1H]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[1;24r]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[1;38:2::255:0:0m]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[1m]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[2 q]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[200~]"
+    ],
+    "severity": "error",
+    "gate": "block",
+    "id": "37ee05c3"
+   },
+   {
+    "kind": "pinned",
+    "file": "src/click/_textwrap.py",
+    "line": 1,
+    "message": "변경 전 테스트 7개가 실패하고, 이 변경은 그 테스트도 고쳤다: test_truncate_visible[\\x1b[31mabc\\x1b[0m-3-\\x1b[31mabc], test_truncate_visible[\\x1b[31mabcdef\\x1b[0m-3-\\x1b[31mabc], test_truncate_visible[\\x1b[38:2:1:2:3mabcdef-3-\\x1b[38:2:1:2:3mabc] 외. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "tests/test_compat.py#tests",
+    "detail": [
+     "tests/test_compat.py::test_truncate_visible[\\x1b[31mabc\\x1b[0m-3-\\x1b[31mabc]",
+     "tests/test_compat.py::test_truncate_visible[\\x1b[31mabcdef\\x1b[0m-3-\\x1b[31mabc]",
+     "tests/test_compat.py::test_truncate_visible[\\x1b[38:2:1:2:3mabcdef-3-\\x1b[38:2:1:2:3mabc]",
+     "tests/test_compat.py::test_truncate_visible[abc--1-]",
+     "tests/test_compat.py::test_truncate_visible[abc-0-]",
+     "tests/test_compat.py::test_truncate_visible[abc-10-abc]",
+     "tests/test_compat.py::test_truncate_visible[abcdef-3-abc]"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "7496a157"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_compat.py",
+    "line": 248,
+    "message": "테스트 test_truncate_visible 이(가) 삭제됐다",
+    "symbol": "test_truncate_visible",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "b0b674ea"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_formatting.py",
+    "line": 503,
+    "message": "테스트 test_write_usage_styled_prefix_keeps_options_on_one_line 이(가) 삭제됐다",
+    "symbol": "test_write_usage_styled_prefix_keeps_options_on_one_line",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "96b5508a"
+   },
+   {
+    "kind": "unverified",
+    "file": "src/click/_textwrap.py",
+    "line": 20,
+    "message": "TextWrapper._wrap_chunks: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 599, 불안정한 호출 0)",
+    "symbol": "TextWrapper._wrap_chunks",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "63e2fff7"
+   },
+   {
+    "kind": "unverified",
+    "file": "src/click/formatting.py",
+    "line": 31,
+    "message": "wrap_text: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 594, 불안정한 호출 0)",
+    "symbol": "wrap_text",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "a087e12d"
+   }
+  ]
+ },
+ {
+  "repo": "click",
+  "sha": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+  "subject": "Add `context_settings` parameter to `CliRunner.invoke`",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 9.95,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.78,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 300,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "click",
+  "sha": "df7fe0b97297d07748dc2f88008e2bd136e0cf43",
+  "subject": "Remove issue and PR references outside the changelog",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 9.62,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 2.17,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 26,
+   "functions": 10,
+   "compared": 8,
+   "unchanged": 8,
+   "behavior": "ran",
+   "carriers": 300,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/click/_termui_impl.py",
+    "line": 423,
+    "message": "_resolve_pager_command: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "_resolve_pager_command",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "89b540aa"
+   },
+   {
+    "kind": "unverified",
+    "file": "src/click/shell_completion.py",
+    "line": 465,
+    "message": "ZshComplete.format_completion: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "ZshComplete.format_completion",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "62353d24"
+   }
+  ]
+ }
+]

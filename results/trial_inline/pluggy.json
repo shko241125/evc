@@ -1,0 +1,58 @@
+[
+ {
+  "repo": "pluggy",
+  "sha": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a",
+  "subject": "Detect a staticmethod hookspec on an instance namespace too",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 2.99,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.38,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 114,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "pluggy",
+  "sha": "773d82826ac7ede277ef410447a9c0dc28bde1d5",
+  "subject": "Keep a staticmethod's first parameter when it is named cls",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 2.82,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.2,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 4,
+   "compared": 4,
+   "unchanged": 4,
+   "behavior": "ran",
+   "carriers": 179,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ }
+]

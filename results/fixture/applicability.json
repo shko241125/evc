@@ -1,0 +1,147 @@
+{
+ "name": "toycart",
+ "stratum": "fixture",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "e757fcf892ba8612e8423dc50b774dfe89a3dcf1",
+   "base": "67804347f253ee16bad485fbba122e1feb563dbf",
+   "date": "2026-12-08T09:32:00+00:00",
+   "subject": "Document the bulk discount",
+   "opaque": [
+    {
+     "file": ".github/workflows/ci.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "README.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "67804347f253ee16bad485fbba122e1feb563dbf",
+   "base": "354fa58b9af9d1272903b7a3483626e8b6e4d83d",
+   "date": "2026-12-08T09:32:00+00:00",
+   "subject": "Apply a 10% bulk discount to lines of 10 units or more",
+   "opaque": [
+    {
+     "file": "settings.toml",
+     "category": "data-config"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "tests/test_bulk.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/cart/core.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      16,
+      17
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/cart/core.py",
+     "qualname": "bulk_rate",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      22,
+      23,
+      24
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/cart/core.py",
+     "qualname": "total",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      31
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/cart/core.py",
+     "qualname": "average_unit_price",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      37,
+      38
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/cart/report.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/cart/report.py",
+     "qualname": "export_csv",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      16,
+      18
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 1.4,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 0,
+     "s": 0.6,
+     "truncated": false,
+     "summary": "9 passed in 0.03s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 0.6,
+     "truncated": false,
+     "summary": "10 passed in 0.02s"
+    }
+   ],
+   "ran": true
+  }
+ ]
+}

@@ -1,0 +1,5602 @@
+{
+ "name": "rich",
+ "stratum": "library",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "364ce24a3be6bb1e525a952c935b2532f06f7c7e",
+   "base": "7ceca93d4bb1435358ac7d247505692097fe4b47",
+   "date": "2026-11-07T11:16:05+00:00",
+   "subject": "modern typing",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "examples/attrs.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/exception.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/overflow.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_console.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_highlighter.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_inspect.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_live.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_logging.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_pretty.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_ratio.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_repr.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_text.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_traceback.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 5,
+   "units": [
+    {
+     "file": "rich/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      4,
+      14
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/__init__.py",
+     "qualname": "print",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      71
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/__init__.py",
+     "qualname": "print_json",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      106
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/__init__.py",
+     "qualname": "inspect",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      155
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_emoji_replace.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_emoji_replace.py",
+     "qualname": "_emoji_replace",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      15
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_inspect.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_inspect.py",
+     "qualname": "Inspect.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      51
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_inspect.py",
+     "qualname": "Inspect._get_signature",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      84,
+      91
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_inspect.py",
+     "qualname": "Inspect._render.sort_items",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      129
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_inspect.py",
+     "qualname": "Inspect._render.safe_getattr",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      134
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_inspect.py",
+     "qualname": "Inspect._get_formatted_doc",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      231
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_inspect.py",
+     "qualname": "get_object_types_mro",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      242
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_log_render.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_log_render.py",
+     "qualname": "LogRender.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      23,
+      29
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_log_render.py",
+     "qualname": "LogRender.__call__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      42,
+      54
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_loop.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_loop.py",
+     "qualname": "loop_first",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      8
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_loop.py",
+     "qualname": "loop_last",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      20
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_loop.py",
+     "qualname": "loop_first_last",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      33
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_null_file.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_null_file.py",
+     "qualname": "NullFile.readlines",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      22
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_null_file.py",
+     "qualname": "NullFile.truncate",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      34
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_null_file.py",
+     "qualname": "NullFile.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      57
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_pick.py",
+     "qualname": "pick_bool",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      10
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_ratio.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3,
+      9,
+      148
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_ratio.py",
+     "qualname": "ratio_resolve",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      31,
+      72
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_ratio.py",
+     "qualname": "ratio_reduce",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      89,
+      94
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_ratio.py",
+     "qualname": "ratio_distribute",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      120,
+      126
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_stack.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      6
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_win32_console.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      18,
+      118,
+      159,
+      245
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/_windows_renderer.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "rich/_windows_renderer.py",
+     "qualname": "legacy_windows_render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      25,
+      40,
+      47,
+      55
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "rich/align.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/align.py",
+     "qualname": "Align.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      58
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/align.py",
+     "qualname": "Align.left",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      89
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/align.py",
+     "qualname": "Align.center",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      111
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/align.py",
+     "qualname": "Align.right",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      133
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/align.py",
+     "qualname": "VerticalCenter.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      259
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/ansi.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      4,
+      24,
+      25
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/ansi.py",
+     "qualname": "_ansi_tokenize",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      39,
+      40
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/bar.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/bar.py",
+     "qualname": "Bar.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      37
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/box.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/box.py",
+     "qualname": "Box.get_top",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      104
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/box.py",
+     "qualname": "Box.get_row",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      151
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/box.py",
+     "qualname": "Box.get_bottom",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      173
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/cells.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      5,
+      9
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/color.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      6,
+      310,
+      312
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/color.py",
+     "qualname": "Color.get_truecolor",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      362
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/color.py",
+     "qualname": "Color.get_ansi_codes",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      487
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/color_triplet.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/color_triplet.py",
+     "qualname": "ColorTriplet.normalized",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      37
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/columns.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      4
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/columns.py",
+     "qualname": "Columns.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      44,
+      51
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/columns.py",
+     "qualname": "Columns.__rich_console__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      75
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/columns.py",
+     "qualname": "Columns.__rich_console__.iter_renderables",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      89,
+      93
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      13,
+      124,
+      126,
+      128,
+      130,
+      132,
+      134,
+      261,
+      265,
+      534,
+      557
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "ConsoleOptions.update",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      165
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "RichCast.__rich__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      247
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "ScreenUpdate.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      290
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Capture.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      314
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Capture.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      326
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "ThemeContext.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      355
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "PagerContext.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      368
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "PagerContext.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      383,
+      385
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "ScreenContext.update",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      418
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "ScreenContext.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      438
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Group.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      455
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Group.renderables",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      459
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      648,
+      670,
+      691,
+      742,
+      743,
+      744
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console._buffer",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      767
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console._detect_color_system",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      785
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.color_system",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      910
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.is_terminal",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      963
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.size",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1012,
+      1013,
+      1046
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.pager",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1128
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.screen",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1269
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.measure",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1285
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1305
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.render_lines",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1363
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.render_str",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1431
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.get_style",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1479
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console._collect_renderables",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1520,
+      1527,
+      1529
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.rule",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1599
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.out",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1633
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.print",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1683,
+      1720
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.print_json",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1781
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.update_screen",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1832
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.update_screen_lines",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1860
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.print_exception",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1889
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console._caller_frame_info",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1921
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.log",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1969,
+      2012
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console._write_buffer",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2099
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console._render_buffer",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2128
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.input",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2173
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.save_text",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2234
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.export_html",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2260,
+      2265,
+      2285,
+      2298
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.save_html",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2337
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.export_svg",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2373,
+      2378,
+      2435,
+      2436,
+      2437
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.export_svg.make_tag",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2447
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.save_svg",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2622
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/constrain.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/constrain.py",
+     "qualname": "Constrain.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      19
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/containers.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/containers.py",
+     "qualname": "Renderables.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      25
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/containers.py",
+     "qualname": "Lines.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      59
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/containers.py",
+     "qualname": "Lines.__getitem__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      71,
+      74
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/containers.py",
+     "qualname": "Lines.justify",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      144
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/control.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2,
+      28
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/control.py",
+     "qualname": "Control.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      59
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/control.py",
+     "qualname": "strip_control_codes",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      192
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/control.py",
+     "qualname": "escape_control_codes",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      208
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/default_styles.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      3
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/emoji.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/emoji.py",
+     "qualname": "Emoji.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      40
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/file_proxy.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/file_proxy.py",
+     "qualname": "FileProxy.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      17
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/file_proxy.py",
+     "qualname": "FileProxy.write",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      32
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/filesize.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      15
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/filesize.py",
+     "qualname": "_to_str",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      26
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/filesize.py",
+     "qualname": "pick_unit_and_suffix",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      45
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/filesize.py",
+     "qualname": "decimal",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      82
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/highlighter.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/highlighter.py",
+     "qualname": "Highlighter.__call__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      32
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/json.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      3,
+      5,
+      6
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/json.py",
+     "qualname": "JSON.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      37
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/json.py",
+     "qualname": "JSON.from_data",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      84
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/jupyter.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/jupyter.py",
+     "qualname": "JupyterRenderable._repr_mimebundle_",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      28
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/jupyter.py",
+     "qualname": "JupyterMixin._repr_mimebundle_",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      47
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/jupyter.py",
+     "qualname": "_render_segments",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      64
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      5,
+      26,
+      29,
+      30
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "RowSplitter.divide",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      102
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "ColumnSplitter.divide",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      122
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      156,
+      163
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.children",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      181
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.get",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      197
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.split",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      262
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.add_split",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      283
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.split_row",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      295
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.split_column",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      303
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout._make_region_map",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      337,
+      340
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      374
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.__rich_console__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      393
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/live.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      6,
+      303,
+      371
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/live.py",
+     "qualname": "Live.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      71,
+      79,
+      80,
+      83,
+      88
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/live.py",
+     "qualname": "Live.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      193
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/live.py",
+     "qualname": "Live.process_renderables",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      282
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/live_render.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/live_render.py",
+     "qualname": "LiveRender.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      30
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/logging.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      8,
+      59,
+      69
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/logging.py",
+     "qualname": "RichHandler.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      97
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/logging.py",
+     "qualname": "RichHandler.render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      232
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/markup.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      4,
+      25
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/markup.py",
+     "qualname": "_parse",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      80
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/markup.py",
+     "qualname": "render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      127,
+      137,
+      140
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/markup.py",
+     "qualname": "render.pop_style",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      148
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/measure.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/measure.py",
+     "qualname": "Measurement.clamp",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      71
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/measure.py",
+     "qualname": "Measurement.get",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      104
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/padding.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      16
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/padding.py",
+     "qualname": "Padding.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      41
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/padding.py",
+     "qualname": "Padding.unpack",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      63
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/padding.py",
+     "qualname": "Padding.__rich_console__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      108
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/palette.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      2,
+      3
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/palette.py",
+     "qualname": "Palette.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      15
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/palette.py",
+     "qualname": "Palette.__rich__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      22,
+      23,
+      24
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/palette.py",
+     "qualname": "Palette.match",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      54
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/panel.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/panel.py",
+     "qualname": "Panel.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      58
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/panel.py",
+     "qualname": "Panel.fit",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      92
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/panel.py",
+     "qualname": "Panel._title",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      111
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/panel.py",
+     "qualname": "Panel._subtitle",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      127
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      14,
+      363,
+      404,
+      481,
+      483,
+      953
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "_ipy_display_hook",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      111
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "_safe_isinstance",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      149
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "install",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      179
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "Pretty.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      274,
+      277,
+      278
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "_get_braces_for_defaultdict",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      342
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "_get_braces_for_deque",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      350
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "_get_braces_for_array",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      360
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "traverse",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      585,
+      601
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "traverse._traverse",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      614,
+      640
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "traverse._traverse.iter_rich_args",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      618
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "traverse._traverse.iter_attrs",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      719
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "pretty_repr",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      890
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/pretty.py",
+     "qualname": "pprint",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      924
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      17,
+      386,
+      411,
+      503,
+      942,
+      951,
+      957,
+      960,
+      963,
+      966,
+      969,
+      1286,
+      1302
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "_TrackThread.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      93
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "track",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      140
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "_Reader.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      201
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "_Reader.readinto",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      244
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "_Reader.readlines",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      254
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "_ReadContext.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      295
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "wrap_file",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      335
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "open",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      462
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "ProgressColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      506,
+      507,
+      508
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "RenderableColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      552
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "SpinnerColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      577
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "SpinnerColumn.set_spinner",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      598
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "TextColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      621
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "BarColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      659
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "TaskProgressColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      718
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "TaskProgressColumn.render_speed",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      739
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "TimeRemainingColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      782
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "MofNCompleteColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      844
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "DownloadColumn.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      868
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Task.remaining",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      988
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Task.elapsed",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      995
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Task.speed",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1018
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Task.time_remaining",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1036
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1084,
+      1091
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.get_default_columns",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1130
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.tasks",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1144
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.task_ids",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1150
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1183
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.track",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1209
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.wrap_file",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1253
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.open",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1337
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.update",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1434
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.reset",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1493
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress.py",
+     "qualname": "Progress.add_task",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1617
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress_bar.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      4
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress_bar.py",
+     "qualname": "ProgressBar.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      45,
+      55
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress_bar.py",
+     "qualname": "ProgressBar.percentage_completed",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      63
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress_bar.py",
+     "qualname": "ProgressBar._get_pulse_segments",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      83,
+      84
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress_bar.py",
+     "qualname": "ProgressBar.update",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      123
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/progress_bar.py",
+     "qualname": "ProgressBar.__rich_console__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      166
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/prompt.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      52,
+      92,
+      107,
+      274,
+      347
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/prompt.py",
+     "qualname": "PromptBase.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      65
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/prompt.py",
+     "qualname": "PromptBase.ask",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      92,
+      138
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/prompt.py",
+     "qualname": "PromptBase.get_input",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      209
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/prompt.py",
+     "qualname": "PromptBase.__call__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      269,
+      274,
+      285
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/protocol.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/protocol.py",
+     "qualname": "rich_cast",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      29
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/repr.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2,
+      7
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/repr.py",
+     "qualname": "auto",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      16,
+      20,
+      28
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/repr.py",
+     "qualname": "auto.do_replace",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      29
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/repr.py",
+     "qualname": "auto.do_replace.auto_repr",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      31
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/repr.py",
+     "qualname": "auto.do_replace.auto_rich_repr",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      56
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/repr.py",
+     "qualname": "rich_repr",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      93,
+      97,
+      103
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/rule.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/rule.py",
+     "qualname": "Rule.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      30
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/scope.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/scope.py",
+     "qualname": "render_scope",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      41
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/scope.py",
+     "qualname": "render_scope.sort_items",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      47
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/screen.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      8
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/screen.py",
+     "qualname": "Screen.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      27
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      5,
+      42,
+      62,
+      63
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment._split_cells",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      108
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.split_cells",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      154
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.apply_style",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      192
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.split_lines",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      243
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.split_lines_terminator",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      274
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.split_and_crop_lines",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      314
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.adjust_line_length",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      359,
+      360
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.get_line_length",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      395
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.get_shape",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      408
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.set_shape",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      433
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.align_top",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      469
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.align_bottom",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      498
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.align_middle",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      527
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.remove_color",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      605
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "Segment.divide",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      628
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/segment.py",
+     "qualname": "SegmentLines.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      720
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/spinner.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/spinner.py",
+     "qualname": "Spinner.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      34,
+      38,
+      42,
+      44
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/spinner.py",
+     "qualname": "Spinner.update",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      109
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/status.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      1
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/status.py",
+     "qualname": "Status.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      32
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/status.py",
+     "qualname": "Status.update",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      68
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/status.py",
+     "qualname": "Status.__exit__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      105
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      7,
+      67,
+      68,
+      71,
+      73
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "_Bit.__get__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      34
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      152,
+      153,
+      204
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.__init__._make_color",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      156
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.from_color",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      222
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.from_meta",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      243
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.on",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      271
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.__str__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      297
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style._make_ansi_codes",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      355
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.pick_first",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      407
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.color",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      450
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.bgcolor",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      455
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.link",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      460
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.meta",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      475
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.parse",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      514,
+      515,
+      516,
+      517
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.get_html_style",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      566,
+      567
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.update_link",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      680
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      710
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.test",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      729
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style._add",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      734
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "Style.__add__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      758
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/style.py",
+     "qualname": "StyleStack.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      771
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      9,
+      44,
+      52,
+      81,
+      203,
+      251
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "PygmentsSyntaxTheme.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      132
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "ANSISyntaxTheme.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      174,
+      177
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "PaddingProperty.__get__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      224
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax.get_theme",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      257
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      284,
+      302
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax.from_path",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      347
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax.guess_lexer",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      386
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax._get_token_color",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      425
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax.lexer",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      435
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax.highlight",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      472
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax.highlight.line_tokenize",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      497
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax.highlight.tokens_to_spans",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      506
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax._get_number_styles",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      591
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax._get_syntax",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      698
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "Syntax._process_code",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      822
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/syntax.py",
+     "qualname": "_get_code_index_for_syntax_position",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      846
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2,
+      83,
+      86,
+      89,
+      92,
+      104,
+      125,
+      175,
+      176,
+      346
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      207,
+      208
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table.grid",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      263
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table.add_column",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      393
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table.add_row",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      430,
+      433
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table._calculate_column_widths",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      517
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table._collapse_widths",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      592
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table._get_cells",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      630,
+      657
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table._get_cells.get_padding",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      633
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table._measure_column",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      725,
+      726
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table._render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      748,
+      756,
+      812
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/table.py",
+     "qualname": "Table._render.align_cell",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      844
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/terminal_theme.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      4
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/terminal_theme.py",
+     "qualname": "TerminalTheme.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      25
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      5,
+      32,
+      42,
+      411
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Span.split",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      54
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      144,
+      147,
+      148,
+      152
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.__getitem__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      187
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.markup",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      226
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.from_markup",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      273
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.from_ansi",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      304
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.styled",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      340
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.assemble",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      371
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.spans",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      416
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.stylize",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      458
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.stylize_before",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      484
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.apply_meta",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      508
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.on",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      526
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.highlight_regex",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      600
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.highlight_words",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      638
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      738,
+      742
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.expand_tabs",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      812,
+      819
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.truncate",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      861
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.append",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      963
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.append_tokens",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1025
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.wrap",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1208
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/text.py",
+     "qualname": "Text.with_indent_guides",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1291,
+      1298
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/theme.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      15
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/theme.py",
+     "qualname": "Theme.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      20
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/theme.py",
+     "qualname": "Theme.from_file",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      51
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/theme.py",
+     "qualname": "Theme.read",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      73
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/theme.py",
+     "qualname": "ThemeStack.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      89
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/theme.py",
+     "qualname": "ThemeStack.push_theme",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      99
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      9,
+      20,
+      215,
+      216,
+      226,
+      233,
+      235,
+      236,
+      238,
+      243
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "_iter_syntax_lines",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      57
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "install",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      119
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "install.excepthook",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      132
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "install.ipy_excepthook_closure.ipy_display_traceback",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      172
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "Traceback.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      303
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "Traceback.from_exception",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      389
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "Traceback.extract",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      453,
+      458,
+      460,
+      529
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "Traceback.extract.get_locals",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      516
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "Traceback.__rich_console__.render_stack",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      690
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/traceback.py",
+     "qualname": "Traceback._render_stack",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      772
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/tree.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      11
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/tree.py",
+     "qualname": "Tree.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      50
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/tree.py",
+     "qualname": "Tree.add",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      76
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/tree.py",
+     "qualname": "Tree.__rich_console__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      89,
+      110
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/tree.py",
+     "qualname": "Tree.__rich_measure__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      179
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 13.0,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 1.9,
+     "truncated": false,
+     "summary": "157 passed in 0.95s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 9.4,
+     "truncated": false,
+     "summary": "956 passed, 25 skipped in 8.05s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "b502fbdd4009c7375b86b5b4c956978851c67b77",
+   "base": "4a9a4637c91640fded310bc657af57f4ffd86bdc",
+   "date": "2026-11-07T10:58:44+00:00",
+   "subject": "formatting",
+   "opaque": [
+    {
+     "file": ".github/workflows/pythonpackage.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "examples/bars.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/cp_progress.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/exception.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/jobs.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/live_progress.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/print_calendar.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/screen.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/table_movie.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/top_lite_simulator.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/render.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_block_bar.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_emoji.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_highlighter.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_inspect.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_markdown.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_pretty.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_rule_in_table.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_table.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_text.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_win32_console.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tools/profile_pretty.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "rich/columns.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      9,
+      13
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/columns.py",
+     "qualname": "Columns.__rich_console__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      150
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console.export_svg",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2540
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/containers.py",
+     "qualname": "Lines.__getitem__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      79,
+      82
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/layout.py",
+     "qualname": "Layout.refresh_screen",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      338
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/markup.py",
+     "qualname": "render",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      201
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/prompt.py",
+     "qualname": "PromptBase.ask",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      92,
+      107
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/prompt.py",
+     "qualname": "PromptBase.__call__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      269,
+      274
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/repr.py",
+     "qualname": "auto",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      27,
+      31
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/repr.py",
+     "qualname": "rich_repr",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      104,
+      108
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "rich/screen.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      3,
+      5,
+      8
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/themes.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      4
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/tree.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      230
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 12.9,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 2.0,
+     "truncated": false,
+     "summary": "173 passed, 2 skipped in 1.23s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 9.5,
+     "truncated": false,
+     "summary": "956 passed, 25 skipped in 8.19s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "a335ea4b72be63991209c3df48d687a47810a9b2",
+   "base": "bde311ee8c682a0cfbe26fecb04a45e76f172090",
+   "date": "2026-11-07T10:48:27+00:00",
+   "subject": "disable black check for now",
+   "opaque": [
+    {
+     "file": ".github/workflows/pythonpackage.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "bde311ee8c682a0cfbe26fecb04a45e76f172090",
+   "base": "90ee1ffcd61321be47523bfd5b2a2c577bff7324",
+   "date": "2026-11-07T10:44:57+00:00",
+   "subject": "udpate black",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "rich/console.py",
+     "qualname": "Console._caller_frame_info",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1926
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 11.9,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 1.7,
+     "truncated": false,
+     "summary": "167 passed in 1.02s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 8.7,
+     "truncated": false,
+     "summary": "956 passed, 25 skipped in 7.62s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "90ee1ffcd61321be47523bfd5b2a2c577bff7324",
+   "base": "1d8bccaac209eceeef7cd41560af9a11d54b5851",
+   "date": "2026-11-07T10:33:15+00:00",
+   "subject": "bump",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "1d8bccaac209eceeef7cd41560af9a11d54b5851",
+   "base": "69536ecb33644e5abf8a40d18ab2d4f39ab2c529",
+   "date": "2026-11-07T09:54:53+00:00",
+   "subject": "bump",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "69536ecb33644e5abf8a40d18ab2d4f39ab2c529",
+   "base": "9d8f9a372cc5916fd4781fec207ced7ddac2f08f",
+   "date": "2026-11-07T09:50:40+00:00",
+   "subject": "Bump Python, switch to uv",
+   "opaque": [
+    {
+     "file": ".github/workflows/pythonpackage.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".gitignore",
+     "category": "ci"
+    },
+    {
+     "file": "Makefile",
+     "category": "ci"
+    },
+    {
+     "file": "poetry.lock",
+     "category": "build"
+    },
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "tox.ini",
+     "category": "ci"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": ".python-version",
+     "category": "other",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "CONTRIBUTING.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "setup.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/_card_render.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_inspect.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_markdown.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_panel.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_pretty.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_syntax.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "rich/_unicode_data/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      5
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      13
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/console.py",
+     "qualname": "Console._collect_renderables.align_append",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1541
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/live_render.py",
+     "qualname": "LiveRender.position_cursor",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      59
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "rich/live_render.py",
+     "qualname": "LiveRender.restore_cursor",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      80
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 11.8,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 2.1,
+     "truncated": false,
+     "summary": "191 passed in 1.37s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 8.1,
+     "truncated": false,
+     "summary": "956 passed, 25 skipped in 7.30s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "ce51a2f8bf326878a94a382cb7102c85824f7e04",
+   "base": "46cebbb032f920eb096efbaf23cdc6fe9dd541f7",
+   "date": "2026-06-23T10:03:43+07:00",
+   "subject": "Update README URLs from master to main branch",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "README.cn.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.de-ch.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.de.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.es.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.fa.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.fr.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.hi.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.id.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.it.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.ja.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.kr.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.pl.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.pt-br.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.ru.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.sv.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.tr.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "README.zh-tw.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "46cebbb032f920eb096efbaf23cdc6fe9dd541f7",
+   "base": "6ac483cbea39cab124dfd3483bba70ffafb71050",
+   "date": "2026-04-12T16:40:06+07:00",
+   "subject": "fix changelog",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "6ac483cbea39cab124dfd3483bba70ffafb71050",
+   "base": "458a9109c8b7da81c17b2270ea8a88f3e8c0465a",
+   "date": "2026-04-12T15:23:33+07:00",
+   "subject": "correction",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "82e06e0d9985fd8cce456dc3977e0d2d9e84b4d8",
+   "base": "d6556bc44881b9904f29f5d9d69a0812b30675d1",
+   "date": "2026-04-12T15:16:36+07:00",
+   "subject": "changelog",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "d6556bc44881b9904f29f5d9d69a0812b30675d1",
+   "base": "ffe2edc5968eac19d5493c2d7b27965031a692e9",
+   "date": "2026-04-12T15:15:03+07:00",
+   "subject": "bump to 15.0.0",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "cf3b5a16f7a76b2e8c4921d3314021bb72a6c5c1",
+   "base": "77f0edbdef71f2a895cd0ab1481e9a1fc79d42e6",
+   "date": "2026-04-12T14:41:17+07:00",
+   "subject": "changelog",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "77f0edbdef71f2a895cd0ab1481e9a1fc79d42e6",
+   "base": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
+   "date": "2026-04-12T14:39:42+07:00",
+   "subject": "remove comments",
+   "opaque": [],
+   "skipped": [],
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "rich/markdown.py",
+     "qualname": "TableDataElement.on_text",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      337
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 10.9,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 1,
+     "s": 0.9,
+     "truncated": false,
+     "summary": "1 failed, 8 passed in 0.30s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 8.7,
+     "truncated": false,
+     "summary": "8 failed, 948 passed, 25 skipped, 1 warning in 7.63s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "7ef2d05ca8aa3cb405dab2fdf3282e69cf8089e3",
+   "base": "19c67b9a3479841e9133bea94607c89ee931d3fc",
+   "date": "2026-04-12T14:39:10+07:00",
+   "subject": "fix inline code in table cells",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_markdown.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "rich/markdown.py",
+     "qualname": "TableDataElement.on_text",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      334,
+      335,
+      337
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 10.6,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 1,
+     "s": 0.9,
+     "truncated": false,
+     "summary": "1 failed, 8 passed in 0.30s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 8.4,
+     "truncated": false,
+     "summary": "8 failed, 948 passed, 25 skipped, 1 warning in 7.30s"
+    }
+   ],
+   "ran": true
+  }
+ ]
+}

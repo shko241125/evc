@@ -1,0 +1,33 @@
+{
+ "name": "marshmallow",
+ "stratum": "library",
+ "url": "https://github.com/marshmallow-code/marshmallow",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "567dfde1763c0bf84434f0fc180e6eed4f2c6801",
+ "head_date": "2026-11-30T21:38:27-05:00",
+ "extras": [],
+ "group_reqs": 9,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 3.0,
+ "collected": 1195,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

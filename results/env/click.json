@@ -1,0 +1,33 @@
+{
+ "name": "click",
+ "stratum": "library",
+ "url": "https://github.com/pallets/click",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "head_date": "2026-11-16T09:03:40-08:00",
+ "extras": [],
+ "group_reqs": 7,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 4.8,
+ "collected": 33653,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

@@ -1,0 +1,410 @@
+{
+ "name": "pre-commit",
+ "stratum": "tool",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "5b47deb45eaf4e02a63454e20dbf6f08adf24def",
+   "base": "668f81eb43ef66aa13086dea4fdadcda89b9e186",
+   "date": "2026-11-09T15:50:15-05:00",
+   "subject": "set up julia",
+   "opaque": [
+    {
+     "file": ".github/workflows/languages.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "668f81eb43ef66aa13086dea4fdadcda89b9e186",
+   "base": "ec9aad4a339ea705adbc782659e1bcbdd531e4da",
+   "date": "2026-11-09T15:36:40-05:00",
+   "subject": "set up conda",
+   "opaque": [
+    {
+     "file": ".github/workflows/languages.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "47d7163f4bff8a1ae52f7028926fbd1a3175984f",
+   "base": "8cb5845c835b1ff72240eb2484239411ec481d92",
+   "date": "2026-11-02T22:12:54+00:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "cea41295254d2aa20d8cda5d8a772e651126f329",
+   "base": "20b1e7cb12b836f010a56ad854a3eb8059afe5b2",
+   "date": "2026-10-19T21:42:15+00:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "e5f7fb98d49ef0e925154aee4d197eb63a0985fc",
+   "base": "65bb884a567e8be6adc51e8bfbcf26f708eb35a2",
+   "date": "2026-10-13T11:48:25-04:00",
+   "subject": "fix zipapp Dockerfile",
+   "opaque": [
+    {
+     "file": "testing/zipapp/Dockerfile",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "a49e03957df191e094e097f24ddfa36e7afdb3f0",
+   "base": "65bb884a567e8be6adc51e8bfbcf26f708eb35a2",
+   "date": "2026-10-12T21:42:19+00:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "65bb884a567e8be6adc51e8bfbcf26f708eb35a2",
+   "base": "73926c191e10d2ede0ca627632e6e697d8092a61",
+   "date": "2026-10-12T16:45:10-04:00",
+   "subject": "v4.7.0",
+   "opaque": [
+    {
+     "file": "setup.cfg",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "860d07d18211a0154ffaa4e77bf2a43c2b2473a9",
+   "base": "9ad8a0a99acec306e6e9c32490b0088008b83069",
+   "date": "2026-10-12T16:26:16-04:00",
+   "subject": "don't leak GIT_* env into `npm install` for `language: node`",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/languages/node_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "pre_commit/languages/node.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      16
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "pre_commit/languages/node.py",
+     "qualname": "install_environment",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      107
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 90.8,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 2,
+     "s": 90.4,
+     "truncated": true,
+     "summary": "5 passed in 89.56s (0:01:29)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 2,
+     "s": 240.6,
+     "truncated": true,
+     "summary": "40 failed, 481 passed, 4 errors in 239.67s (0:03:59)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "9905e88afc7d860ccf21fba40fc9f5f23e0e0100",
+   "base": "59cb7925317a3c548ccb8cb17bbfb09d81ac8367",
+   "date": "2026-10-09T14:03:48-04:00",
+   "subject": "use contextlib.chdir",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "testing/util.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/commands/hazmat_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/commands/hook_impl_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/commands/init_templatedir_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/commands/install_uninstall_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/commands/run_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/commands/try_repo_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/conftest.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/languages/golang_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/languages/julia_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/languages/ruby_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/languages/rust_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/main_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/repository_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/staged_files_only_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/store_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "2be170142fb6e0f1402a8bf036b5c9f8dd27fd09",
+   "base": "4c8d22aa125e68c6f45b4f71359c1bd7942f844f",
+   "date": "2026-10-08T14:47:21-04:00",
+   "subject": "remove triple-nested withs for 3.14 coverage",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/color_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/commands/run_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/repository_test.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "4c8d22aa125e68c6f45b4f71359c1bd7942f844f",
+   "base": "c4292384c94590cd8e6c68f677d95e3675994602",
+   "date": "2026-10-07T17:00:15-04:00",
+   "subject": "py311+",
+   "opaque": [
+    {
+     "file": ".github/actions/pre-test/action.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/languages.yaml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/main.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    },
+    {
+     "file": "setup.cfg",
+     "category": "build"
+    },
+    {
+     "file": "testing/zipapp/Dockerfile",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "testing/zipapp/make",
+     "category": "test-data",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "f49e251f379f2c704e1223a791766e2bc9c78602",
+   "base": "368bf4761eb2edc71b73a92e5537505df2b8a84c",
+   "date": "2026-10-05T22:56:56+00:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "8c508eb70af82292702ded5897e59de58005c651",
+   "base": "b6406caabf59b9bae14ecec4d6281c51325232f3",
+   "date": "2026-09-29T16:35:45-04:00",
+   "subject": "use haskell-actions/setup",
+   "opaque": [
+    {
+     "file": ".github/workflows/languages.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "1f1028d36e647feec6012507224e4dc52e60d94e",
+   "base": "a9bba55a3f74068b53f4bd4d831d7e05e34eae6c",
+   "date": "2026-09-28T21:37:38+00:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "080ab7071f5dd4da5ecf10cb20e15c5be1c20db2",
+   "base": "9767b6c8211a6bf683875a0afcf2b390457a4b66",
+   "date": "2026-08-17T21:26:04+00:00",
+   "subject": "[pre-commit.ci] pre-commit autoupdate",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

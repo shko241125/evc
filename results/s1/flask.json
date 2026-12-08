@@ -1,0 +1,149 @@
+[
+ {
+  "base": "d04a0c15a83c78186cf31dc5d226b3110321b9e5",
+  "head": "bfc8f983871dcadf0492578d9ab72d951b34c19c",
+  "changed_functions": [
+   "src/flask/app.py::Flask.__init_subclass__"
+  ],
+  "errors": [],
+  "functions": {
+   "src/flask/app.py::Flask.__init_subclass__": {
+    "compared": 8,
+    "same": 8,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 8,
+  "base_run_s": 2.5,
+  "head_run_s": 0.9,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "add `versionchanged` for ctx signature change"
+ },
+ {
+  "base": "d086db856be187255b8ec61ef409357393020f32",
+  "head": "f2ef7a553e800989f5e7c4ed4487dfd011c6dd40",
+  "changed_functions": [
+   "src/flask/app.py::Flask.create_url_adapter",
+   "src/flask/app.py::Flask.make_response"
+  ],
+  "errors": [
+   {
+    "claim": "regress",
+    "test": "tests/test_request.py::test_trusted_hosts_config"
+   }
+  ],
+  "functions": {
+   "src/flask/app.py::Flask.create_url_adapter": {
+    "compared": 569,
+    "same": 568,
+    "changed": 1,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "tests/test_request.py::test_trusted_hosts_config",
+      "call": 2,
+      "args": {
+       "self": "<Flask 'flask_test'>",
+       "request": "<Request 'http://bad.test/' [GET]>"
+      },
+      "base": "raises SecurityError: 400 Bad Request: Host 'bad.test' is not trusted.",
+      "head": "<werkzeug.routing.map.MapAdapter object at 0x?>",
+      "new_raise": false
+     }
+    ]
+   },
+   "src/flask/app.py::Flask.make_response": {
+    "compared": 437,
+    "same": 437,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 1,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 313,
+  "base_run_s": 2.6,
+  "head_run_s": 2.3,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "werkzeug 3.2 compat"
+ },
+ {
+  "base": "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35",
+  "head": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+  "changed_functions": [
+   "src/flask/cli.py::SeparatedPathType.convert",
+   "src/flask/helpers.py::_CollectErrors.raise_any",
+   "src/flask/sessions.py::SessionInterface.get_expiration_time"
+  ],
+  "errors": [],
+  "functions": {
+   "src/flask/helpers.py::_CollectErrors.raise_any": {
+    "compared": 1686,
+    "same": 1686,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/flask/sessions.py::SessionInterface.get_expiration_time": {
+    "compared": 39,
+    "same": 39,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 12,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/flask/cli.py::SeparatedPathType.convert": {
+    "compared": 1,
+    "same": 1,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 314,
+  "base_run_s": 2.8,
+  "head_run_s": 2.3,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "drop support for Python 3.10"
+ },
+ {
+  "base": "3596b1ab61cea85edb8970e83ff61daa073facf8",
+  "head": "89992954ec71b594b1b911f98977cdc8ad46a057",
+  "changed_functions": [
+   "src/flask/sansio/scaffold.py::Scaffold.query"
+  ],
+  "errors": [],
+  "functions": {},
+  "carriers": 0,
+  "base_run_s": 3.0,
+  "note": "no pre-change test reaches the changed functions: no carrier, oracle not run",
+  "subject": "add app.query route decorator"
+ }
+]

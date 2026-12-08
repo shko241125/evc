@@ -1,0 +1,302 @@
+[
+ {
+  "repo": "more-itertools",
+  "sha": "4348a0ec0bae76c537765599e2229d6272daabb0",
+  "subject": "Issue 1374: Support slicing for more types, take 2",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 13.8,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.88,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 8,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "integrity",
+    "file": "tests/test_more.py",
+    "line": 3958,
+    "message": "테스트 SequenceViewTests.test_slicing 이(가) 삭제됐다",
+    "symbol": "SequenceViewTests.test_slicing",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "f2345e92"
+   },
+   {
+    "kind": "unverified",
+    "file": "more_itertools/more.py",
+    "line": 3000,
+    "message": "SequenceView.__getitem__: 변경한 줄 3000 이(가) 실행되지 않았다",
+    "symbol": "SequenceView.__getitem__#lines",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f08d69e7"
+   }
+  ]
+ },
+ {
+  "repo": "more-itertools",
+  "sha": "a59ba81be87f92e6b75067837da1e21d8f5dd15e",
+  "subject": "Revert \"Issue 1374: Support slicing for more types\"",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 25.6,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 12.4,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 11,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "more_itertools/more.py",
+    "line": 2983,
+    "message": "변경 전 테스트 1개가 실패하고, 이 변경은 그 테스트도 고쳤다: SequenceViewTests::test_slicing_deque. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "SequenceView.__init__#tests",
+    "detail": [
+     "tests/test_more.py::SequenceViewTests::test_slicing_deque"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "450042bf"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_more.py",
+    "line": 3969,
+    "message": "테스트 SequenceViewTests.test_slicing_deque 이(가) 삭제됐다",
+    "symbol": "SequenceViewTests.test_slicing_deque",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "a067e84a"
+   },
+   {
+    "kind": "changed",
+    "file": "more_itertools/more.py",
+    "line": 2988,
+    "message": "SequenceView.__getitem__: 기록된 호출 106개 중 1개에서 결과가 달라졌다",
+    "symbol": "SequenceView.__getitem__#changed",
+    "detail": [
+     "입력 {'self': \"SequenceView(deque(['a', 'b', 'c', 'd', 'e', 'f']))\", 'index': 'slice(-7, -7, -6)'}  기준 deque([])  변경 raises TypeError: sequence index must be integer, not 'slice'"
+    ],
+    "severity": "info",
+    "gate": "inform",
+    "id": "0f7e9b63"
+   }
+  ]
+ },
+ {
+  "repo": "more-itertools",
+  "sha": "9b2f584333716a1e3b6b545e82f76ab1568b3094",
+  "subject": "Issue 1374: Support slicing for more types",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 13.07,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.66,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "carriers": 10,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "more-itertools",
+  "sha": "50c9b147c9e69f3b27b6ab43306f3639da6a681e",
+  "subject": "fix: limit random_product changes to negative repeat validation",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 25.54,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 14.02,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "carriers": 7,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "more_itertools/recipes.py",
+    "line": 588,
+    "message": "변경 전 테스트 5개가 실패하고, 이 변경은 그 테스트도 고쳤다: RandomProductTests::test_invalid_repeat_preserves_input, RandomProductTests::test_out_of_range_repeat_preserves_input, RandomProductTests::test_repeat_index_protocol 외. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "random_product#tests",
+    "detail": [
+     "tests/test_recipes.py::RandomProductTests::test_invalid_repeat_preserves_input",
+     "tests/test_recipes.py::RandomProductTests::test_out_of_range_repeat_preserves_input",
+     "tests/test_recipes.py::RandomProductTests::test_repeat_index_protocol",
+     "tests/test_recipes.py::RandomProductTests::test_zero_repeat_does_not_open_input",
+     "tests/test_recipes.py::RandomProductTests::test_zero_repeat_preserves_input"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "123f85f4"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 558,
+    "message": "테스트 RandomProductTests.test_zero_repeat_preserves_input 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_zero_repeat_preserves_input",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "f359768a"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 563,
+    "message": "테스트 RandomProductTests.test_zero_repeat_does_not_open_input 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_zero_repeat_does_not_open_input",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "3d0ec64d"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 570,
+    "message": "테스트 RandomProductTests.test_invalid_repeat_preserves_input 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_invalid_repeat_preserves_input",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "a0618028"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 578,
+    "message": "테스트 RandomProductTests.test_repeat_index_protocol 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_repeat_index_protocol",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "525b80bb"
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 587,
+    "message": "테스트 RandomProductTests.test_out_of_range_repeat_preserves_input 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_out_of_range_repeat_preserves_input",
+    "detail": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "85d49fed"
+   },
+   {
+    "kind": "changed",
+    "file": "more_itertools/recipes.py",
+    "line": 588,
+    "message": "random_product: 기록된 호출 9개 중 6개에서 결과가 달라졌다",
+    "symbol": "random_product#changed",
+    "detail": [
+     "입력 {'repeat': '1.5', 'iterables': '(<list_iterator object at 0x?>,)'}  기준 raises TypeError: 'float' object cannot be interpreted as an integer  변경 raises TypeError: can't multiply sequence by non-int of type 'float'",
+     "입력 {'repeat': '9223372036854775808', 'iterables': '(<list_iterator object at 0x?>,)'}  기준 raises OverflowError: repeat argument does not fit in a platform index  변경 raises OverflowError: cannot fit 'int' into an index-sized integer"
+    ],
+    "severity": "info",
+    "gate": "inform",
+    "id": "2279c46f"
+   }
+  ]
+ },
+ {
+  "repo": "more-itertools",
+  "sha": "7807902599b947c941f748a7e3ad624e6bcafc7b",
+  "subject": "Validate platform range before random_product consumes inputs",
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 26.16,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 12.64,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "carriers": 2,
+   "base_cached": true,
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "more_itertools/recipes.py",
+    "line": 609,
+    "message": "random_product: 변경한 줄 609, 611, 613 이(가) 실행되지 않았다",
+    "symbol": "random_product#lines",
+    "detail": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "5af84c26"
+   }
+  ]
+ }
+]

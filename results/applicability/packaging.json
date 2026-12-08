@@ -1,0 +1,1109 @@
+{
+ "name": "packaging",
+ "stratum": "library",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "97acbde30c9855f2e963b574a6b73df4ded2198c",
+   "base": "e159f64b080795458ea9fdfdb3d171ff125e9bd4",
+   "date": "2026-12-07T20:57:23-05:00",
+   "subject": "perf: benchmark filename parsers (#1602)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "benchmarks/utils.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "e159f64b080795458ea9fdfdb3d171ff125e9bd4",
+   "base": "17517100c95af0ffb8ad304c1cca77258c35c29b",
+   "date": "2026-12-07T17:21:42-05:00",
+   "subject": "docs: document prepared extra sets as snapshots (#1606)",
+   "opaque": [],
+   "skipped": [],
+   "non_executable_units": 1,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "17517100c95af0ffb8ad304c1cca77258c35c29b",
+   "base": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+   "date": "2026-12-07T17:20:10-05:00",
+   "subject": "fix: recognize iPadOS in platform_tags() (#1610)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_tags.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/packaging/tags.py",
+     "qualname": "platform_tags",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      932
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 81.7,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 3,
+     "rc": 0,
+     "s": 2.0,
+     "truncated": false,
+     "summary": "357 passed in 1.26s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 78.2,
+     "truncated": false,
+     "summary": "64211 passed, 446 deselected in 75.81s (0:01:15)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+   "base": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+   "date": "2026-12-02T09:30:41-05:00",
+   "subject": "Reject backslashes in marker values (#1403)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_markers.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_metadata.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/packaging/_parser.py",
+     "qualname": "process_python_str",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      483,
+      484,
+      486
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 77.1,
+   "phases": [
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 75.2,
+     "truncated": false,
+     "summary": "64210 passed, 446 deselected in 72.94s (0:01:12)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "04270c6e246d430d1241afc5eec9b78b011b2fc7",
+   "base": "2fc1d9027ee3ae674316c39aa18107bd782fffa1",
+   "date": "2026-12-02T09:28:54-05:00",
+   "subject": "ci: update the build downstream fixture (#1576)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "noxfile.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "2fc1d9027ee3ae674316c39aa18107bd782fffa1",
+   "base": "0b488921983d30d7ad206c7966310de8c1db0d53",
+   "date": "2026-12-02T09:28:54-05:00",
+   "subject": "ci: isolate downstream test environments (#1575)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "noxfile.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "0b488921983d30d7ad206c7966310de8c1db0d53",
+   "base": "6c8e79149c9e26eb07a4bc12853a05b887a77028",
+   "date": "2026-12-01T11:59:25-05:00",
+   "subject": "chore(deps): bump the pre-commit group with 6 updates (#1598)",
+   "opaque": [
+    {
+     "file": ".pre-commit-config.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "6c8e79149c9e26eb07a4bc12853a05b887a77028",
+   "base": "38b09627c236ace5fa663d59254d67374900e562",
+   "date": "2026-12-01T11:59:09-05:00",
+   "subject": "chore(deps): bump the github-actions group with 4 updates (#1597)",
+   "opaque": [
+    {
+     "file": ".github/workflows/codeql.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/docs.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/lint.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/perf.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/publish.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/test.yml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "38b09627c236ace5fa663d59254d67374900e562",
+   "base": "8fb1b46edad14e6fa2f0af581d65d7567f70e3b0",
+   "date": "2026-11-24T10:03:48-05:00",
+   "subject": "chore(nox): print release commit SHA for publish workflow (#1572)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "noxfile.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "8fb1b46edad14e6fa2f0af581d65d7567f70e3b0",
+   "base": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+   "date": "2026-11-23T16:29:15-05:00",
+   "subject": "Bump for development",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/packaging/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      9
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 78.2,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 5,
+     "s": 2.0,
+     "truncated": false,
+     "summary": "217 deselected in 1.43s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 74.5,
+     "truncated": false,
+     "summary": "64207 passed, 446 deselected in 72.43s (0:01:12)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "19a13d0652ab358ac6be3f069a7fb2f1b304ac73",
+   "base": "20de131f397a24a2d1723ff90c17f2e5b33d2766",
+   "date": "2026-11-23T16:29:06-05:00",
+   "subject": "Bump for release",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/packaging/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      9
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 75.2,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 5,
+     "s": 1.7,
+     "truncated": false,
+     "summary": "217 deselected in 1.14s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 72.3,
+     "truncated": false,
+     "summary": "64207 passed, 446 deselected in 69.95s (0:01:09)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "20de131f397a24a2d1723ff90c17f2e5b33d2766",
+   "base": "56402fd893884645375adffedd54a765779f4040",
+   "date": "2026-11-23T16:25:31-05:00",
+   "subject": "docs(changelog): notes for 26.4 (#1535)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "56402fd893884645375adffedd54a765779f4040",
+   "base": "641a31f7efd76256de24c35a7dd4be53048acfb1",
+   "date": "2026-11-23T13:13:33-05:00",
+   "subject": "perf(specifiers): avoid canonicalize_version in Specifier (#1571)",
+   "opaque": [],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/packaging/specifiers.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      13,
+      27,
+      39
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/specifiers.py",
+     "qualname": "Specifier._canonical_spec",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      625,
+      626
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 80.7,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 6.5,
+     "truncated": false,
+     "summary": "2113 passed, 216 deselected in 6.00s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 72.6,
+     "truncated": false,
+     "summary": "64207 passed, 446 deselected in 70.53s (0:01:10)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "641a31f7efd76256de24c35a7dd4be53048acfb1",
+   "base": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+   "date": "2026-11-23T00:51:59-05:00",
+   "subject": "chore(bench): rename pubgrub benchmark to resolver: pubgrub (#1570)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "benchmarks/pubgrub.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "benchmarks/resolver.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+   "base": "a6308d48ab469499d9cb617501876132255dc7be",
+   "date": "2026-11-22T23:42:05-05:00",
+   "subject": "perf(ranges): use binary search for version filtering and membership checks (#1568)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_ranges.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_specifiers.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      8,
+      12,
+      27,
+      31,
+      61,
+      72,
+      85,
+      147,
+      150,
+      189,
+      198,
+      272,
+      281,
+      344,
+      347,
+      394,
+      395
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "BoundaryVersion.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      91,
+      92,
+      93,
+      95,
+      96,
+      97,
+      99,
+      101
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "BoundaryVersion.__eq__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      126,
+      127
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "BoundaryVersion.__lt__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      131
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "BoundaryVersion.__gt__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      134
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "BoundaryVersion.__hash__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      137
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "_Bound.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      154,
+      155,
+      157
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "_Bound.filter_key",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      161,
+      162,
+      163,
+      165,
+      166,
+      167,
+      170,
+      171,
+      173,
+      176,
+      177,
+      179,
+      181,
+      182,
+      184,
+      185
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "_interval_start",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      341
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "IntervalIndex.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      350,
+      352,
+      353
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "IntervalIndex.__iter__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      356
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "IntervalIndex.__len__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      359
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "IntervalIndex.contains",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      362,
+      363,
+      364,
+      366,
+      367,
+      369,
+      370,
+      371,
+      372,
+      375,
+      376,
+      378,
+      379,
+      380,
+      381,
+      382,
+      385,
+      388,
+      391
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "index_intervals",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      400,
+      401
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "first_version_after_locals",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      439
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "intersect_ranges",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      492,
+      501,
+      502,
+      503,
+      505,
+      506,
+      511
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "filter_by_ranges",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      549,
+      550,
+      551,
+      552,
+      557,
+      563,
+      564,
+      570,
+      571,
+      572,
+      573,
+      576,
+      577,
+      579,
+      580,
+      582,
+      584,
+      586,
+      587,
+      589,
+      590,
+      591,
+      592,
+      594,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600,
+      601,
+      602,
+      604,
+      605
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "ranges_are_prerelease_only",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      649
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "wildcard_ranges",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      663,
+      666,
+      668
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "standard_ranges",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      681,
+      682,
+      685,
+      697,
+      701,
+      704,
+      718,
+      719,
+      723,
+      733,
+      736
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "bounds_for_spec",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      754,
+      755,
+      756
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "intersect_specifier_bounds",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      763,
+      765,
+      766,
+      767,
+      769
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/_ranges.py",
+     "qualname": "matches_bounds_only",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      780,
+      781,
+      783,
+      785,
+      787,
+      788,
+      789
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      35,
+      60,
+      1098,
+      1143,
+      1158
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "_version_key",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      440
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "_interval_slice",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      447,
+      448,
+      449,
+      450,
+      451
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "VersionRange._build",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1258,
+      1271
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "VersionRange.singleton",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1416
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "VersionRange._matches_literal",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1724
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "VersionRange.filter",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1906,
+      1910,
+      1911
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "VersionRange._filter_with_admission.admit",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1944
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "VersionRange._from_specifier_set",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2067,
+      2072,
+      2075,
+      2076,
+      2078,
+      2079,
+      2080,
+      2087,
+      2088,
+      2089,
+      2090,
+      2092,
+      2093,
+      2094,
+      2095,
+      2097,
+      2098
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/ranges.py",
+     "qualname": "VersionRange.contains",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2317,
+      2318,
+      2319,
+      2320,
+      2327,
+      2345,
+      2346,
+      2347,
+      2348,
+      2350,
+      2352
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/specifiers.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      27,
+      43,
+      49
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/specifiers.py",
+     "qualname": "Specifier.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      388,
+      408
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/specifiers.py",
+     "qualname": "Specifier._to_intervals",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      476,
+      477,
+      478,
+      479,
+      485
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/specifiers.py",
+     "qualname": "Specifier._to_ranges",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      489,
+      490,
+      491,
+      493
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/specifiers.py",
+     "qualname": "SpecifierSet.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      918
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "src/packaging/specifiers.py",
+     "qualname": "SpecifierSet._get_ranges",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1163,
+      1166,
+      1167,
+      1169
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 83.3,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 9.1,
+     "truncated": false,
+     "summary": "3730 passed, 169 deselected in 8.45s"
+    },
+    {
+     "phase": "full",
+     "rc": 0,
+     "s": 72.7,
+     "truncated": false,
+     "summary": "64207 passed, 446 deselected in 70.45s (0:01:10)"
+    }
+   ],
+   "ran": true
+  }
+ ]
+}

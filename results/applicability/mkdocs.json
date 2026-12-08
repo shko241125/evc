@@ -1,0 +1,334 @@
+{
+ "name": "mkdocs",
+ "stratum": "tool",
+ "env_ok": false,
+ "commits": [
+  {
+   "sha": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+   "base": "26212481ad56b1c8282a24be2e14044687e07c7e",
+   "date": "2025-10-20T14:17:06+01:00",
+   "subject": "Change mkdocs theme <hr> color variable to be light/dark mode responsive (#4046)",
+   "opaque": [
+    {
+     "file": "mkdocs/themes/mkdocs/css/base.css",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "26212481ad56b1c8282a24be2e14044687e07c7e",
+   "base": "f68e5fc18d3cd3811dbddfdeda1a57721f9e2e4e",
+   "date": "2025-10-20T14:16:09+01:00",
+   "subject": "Documentation... add missing trailing slash to table for use_directory_urls (#4042)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/user-guide/configuration.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "f68e5fc18d3cd3811dbddfdeda1a57721f9e2e4e",
+   "base": "4c7404485f988f409ccaf42fefe705222ff5965a",
+   "date": "2025-08-03T21:02:22+01:00",
+   "subject": "Remove outdated comment related to Python 2 (#4013)",
+   "opaque": [],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mkdocs/commands/serve.py",
+     "qualname": "serve",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      38
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "4c7404485f988f409ccaf42fefe705222ff5965a",
+   "base": "7e4892ab2dd4a52efd95a9de407eee63310e0780",
+   "date": "2025-02-21T15:12:15+01:00",
+   "subject": "Update CI badge (#3933)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "README.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "7e4892ab2dd4a52efd95a9de407eee63310e0780",
+   "base": "bb7e8b62185b11d9f59bb7f50b13c15134f62f8a",
+   "date": "2024-11-06T16:31:45+01:00",
+   "subject": "Fix documentation of `draft_docs` and `exclude_docs`, add tests (#3859)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/user-guide/configuration.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "mkdocs/tests/__init__.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "mkdocs/tests/build_tests.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "bb7e8b62185b11d9f59bb7f50b13c15134f62f8a",
+   "base": "0b22a52cc86750beee45b61b7118480012cc804d",
+   "date": "2024-08-30T13:21:48+01:00",
+   "subject": "Version 1.6.1. (#3819)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/about/release-notes.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mkdocs/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      5
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "200f6f98b05656d81c3db3a410d8eac064b3f4af",
+   "base": "9204eb690f593d2fbe0f99f53df81a13eaa0dbea",
+   "date": "2024-08-27T22:07:29-04:00",
+   "subject": "Update configuration.md",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/user-guide/configuration.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "05a64b4b75470d5c4fc2328f209848b5d25108dd",
+   "base": "7ae7068da60442534be9ee437cc0abd3f2d06e6a",
+   "date": "2024-08-23T14:34:27+01:00",
+   "subject": "Use utc timezones consistently",
+   "opaque": [],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mkdocs/utils/__init__.py",
+     "qualname": "get_build_timestamp",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      56,
+      59
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "e9d0c5c0485c200b798e901cda9ba629b17cfe2a",
+   "base": "8058b78f530c19778bfaed6f803007c77967f31e",
+   "date": "2024-08-17T13:41:39+02:00",
+   "subject": "Allow controlling Python warnings with `python -W` and `PYTHONWARNINGS` again",
+   "opaque": [],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mkdocs/__main__.py",
+     "qualname": "_enable_warnings",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      52,
+      53,
+      55,
+      57,
+      58
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "c722a0f005f9d56cd41127138afe42fce4ce2ab8",
+   "base": "7285c75ad131c2bb1cbb6ed55f1a5df37eea550f",
+   "date": "2024-08-17T17:09:20+05:30",
+   "subject": "Update docs/user-guide/writing-your-docs.md",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/user-guide/writing-your-docs.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "7285c75ad131c2bb1cbb6ed55f1a5df37eea550f",
+   "base": "8058b78f530c19778bfaed6f803007c77967f31e",
+   "date": "2024-08-17T12:00:44+05:30",
+   "subject": "Remove redundant quotes in navigation part of writing-your-docs.md",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/user-guide/writing-your-docs.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "c8508b7a2c7725ae977569d81c052d3127fe326d",
+   "base": "f12315d78fcef6b6d68bddfc03443b66e0516f7a",
+   "date": "2024-08-12T11:49:56+02:00",
+   "subject": "Adding Dutch translations",
+   "opaque": [
+    {
+     "file": "mkdocs/themes/mkdocs/locales/nl/LC_MESSAGES/messages.po",
+     "category": "data-config"
+    },
+    {
+     "file": "mkdocs/themes/readthedocs/locales/nl/LC_MESSAGES/messages.po",
+     "category": "data-config"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "f12315d78fcef6b6d68bddfc03443b66e0516f7a",
+   "base": "62a4e3c213d4cbdb27c08d9456aaff5b583bca07",
+   "date": "2024-08-07T12:53:18+02:00",
+   "subject": "Updated description of use_directory_urls (#3798)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/user-guide/configuration.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "7ae7068da60442534be9ee437cc0abd3f2d06e6a",
+   "base": "62a4e3c213d4cbdb27c08d9456aaff5b583bca07",
+   "date": "2024-08-01T17:22:48+01:00",
+   "subject": "Resolve `SOURCE_DATE_EPOCH=0` bug.",
+   "opaque": [],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mkdocs/utils/__init__.py",
+     "qualname": "get_build_timestamp",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      59
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "2dd690b6bd9b1856546a49ac1d7f43081979eddd",
+   "base": "62a4e3c213d4cbdb27c08d9456aaff5b583bca07",
+   "date": "2024-07-30T15:10:41+02:00",
+   "subject": "Fix prev/next keyboard navigation",
+   "opaque": [
+    {
+     "file": "mkdocs/themes/mkdocs/js/base.js",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  }
+ ]
+}

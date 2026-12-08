@@ -1,0 +1,55 @@
+[
+ {
+  "base": "232a97f664ceb1f31981255994ab6d59c808e485",
+  "head": "1ffeb279aa37a737e8dd976e1b7f9b09f144821c",
+  "changed_functions": [
+   "src/black/__init__.py::enable_unstable_feature_callback",
+   "src/black/__init__.py::LenientChoice.convert"
+  ],
+  "errors": [],
+  "functions": {},
+  "carriers": 0,
+  "base_run_s": 1.2,
+  "note": "no pre-change test reaches the changed functions: no carrier, oracle not run",
+  "subject": "Remove preview features from the --enable-unstable-feature list without rejecting them (#5818)"
+ },
+ {
+  "base": "ee08d215ab29e8b49f7b4b533c5808f2abde1e14",
+  "head": "232a97f664ceb1f31981255994ab6d59c808e485",
+  "changed_functions": [
+   "src/black/linegen.py::_prefer_split_rhs_oop_over_rhs"
+  ],
+  "errors": [],
+  "functions": {},
+  "carriers": 0,
+  "base_run_s": 1.4,
+  "note": "no pre-change test reaches the changed functions: no carrier, oracle not run",
+  "subject": "wrap_long_dict_values_in_parens: Don't wrap if it introduces another level of splitting (#5817)"
+ },
+ {
+  "base": "5b3949565efd22bb9e73c836fff31ffd422e4b2c",
+  "head": "5c8f52531051e54d2e8caec19c5cf493f214f30b",
+  "changed_functions": [
+   "src/blackd_format/__init__.py::main"
+  ],
+  "errors": [],
+  "functions": {},
+  "carriers": 0,
+  "base_run_s": 1.2,
+  "note": "no pre-change test reaches the changed functions: no carrier, oracle not run",
+  "subject": "Preserve CRLF in blackd-format diffs on Windows (#5814)"
+ },
+ {
+  "base": "c8c05c329cfb04a0f234cb88587525d21c6ac48f",
+  "head": "5b3949565efd22bb9e73c836fff31ffd422e4b2c",
+  "changed_functions": [
+   "src/black/files.py::infer_target_version"
+  ],
+  "errors": [],
+  "functions": {},
+  "carriers": 0,
+  "base_run_s": 1.2,
+  "note": "no pre-change test reaches the changed functions: no carrier, oracle not run",
+  "subject": "Report non-table project metadata as a configuration error (#5812)"
+ }
+]

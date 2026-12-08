@@ -1,0 +1,630 @@
+{
+ "candidates": 21,
+ "reached_by_tests": 21,
+ "index_s": 44.3,
+ "index_truncated": false,
+ "functions": [
+  {
+   "function": "src/packaging/_manylinux.py::platform_tags",
+   "carriers": 41,
+   "carriers_passing": 41,
+   "base_calls": 59,
+   "unstable_calls": 0,
+   "original_source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if not _have_compatible_abi(sys.executable, archs):\n        return\n    # Oldest glibc to be supported regardless of architecture is (2, 17).\n    too_old_glibc2 = _GLibCVersion(2, 16)\n    if set(archs) & {\"x86_64\", \"i686\"}:\n        # On x86/i686 also oldest glibc to be supported is (2, 5).\n        too_old_glibc2 = _GLibCVersion(2, 4)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    # We can assume compatibility across glibc major versions.\n    # https://sourceware.org/bugzilla/show_bug.cgi?id=24636\n    #\n    # Build a list of maximum glibc versions so that we can\n    # output the canonical list of all glibc from current_glibc\n    # down to too_old_glibc2, including all intermediary versions.\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if glibc_max.major == too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                # For other glibc major versions oldest supported is (x, 0).\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -1):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if _is_compatible(arch, glibc_version):\n                    yield \"manylinux_{}_{}_{}\".format(*glibc_version, arch)\n\n                    # Handle the legacy manylinux1, manylinux2010, manylinux2014 tags.\n                    if legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version):\n                        yield f\"{legacy_tag}_{arch}\"",
+   "mutants": [
+    {
+     "id": 0,
+     "desc": "L248 drop not",
+     "source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if _have_compatible_abi(sys.executable, archs):\n        return\n    too_old_glibc2 = _GLibCVersion(2, 16)\n    if set(archs) & {'x86_64', 'i686'}:\n        too_old_glibc2 = _GLibCVersion(2, 4)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if glibc_max.major == too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -1):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if _is_compatible(arch, glibc_version):\n                    yield 'manylinux_{}_{}_{}'.format(*glibc_version, arch)\n                    if (legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version)):\n                        yield f'{legacy_tag}_{arch}'",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 15,
+     "s1_compared": 59,
+     "s1_changed": 51,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock_select.py::test_extras_and_groups[None-None-expected0]",
+      "call": 0,
+      "args": {
+       "archs": "['x86_64']"
+      },
+      "base": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "head": "gen-done yields=[]",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 1,
+     "desc": "L254 const 4->5",
+     "source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if not _have_compatible_abi(sys.executable, archs):\n        return\n    too_old_glibc2 = _GLibCVersion(2, 16)\n    if set(archs) & {'x86_64', 'i686'}:\n        too_old_glibc2 = _GLibCVersion(2, 5)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if glibc_max.major == too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -1):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if _is_compatible(arch, glibc_version):\n                    yield 'manylinux_{}_{}_{}'.format(*glibc_version, arch)\n                    if (legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version)):\n                        yield f'{legacy_tag}_{arch}'",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 4,
+     "s1_compared": 59,
+     "s1_changed": 40,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock_select.py::test_extras_and_groups[None-None-expected0]",
+      "call": 0,
+      "args": {
+       "archs": "['x86_64']"
+      },
+      "base": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "head": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 2,
+     "desc": "L273 const 1->2",
+     "source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if not _have_compatible_abi(sys.executable, archs):\n        return\n    too_old_glibc2 = _GLibCVersion(2, 16)\n    if set(archs) & {'x86_64', 'i686'}:\n        too_old_glibc2 = _GLibCVersion(2, 4)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if glibc_max.major == too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -2):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if _is_compatible(arch, glibc_version):\n                    yield 'manylinux_{}_{}_{}'.format(*glibc_version, arch)\n                    if (legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version)):\n                        yield f'{legacy_tag}_{arch}'",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 10,
+     "s1_compared": 59,
+     "s1_changed": 46,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock_select.py::test_extras_and_groups[None-None-expected0]",
+      "call": 0,
+      "args": {
+       "archs": "['x86_64']"
+      },
+      "base": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "head": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_29_x86_64'\", \"'manylinux_2_27_x86_64'\", \"'manylinux_2_25_x86_64'\", \"'manylinux_2_23_x86_64'\", \"'manylinux_2_21_x86_64'\"]",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 3,
+     "desc": "L252 negate if",
+     "source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if not _have_compatible_abi(sys.executable, archs):\n        return\n    too_old_glibc2 = _GLibCVersion(2, 16)\n    if not set(archs) & {'x86_64', 'i686'}:\n        too_old_glibc2 = _GLibCVersion(2, 4)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if glibc_max.major == too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -1):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if _is_compatible(arch, glibc_version):\n                    yield 'manylinux_{}_{}_{}'.format(*glibc_version, arch)\n                    if (legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version)):\n                        yield f'{legacy_tag}_{arch}'",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 6,
+     "s1_compared": 59,
+     "s1_changed": 42,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock_select.py::test_extras_and_groups[None-None-expected0]",
+      "call": 0,
+      "args": {
+       "archs": "['x86_64']"
+      },
+      "base": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "head": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 4,
+     "desc": "L268 negate if",
+     "source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if not _have_compatible_abi(sys.executable, archs):\n        return\n    too_old_glibc2 = _GLibCVersion(2, 16)\n    if set(archs) & {'x86_64', 'i686'}:\n        too_old_glibc2 = _GLibCVersion(2, 4)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if not glibc_max.major == too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -1):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if _is_compatible(arch, glibc_version):\n                    yield 'manylinux_{}_{}_{}'.format(*glibc_version, arch)\n                    if (legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version)):\n                        yield f'{legacy_tag}_{arch}'",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 5,
+     "s1_compared": 59,
+     "s1_changed": 41,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock_select.py::test_extras_and_groups[None-None-expected0]",
+      "call": 0,
+      "args": {
+       "archs": "['x86_64']"
+      },
+      "base": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "head": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 5,
+     "desc": "L251 const 16->17",
+     "source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if not _have_compatible_abi(sys.executable, archs):\n        return\n    too_old_glibc2 = _GLibCVersion(2, 17)\n    if set(archs) & {'x86_64', 'i686'}:\n        too_old_glibc2 = _GLibCVersion(2, 4)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if glibc_max.major == too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -1):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if _is_compatible(arch, glibc_version):\n                    yield 'manylinux_{}_{}_{}'.format(*glibc_version, arch)\n                    if (legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version)):\n                        yield f'{legacy_tag}_{arch}'",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 4,
+     "s1_compared": 59,
+     "s1_changed": 4,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_tags.py::TestManylinuxPlatform::test_linux_platforms_manylinux2014_armhf_abi[aarch64-armv8l]",
+      "call": 0,
+      "args": {
+       "archs": "['armv8l', 'armv7l']"
+      },
+      "base": "gen-done yields=[\"'manylinux_2_17_armv8l'\", \"'manylinux2014_armv8l'\", \"'manylinux_2_17_armv7l'\", \"'manylinux2014_armv7l'\"]",
+      "head": "gen-done yields=[]",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 6,
+     "desc": "L275 negate if",
+     "source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if not _have_compatible_abi(sys.executable, archs):\n        return\n    too_old_glibc2 = _GLibCVersion(2, 16)\n    if set(archs) & {'x86_64', 'i686'}:\n        too_old_glibc2 = _GLibCVersion(2, 4)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if glibc_max.major == too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -1):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if not _is_compatible(arch, glibc_version):\n                    yield 'manylinux_{}_{}_{}'.format(*glibc_version, arch)\n                    if (legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version)):\n                        yield f'{legacy_tag}_{arch}'",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 13,
+     "s1_compared": 59,
+     "s1_changed": 51,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock_select.py::test_extras_and_groups[None-None-expected0]",
+      "call": 0,
+      "args": {
+       "archs": "['x86_64']"
+      },
+      "base": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "head": "gen-done yields=[]",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 7,
+     "desc": "L268 compare Eq->NotEq",
+     "source": "def platform_tags(archs: Sequence[str]) -> Iterator[str]:\n    \"\"\"Generate manylinux tags compatible to the current platform.\n\n    :param archs: Sequence of compatible architectures.\n        The first one shall be the closest to the actual architecture and be the part of\n        platform tag after the ``linux_`` prefix, e.g. ``x86_64``.\n        The ``linux_`` prefix is assumed as a prerequisite for the current platform to\n        be manylinux-compatible.\n\n    :returns: An iterator of compatible manylinux tags.\n    \"\"\"\n    if not _have_compatible_abi(sys.executable, archs):\n        return\n    too_old_glibc2 = _GLibCVersion(2, 16)\n    if set(archs) & {'x86_64', 'i686'}:\n        too_old_glibc2 = _GLibCVersion(2, 4)\n    current_glibc = _GLibCVersion(*_get_glibc_version())\n    glibc_max_list = [current_glibc]\n    for glibc_major in range(current_glibc.major - 1, 1, -1):\n        glibc_minor = _LAST_GLIBC_MINOR[glibc_major]\n        glibc_max_list.append(_GLibCVersion(glibc_major, glibc_minor))\n    for arch in archs:\n        for glibc_max in glibc_max_list:\n            if glibc_max.major != too_old_glibc2.major:\n                min_minor = too_old_glibc2.minor\n            else:\n                min_minor = -1\n            for glibc_minor in range(glibc_max.minor, min_minor, -1):\n                glibc_version = _GLibCVersion(glibc_max.major, glibc_minor)\n                if _is_compatible(arch, glibc_version):\n                    yield 'manylinux_{}_{}_{}'.format(*glibc_version, arch)\n                    if (legacy_tag := _LEGACY_MANYLINUX_MAP.get(glibc_version)):\n                        yield f'{legacy_tag}_{arch}'",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 5,
+     "s1_compared": 59,
+     "s1_changed": 41,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock_select.py::test_extras_and_groups[None-None-expected0]",
+      "call": 0,
+      "args": {
+       "archs": "['x86_64']"
+      },
+      "base": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "head": "gen-done yields=[\"'manylinux_2_39_x86_64'\", \"'manylinux_2_38_x86_64'\", \"'manylinux_2_37_x86_64'\", \"'manylinux_2_36_x86_64'\", \"'manylinux_2_35_x86_64'\", \"'manylinux_2_34_x86_64'\", \"'manylinux_2_33_x86_64'\", \"'manylinux_2_32_x86_64'\", \"'manylinux_2_31_x86_64'\", \"'manylinux_2_30_x86_64'\"]",
+      "new_raise": false
+     }
+    }
+   ]
+  },
+  {
+   "function": "src/packaging/utils.py::parse_sdist_filename",
+   "carriers": 23,
+   "carriers_passing": 23,
+   "base_calls": 23,
+   "unstable_calls": 0,
+   "original_source": "def parse_sdist_filename(filename: str) -> tuple[NormalizedName, Version]:\n    \"\"\"\n    This function takes the filename of a sdist file (as specified\n    in the `Source distribution format`_ documentation), and parses\n    it, returning a tuple of the normalized name and version as\n    represented by an instance of :class:`~packaging.version.Version`.\n\n    :param str filename: The name of the sdist file.\n    :raises InvalidSdistFilename: If the filename does not end\n        with an sdist extension (``.zip`` or ``.tar.gz``), if it does not\n        contain a dash separating the name and the version of the distribution,\n        if the project name is empty, or if the version portion is not a valid\n        version.\n\n    >>> from packaging.utils import parse_sdist_filename\n    >>> from packaging.version import Version\n    >>> name, ver = parse_sdist_filename(\"foo-1.0.tar.gz\")\n    >>> name\n    'foo'\n    >>> ver == Version('1.0')\n    True\n\n    .. versionadded:: 20.9\n\n    .. versionchanged:: 21.0\n       Added support for ``.zip`` source distributions.\n\n    .. versionchanged:: 23.2\n       Raises :class:`InvalidSdistFilename` when the version component is invalid.\n\n    .. versionchanged:: 26.3\n       Raises :class:`InvalidSdistFilename` on an empty project name.\n\n    .. _Source distribution format: https://packaging.python.org/specifications/source-distribution-format/#source-distribution-file-name\n    \"\"\"\n    if filename.endswith(\".tar.gz\"):\n        file_stem = filename[: -len(\".tar.gz\")]\n    elif filename.endswith(\".zip\"):\n        file_stem = filename[: -len(\".zip\")]\n    else:\n        raise InvalidSdistFilename(\n            f\"Invalid sdist filename (extension must be '.tar.gz' or '.zip'):\"\n            f\" {filename!r}\"\n        )\n\n    # We are requiring a PEP 440 version, which cannot contain dashes,\n    # so we split on the last dash.\n    name_part, sep, version_part = file_stem.rpartition(\"-\")\n    if not sep:\n        raise InvalidSdistFilename(f\"Invalid sdist filename: {filename!r}\")\n    if not name_part:\n        raise InvalidSdistFilename(\n            f\"Invalid sdist filename (empty project name): {filename!r}\"\n        )\n\n    name = canonicalize_name(name_part)\n\n    try:\n        version = Version(version_part)\n    except InvalidVersion as e:\n        raise InvalidSdistFilename(\n            f\"Invalid sdist filename (invalid version): {filename!r}\"\n        ) from e\n\n    return (name, version)",
+   "mutants": [
+    {
+     "id": 0,
+     "desc": "L356 drop not",
+     "source": "def parse_sdist_filename(filename: str) -> tuple[NormalizedName, Version]:\n    \"\"\"\n    This function takes the filename of a sdist file (as specified\n    in the `Source distribution format`_ documentation), and parses\n    it, returning a tuple of the normalized name and version as\n    represented by an instance of :class:`~packaging.version.Version`.\n\n    :param str filename: The name of the sdist file.\n    :raises InvalidSdistFilename: If the filename does not end\n        with an sdist extension (``.zip`` or ``.tar.gz``), if it does not\n        contain a dash separating the name and the version of the distribution,\n        if the project name is empty, or if the version portion is not a valid\n        version.\n\n    >>> from packaging.utils import parse_sdist_filename\n    >>> from packaging.version import Version\n    >>> name, ver = parse_sdist_filename(\"foo-1.0.tar.gz\")\n    >>> name\n    'foo'\n    >>> ver == Version('1.0')\n    True\n\n    .. versionadded:: 20.9\n\n    .. versionchanged:: 21.0\n       Added support for ``.zip`` source distributions.\n\n    .. versionchanged:: 23.2\n       Raises :class:`InvalidSdistFilename` when the version component is invalid.\n\n    .. versionchanged:: 26.3\n       Raises :class:`InvalidSdistFilename` on an empty project name.\n\n    .. _Source distribution format: https://packaging.python.org/specifications/source-distribution-format/#source-distribution-file-name\n    \"\"\"\n    if filename.endswith('.tar.gz'):\n        file_stem = filename[:-len('.tar.gz')]\n    elif filename.endswith('.zip'):\n        file_stem = filename[:-len('.zip')]\n    else:\n        raise InvalidSdistFilename(f\"Invalid sdist filename (extension must be '.tar.gz' or '.zip'): {filename!r}\")\n    name_part, sep, version_part = file_stem.rpartition('-')\n    if sep:\n        raise InvalidSdistFilename(f'Invalid sdist filename: {filename!r}')\n    if not name_part:\n        raise InvalidSdistFilename(f'Invalid sdist filename (empty project name): {filename!r}')\n    name = canonicalize_name(name_part)\n    try:\n        version = Version(version_part)\n    except InvalidVersion as e:\n        raise InvalidSdistFilename(f'Invalid sdist filename (invalid version): {filename!r}') from e\n    return (name, version)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 17,
+     "s1_compared": 23,
+     "s1_changed": 22,
+     "s1_new_raise": 17,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock.py::test_pickle_old_dict_state_loads",
+      "call": 0,
+      "args": {
+       "filename": "'a-1.0.tar.gz'"
+      },
+      "base": "('a', <Version('1.0')>)",
+      "head": "raises InvalidSdistFilename: Invalid sdist filename: 'a-1.0.tar.gz'",
+      "new_raise": true
+     }
+    },
+    {
+     "id": 1,
+     "desc": "L345 negate if",
+     "source": "def parse_sdist_filename(filename: str) -> tuple[NormalizedName, Version]:\n    \"\"\"\n    This function takes the filename of a sdist file (as specified\n    in the `Source distribution format`_ documentation), and parses\n    it, returning a tuple of the normalized name and version as\n    represented by an instance of :class:`~packaging.version.Version`.\n\n    :param str filename: The name of the sdist file.\n    :raises InvalidSdistFilename: If the filename does not end\n        with an sdist extension (``.zip`` or ``.tar.gz``), if it does not\n        contain a dash separating the name and the version of the distribution,\n        if the project name is empty, or if the version portion is not a valid\n        version.\n\n    >>> from packaging.utils import parse_sdist_filename\n    >>> from packaging.version import Version\n    >>> name, ver = parse_sdist_filename(\"foo-1.0.tar.gz\")\n    >>> name\n    'foo'\n    >>> ver == Version('1.0')\n    True\n\n    .. versionadded:: 20.9\n\n    .. versionchanged:: 21.0\n       Added support for ``.zip`` source distributions.\n\n    .. versionchanged:: 23.2\n       Raises :class:`InvalidSdistFilename` when the version component is invalid.\n\n    .. versionchanged:: 26.3\n       Raises :class:`InvalidSdistFilename` on an empty project name.\n\n    .. _Source distribution format: https://packaging.python.org/specifications/source-distribution-format/#source-distribution-file-name\n    \"\"\"\n    if filename.endswith('.tar.gz'):\n        file_stem = filename[:-len('.tar.gz')]\n    elif not filename.endswith('.zip'):\n        file_stem = filename[:-len('.zip')]\n    else:\n        raise InvalidSdistFilename(f\"Invalid sdist filename (extension must be '.tar.gz' or '.zip'): {filename!r}\")\n    name_part, sep, version_part = file_stem.rpartition('-')\n    if not sep:\n        raise InvalidSdistFilename(f'Invalid sdist filename: {filename!r}')\n    if not name_part:\n        raise InvalidSdistFilename(f'Invalid sdist filename (empty project name): {filename!r}')\n    name = canonicalize_name(name_part)\n    try:\n        version = Version(version_part)\n    except InvalidVersion as e:\n        raise InvalidSdistFilename(f'Invalid sdist filename (invalid version): {filename!r}') from e\n    return (name, version)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 1,
+     "s1_compared": 23,
+     "s1_changed": 3,
+     "s1_new_raise": 1,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_utils.py::test_parse_sdist_filename[foo-1.0.zip-foo-version1]",
+      "call": 0,
+      "args": {
+       "filename": "'foo-1.0.zip'"
+      },
+      "base": "('foo', <Version('1.0')>)",
+      "head": "raises InvalidSdistFilename: Invalid sdist filename (extension must be '.tar.gz' or '.zip'): 'foo-1.0.zip'",
+      "new_raise": true
+     }
+    },
+    {
+     "id": 2,
+     "desc": "L358 drop not",
+     "source": "def parse_sdist_filename(filename: str) -> tuple[NormalizedName, Version]:\n    \"\"\"\n    This function takes the filename of a sdist file (as specified\n    in the `Source distribution format`_ documentation), and parses\n    it, returning a tuple of the normalized name and version as\n    represented by an instance of :class:`~packaging.version.Version`.\n\n    :param str filename: The name of the sdist file.\n    :raises InvalidSdistFilename: If the filename does not end\n        with an sdist extension (``.zip`` or ``.tar.gz``), if it does not\n        contain a dash separating the name and the version of the distribution,\n        if the project name is empty, or if the version portion is not a valid\n        version.\n\n    >>> from packaging.utils import parse_sdist_filename\n    >>> from packaging.version import Version\n    >>> name, ver = parse_sdist_filename(\"foo-1.0.tar.gz\")\n    >>> name\n    'foo'\n    >>> ver == Version('1.0')\n    True\n\n    .. versionadded:: 20.9\n\n    .. versionchanged:: 21.0\n       Added support for ``.zip`` source distributions.\n\n    .. versionchanged:: 23.2\n       Raises :class:`InvalidSdistFilename` when the version component is invalid.\n\n    .. versionchanged:: 26.3\n       Raises :class:`InvalidSdistFilename` on an empty project name.\n\n    .. _Source distribution format: https://packaging.python.org/specifications/source-distribution-format/#source-distribution-file-name\n    \"\"\"\n    if filename.endswith('.tar.gz'):\n        file_stem = filename[:-len('.tar.gz')]\n    elif filename.endswith('.zip'):\n        file_stem = filename[:-len('.zip')]\n    else:\n        raise InvalidSdistFilename(f\"Invalid sdist filename (extension must be '.tar.gz' or '.zip'): {filename!r}\")\n    name_part, sep, version_part = file_stem.rpartition('-')\n    if not sep:\n        raise InvalidSdistFilename(f'Invalid sdist filename: {filename!r}')\n    if name_part:\n        raise InvalidSdistFilename(f'Invalid sdist filename (empty project name): {filename!r}')\n    name = canonicalize_name(name_part)\n    try:\n        version = Version(version_part)\n    except InvalidVersion as e:\n        raise InvalidSdistFilename(f'Invalid sdist filename (invalid version): {filename!r}') from e\n    return (name, version)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 19,
+     "s1_compared": 23,
+     "s1_changed": 20,
+     "s1_new_raise": 17,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock.py::test_pickle_old_dict_state_loads",
+      "call": 0,
+      "args": {
+       "filename": "'a-1.0.tar.gz'"
+      },
+      "base": "('a', <Version('1.0')>)",
+      "head": "raises InvalidSdistFilename: Invalid sdist filename (empty project name): 'a-1.0.tar.gz'",
+      "new_raise": true
+     }
+    },
+    {
+     "id": 3,
+     "desc": "L358 negate if",
+     "source": "def parse_sdist_filename(filename: str) -> tuple[NormalizedName, Version]:\n    \"\"\"\n    This function takes the filename of a sdist file (as specified\n    in the `Source distribution format`_ documentation), and parses\n    it, returning a tuple of the normalized name and version as\n    represented by an instance of :class:`~packaging.version.Version`.\n\n    :param str filename: The name of the sdist file.\n    :raises InvalidSdistFilename: If the filename does not end\n        with an sdist extension (``.zip`` or ``.tar.gz``), if it does not\n        contain a dash separating the name and the version of the distribution,\n        if the project name is empty, or if the version portion is not a valid\n        version.\n\n    >>> from packaging.utils import parse_sdist_filename\n    >>> from packaging.version import Version\n    >>> name, ver = parse_sdist_filename(\"foo-1.0.tar.gz\")\n    >>> name\n    'foo'\n    >>> ver == Version('1.0')\n    True\n\n    .. versionadded:: 20.9\n\n    .. versionchanged:: 21.0\n       Added support for ``.zip`` source distributions.\n\n    .. versionchanged:: 23.2\n       Raises :class:`InvalidSdistFilename` when the version component is invalid.\n\n    .. versionchanged:: 26.3\n       Raises :class:`InvalidSdistFilename` on an empty project name.\n\n    .. _Source distribution format: https://packaging.python.org/specifications/source-distribution-format/#source-distribution-file-name\n    \"\"\"\n    if filename.endswith('.tar.gz'):\n        file_stem = filename[:-len('.tar.gz')]\n    elif filename.endswith('.zip'):\n        file_stem = filename[:-len('.zip')]\n    else:\n        raise InvalidSdistFilename(f\"Invalid sdist filename (extension must be '.tar.gz' or '.zip'): {filename!r}\")\n    name_part, sep, version_part = file_stem.rpartition('-')\n    if not sep:\n        raise InvalidSdistFilename(f'Invalid sdist filename: {filename!r}')\n    if not not name_part:\n        raise InvalidSdistFilename(f'Invalid sdist filename (empty project name): {filename!r}')\n    name = canonicalize_name(name_part)\n    try:\n        version = Version(version_part)\n    except InvalidVersion as e:\n        raise InvalidSdistFilename(f'Invalid sdist filename (invalid version): {filename!r}') from e\n    return (name, version)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 19,
+     "s1_compared": 23,
+     "s1_changed": 20,
+     "s1_new_raise": 17,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock.py::test_pickle_old_dict_state_loads",
+      "call": 0,
+      "args": {
+       "filename": "'a-1.0.tar.gz'"
+      },
+      "base": "('a', <Version('1.0')>)",
+      "head": "raises InvalidSdistFilename: Invalid sdist filename (empty project name): 'a-1.0.tar.gz'",
+      "new_raise": true
+     }
+    },
+    {
+     "id": 4,
+     "desc": "L343 negate if",
+     "source": "def parse_sdist_filename(filename: str) -> tuple[NormalizedName, Version]:\n    \"\"\"\n    This function takes the filename of a sdist file (as specified\n    in the `Source distribution format`_ documentation), and parses\n    it, returning a tuple of the normalized name and version as\n    represented by an instance of :class:`~packaging.version.Version`.\n\n    :param str filename: The name of the sdist file.\n    :raises InvalidSdistFilename: If the filename does not end\n        with an sdist extension (``.zip`` or ``.tar.gz``), if it does not\n        contain a dash separating the name and the version of the distribution,\n        if the project name is empty, or if the version portion is not a valid\n        version.\n\n    >>> from packaging.utils import parse_sdist_filename\n    >>> from packaging.version import Version\n    >>> name, ver = parse_sdist_filename(\"foo-1.0.tar.gz\")\n    >>> name\n    'foo'\n    >>> ver == Version('1.0')\n    True\n\n    .. versionadded:: 20.9\n\n    .. versionchanged:: 21.0\n       Added support for ``.zip`` source distributions.\n\n    .. versionchanged:: 23.2\n       Raises :class:`InvalidSdistFilename` when the version component is invalid.\n\n    .. versionchanged:: 26.3\n       Raises :class:`InvalidSdistFilename` on an empty project name.\n\n    .. _Source distribution format: https://packaging.python.org/specifications/source-distribution-format/#source-distribution-file-name\n    \"\"\"\n    if not filename.endswith('.tar.gz'):\n        file_stem = filename[:-len('.tar.gz')]\n    elif filename.endswith('.zip'):\n        file_stem = filename[:-len('.zip')]\n    else:\n        raise InvalidSdistFilename(f\"Invalid sdist filename (extension must be '.tar.gz' or '.zip'): {filename!r}\")\n    name_part, sep, version_part = file_stem.rpartition('-')\n    if not sep:\n        raise InvalidSdistFilename(f'Invalid sdist filename: {filename!r}')\n    if not name_part:\n        raise InvalidSdistFilename(f'Invalid sdist filename (empty project name): {filename!r}')\n    name = canonicalize_name(name_part)\n    try:\n        version = Version(version_part)\n    except InvalidVersion as e:\n        raise InvalidSdistFilename(f'Invalid sdist filename (invalid version): {filename!r}') from e\n    return (name, version)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 17,
+     "s1_compared": 23,
+     "s1_changed": 22,
+     "s1_new_raise": 17,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock.py::test_pickle_old_dict_state_loads",
+      "call": 0,
+      "args": {
+       "filename": "'a-1.0.tar.gz'"
+      },
+      "base": "('a', <Version('1.0')>)",
+      "head": "raises InvalidSdistFilename: Invalid sdist filename (extension must be '.tar.gz' or '.zip'): 'a-1.0.tar.gz'",
+      "new_raise": true
+     }
+    },
+    {
+     "id": 5,
+     "desc": "L356 negate if",
+     "source": "def parse_sdist_filename(filename: str) -> tuple[NormalizedName, Version]:\n    \"\"\"\n    This function takes the filename of a sdist file (as specified\n    in the `Source distribution format`_ documentation), and parses\n    it, returning a tuple of the normalized name and version as\n    represented by an instance of :class:`~packaging.version.Version`.\n\n    :param str filename: The name of the sdist file.\n    :raises InvalidSdistFilename: If the filename does not end\n        with an sdist extension (``.zip`` or ``.tar.gz``), if it does not\n        contain a dash separating the name and the version of the distribution,\n        if the project name is empty, or if the version portion is not a valid\n        version.\n\n    >>> from packaging.utils import parse_sdist_filename\n    >>> from packaging.version import Version\n    >>> name, ver = parse_sdist_filename(\"foo-1.0.tar.gz\")\n    >>> name\n    'foo'\n    >>> ver == Version('1.0')\n    True\n\n    .. versionadded:: 20.9\n\n    .. versionchanged:: 21.0\n       Added support for ``.zip`` source distributions.\n\n    .. versionchanged:: 23.2\n       Raises :class:`InvalidSdistFilename` when the version component is invalid.\n\n    .. versionchanged:: 26.3\n       Raises :class:`InvalidSdistFilename` on an empty project name.\n\n    .. _Source distribution format: https://packaging.python.org/specifications/source-distribution-format/#source-distribution-file-name\n    \"\"\"\n    if filename.endswith('.tar.gz'):\n        file_stem = filename[:-len('.tar.gz')]\n    elif filename.endswith('.zip'):\n        file_stem = filename[:-len('.zip')]\n    else:\n        raise InvalidSdistFilename(f\"Invalid sdist filename (extension must be '.tar.gz' or '.zip'): {filename!r}\")\n    name_part, sep, version_part = file_stem.rpartition('-')\n    if not not sep:\n        raise InvalidSdistFilename(f'Invalid sdist filename: {filename!r}')\n    if not name_part:\n        raise InvalidSdistFilename(f'Invalid sdist filename (empty project name): {filename!r}')\n    name = canonicalize_name(name_part)\n    try:\n        version = Version(version_part)\n    except InvalidVersion as e:\n        raise InvalidSdistFilename(f'Invalid sdist filename (invalid version): {filename!r}') from e\n    return (name, version)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 17,
+     "s1_compared": 23,
+     "s1_changed": 22,
+     "s1_new_raise": 17,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_pylock.py::test_pickle_old_dict_state_loads",
+      "call": 0,
+      "args": {
+       "filename": "'a-1.0.tar.gz'"
+      },
+      "base": "('a', <Version('1.0')>)",
+      "head": "raises InvalidSdistFilename: Invalid sdist filename: 'a-1.0.tar.gz'",
+      "new_raise": true
+     }
+    }
+   ]
+  },
+  {
+   "function": "src/packaging/metadata.py::parse_email",
+   "carriers": 114,
+   "carriers_passing": 114,
+   "base_calls": 114,
+   "unstable_calls": 0,
+   "original_source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n\n    # We have to wrap parsed.keys() in a set, because in the case of multiple\n    # values for a key (a list), the key will appear multiple times in the\n    # list of keys, but we're avoiding that by using get_all().\n    for name_with_case in frozenset(parsed.keys()):\n        # Header names in RFC are case insensitive, so we'll normalize to all\n        # lower case to make comparisons easier.\n        name = name_with_case.lower()\n\n        # We use get_all() here, even for fields that aren't multiple use,\n        # because otherwise someone could have e.g. two Name fields, and we\n        # would just silently ignore it rather than doing something about it.\n        headers = parsed.get_all(name) or []\n\n        # The way the email module works when parsing bytes is that it\n        # unconditionally decodes the bytes as ascii using the surrogateescape\n        # handler. When you pull that data back out (such as with get_all() ),\n        # it looks to see if the str has any surrogate escapes, and if it does\n        # it wraps it in a Header object instead of returning the string.\n        #\n        # As such, we'll look for those Header objects, and fix up the encoding.\n        value = []\n        # Flag if we have run into any issues processing the headers, thus\n        # signalling that the data belongs in 'unparsed'.\n        valid_encoding = True\n        for h in headers:\n            # It's unclear if this can return more types than just a Header or\n            # a str, so we'll just assert here to make sure.\n            assert isinstance(h, (email.header.Header, str))\n\n            # If it's a header object, we need to do our little dance to get\n            # the real data out of it. In cases where there is invalid data\n            # we're going to end up with mojibake, but there's no obvious, good\n            # way around that without reimplementing parts of the Header object\n            # ourselves.\n            #\n            # That should be fine since, if mojibacked happens, this key is\n            # going into the unparsed dict anyways.\n            if isinstance(h, email.header.Header):\n                # The Header object stores it's data as chunks, and each chunk\n                # can be independently encoded, so we'll need to check each\n                # of them.\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode(\"utf8\", \"strict\")\n                    except UnicodeDecodeError:\n                        # Enable mojibake.\n                        encoding = \"latin1\"\n                        valid_encoding = False\n                    else:\n                        encoding = \"utf8\"\n                    chunks.append((binary, encoding))\n\n                # Turn our chunks back into a Header object, then let that\n                # Header object do the right thing to turn them into a\n                # string for us.\n                value.append(str(email.header.make_header(chunks)))\n            # This is already a string, so just add it.\n            else:\n                value.append(h)\n\n        # We've processed all of our values to get them into a list of str,\n        # but we may have mojibake data, in which case this is an unparsed\n        # field.\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            # This is a bit of a weird situation, we've encountered a key that\n            # we don't know what it means, so we don't know whether it's meant\n            # to be a list or not.\n            #\n            # Since we can't really tell one way or another, we'll just leave it\n            # as a list, even though it may be a single item list, because that's\n            # what makes the most sense for email headers.\n            unparsed[name] = value\n            continue\n\n        # If this is one of our string fields, then we'll check to see if our\n        # value is a list of a single item. If it is then we'll assume that\n        # it was emitted as a single string, and unwrap the str from inside\n        # the list.\n        #\n        # If it's any other kind of data, then we haven't the faintest clue\n        # what we should parse it as, and we have to just add it to our list\n        # of unparsed stuff.\n        if raw_name in _STRING_FIELDS and len(value) == 1:\n            raw[raw_name] = value[0]\n        # If this is import_names, we need to special case the empty field\n        # case, which converts to an empty list instead of None. We can't let\n        # the empty case slip through, as it will fail validation.\n        elif raw_name == \"import_names\" and value == [\"\"]:\n            raw[raw_name] = []\n        # If this is one of our list of string fields, then we can just assign\n        # the value, since email *only* has strings, and our get_all() call\n        # above ensures that this is a list.\n        elif raw_name in _LIST_FIELDS:\n            raw[raw_name] = value\n        # Special Case: Keywords\n        # The keywords field is implemented in the metadata spec as a str,\n        # but it conceptually is a list of strings, and is serialized using\n        # \", \".join(keywords), so we'll do some light data massaging to turn\n        # this into what it logically is.\n        elif raw_name == \"keywords\" and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        # Special Case: Project-URL\n        # The project urls is implemented in the metadata spec as a list of\n        # specially-formatted strings that represent a key and a value, which\n        # is fundamentally a mapping, however the email format doesn't support\n        # mappings in a sane way, so it was crammed into a list of strings\n        # instead.\n        #\n        # We will do a little light data massaging to turn this into a map as\n        # it logically should be.\n        elif raw_name == \"project_urls\":\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        # Nothing that we've done has managed to parse this, so it'll just\n        # throw it in our unparsable data and move on.\n        else:\n            unparsed[name] = value\n\n    # We need to support getting the Description from the message payload in\n    # addition to getting it from the headers. This does mean, though, there\n    # is the possibility of it being set both ways, in which case we put both\n    # in 'unparsed' since we don't know which is right.\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault(\"description\", []).append(\n            parsed.get_payload(decode=isinstance(data, bytes))  # type: ignore[call-overload]\n        )\n    else:\n        if payload:\n            # Check to see if we've already got a description, if so then both\n            # it, and this body move to unparsable.\n            if \"description\" in raw:\n                description_header = cast(\"str\", raw.pop(\"description\"))\n                unparsed.setdefault(\"description\", []).extend(\n                    [description_header, payload]\n                )\n            elif \"description\" in unparsed:\n                unparsed[\"description\"].append(payload)\n            else:\n                raw[\"description\"] = payload\n\n    # We need to cast our `raw` to a metadata, because a TypedDict only support\n    # literal key names, but we're computing our key names on purpose, but the\n    # way this function is implemented, our `TypedDict` can only have valid key\n    # names.\n    return cast(\"RawMetadata\", raw), unparsed",
+   "mutants": [
+    {
+     "id": 0,
+     "desc": "L401 boolop Or->And",
+     "source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n    for name_with_case in frozenset(parsed.keys()):\n        name = name_with_case.lower()\n        headers = parsed.get_all(name) and []\n        value = []\n        valid_encoding = True\n        for h in headers:\n            assert isinstance(h, (email.header.Header, str))\n            if isinstance(h, email.header.Header):\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode('utf8', 'strict')\n                    except UnicodeDecodeError:\n                        encoding = 'latin1'\n                        valid_encoding = False\n                    else:\n                        encoding = 'utf8'\n                    chunks.append((binary, encoding))\n                value.append(str(email.header.make_header(chunks)))\n            else:\n                value.append(h)\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            unparsed[name] = value\n            continue\n        if raw_name in _STRING_FIELDS and len(value) == 1:\n            raw[raw_name] = value[0]\n        elif raw_name == 'import_names' and value == ['']:\n            raw[raw_name] = []\n        elif raw_name in _LIST_FIELDS:\n            raw[raw_name] = value\n        elif raw_name == 'keywords' and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        elif raw_name == 'project_urls':\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        else:\n            unparsed[name] = value\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault('description', []).append(parsed.get_payload(decode=isinstance(data, bytes)))\n    else:\n        if payload:\n            if 'description' in raw:\n                description_header = cast('str', raw.pop('description'))\n                unparsed.setdefault('description', []).extend([description_header, payload])\n            elif 'description' in unparsed:\n                unparsed['description'].append(payload)\n            else:\n                raw['description'] = payload\n    return (cast('RawMetadata', raw), unparsed)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 105,
+     "s1_compared": 114,
+     "s1_changed": 110,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_metadata.py::TestMetadata::test_from_email",
+      "call": 0,
+      "args": {
+       "data": "'Metadata-Version: 2.6'"
+      },
+      "base": "({'metadata_version': '2.6'}, {})",
+      "head": "({}, {'metadata-version': []})",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 1,
+     "desc": "L506 negate if",
+     "source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n    for name_with_case in frozenset(parsed.keys()):\n        name = name_with_case.lower()\n        headers = parsed.get_all(name) or []\n        value = []\n        valid_encoding = True\n        for h in headers:\n            assert isinstance(h, (email.header.Header, str))\n            if isinstance(h, email.header.Header):\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode('utf8', 'strict')\n                    except UnicodeDecodeError:\n                        encoding = 'latin1'\n                        valid_encoding = False\n                    else:\n                        encoding = 'utf8'\n                    chunks.append((binary, encoding))\n                value.append(str(email.header.make_header(chunks)))\n            else:\n                value.append(h)\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            unparsed[name] = value\n            continue\n        if raw_name in _STRING_FIELDS and len(value) == 1:\n            raw[raw_name] = value[0]\n        elif raw_name == 'import_names' and value == ['']:\n            raw[raw_name] = []\n        elif raw_name in _LIST_FIELDS:\n            raw[raw_name] = value\n        elif raw_name == 'keywords' and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        elif not raw_name == 'project_urls':\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        else:\n            unparsed[name] = value\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault('description', []).append(parsed.get_payload(decode=isinstance(data, bytes)))\n    else:\n        if payload:\n            if 'description' in raw:\n                description_header = cast('str', raw.pop('description'))\n                unparsed.setdefault('description', []).extend([description_header, payload])\n            elif 'description' in unparsed:\n                unparsed['description'].append(payload)\n            else:\n                raw['description'] = payload\n    return (cast('RawMetadata', raw), unparsed)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 13,
+     "s1_compared": 114,
+     "s1_changed": 15,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_metadata.py::TestMetadata::test_from_email_collects_required_fields_after_unparsed_known_header",
+      "call": 0,
+      "args": {
+       "data": "'Name: packaging\\nName: packaging-copy\\nUnknown-Field: value\\n'"
+      },
+      "base": "({}, {'unknown-field': ['value'], 'name': ['packaging', 'packaging-copy']})",
+      "head": "({'name': {'packaging': '', 'packaging-copy': ''}}, {'unknown-field': ['value']})",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 2,
+     "desc": "L535 negate if",
+     "source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n    for name_with_case in frozenset(parsed.keys()):\n        name = name_with_case.lower()\n        headers = parsed.get_all(name) or []\n        value = []\n        valid_encoding = True\n        for h in headers:\n            assert isinstance(h, (email.header.Header, str))\n            if isinstance(h, email.header.Header):\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode('utf8', 'strict')\n                    except UnicodeDecodeError:\n                        encoding = 'latin1'\n                        valid_encoding = False\n                    else:\n                        encoding = 'utf8'\n                    chunks.append((binary, encoding))\n                value.append(str(email.header.make_header(chunks)))\n            else:\n                value.append(h)\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            unparsed[name] = value\n            continue\n        if raw_name in _STRING_FIELDS and len(value) == 1:\n            raw[raw_name] = value[0]\n        elif raw_name == 'import_names' and value == ['']:\n            raw[raw_name] = []\n        elif raw_name in _LIST_FIELDS:\n            raw[raw_name] = value\n        elif raw_name == 'keywords' and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        elif raw_name == 'project_urls':\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        else:\n            unparsed[name] = value\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault('description', []).append(parsed.get_payload(decode=isinstance(data, bytes)))\n    else:\n        if payload:\n            if 'description' in raw:\n                description_header = cast('str', raw.pop('description'))\n                unparsed.setdefault('description', []).extend([description_header, payload])\n            elif not 'description' in unparsed:\n                unparsed['description'].append(payload)\n            else:\n                raw['description'] = payload\n    return (cast('RawMetadata', raw), unparsed)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 6,
+     "s1_compared": 114,
+     "s1_changed": 6,
+     "s1_new_raise": 5,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_metadata.py::TestMetadata::test_subclass_round_trip[True-False]",
+      "call": 0,
+      "args": {
+       "data": "b'metadata-version: 2.6\\nname: example\\nversion: 1.0\\nsummary: An example package\\nrequires-dist: dependency>=2\\n\\nPackage description\\n'"
+      },
+      "base": "({'name': 'example', 'requires_dist': ['dependency>=2'], 'version': '1.0', 'metadata_version': '2.6', 'summary': 'An example package', 'description': 'Package description\\n'}, {})",
+      "head": "raises KeyError: 'description'",
+      "new_raise": true
+     }
+    },
+    {
+     "id": 3,
+     "desc": "L488 negate if",
+     "source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n    for name_with_case in frozenset(parsed.keys()):\n        name = name_with_case.lower()\n        headers = parsed.get_all(name) or []\n        value = []\n        valid_encoding = True\n        for h in headers:\n            assert isinstance(h, (email.header.Header, str))\n            if isinstance(h, email.header.Header):\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode('utf8', 'strict')\n                    except UnicodeDecodeError:\n                        encoding = 'latin1'\n                        valid_encoding = False\n                    else:\n                        encoding = 'utf8'\n                    chunks.append((binary, encoding))\n                value.append(str(email.header.make_header(chunks)))\n            else:\n                value.append(h)\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            unparsed[name] = value\n            continue\n        if raw_name in _STRING_FIELDS and len(value) == 1:\n            raw[raw_name] = value[0]\n        elif raw_name == 'import_names' and value == ['']:\n            raw[raw_name] = []\n        elif not raw_name in _LIST_FIELDS:\n            raw[raw_name] = value\n        elif raw_name == 'keywords' and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        elif raw_name == 'project_urls':\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        else:\n            unparsed[name] = value\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault('description', []).append(parsed.get_payload(decode=isinstance(data, bytes)))\n    else:\n        if payload:\n            if 'description' in raw:\n                description_header = cast('str', raw.pop('description'))\n                unparsed.setdefault('description', []).extend([description_header, payload])\n            elif 'description' in unparsed:\n                unparsed['description'].append(payload)\n            else:\n                raw['description'] = payload\n    return (cast('RawMetadata', raw), unparsed)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 67,
+     "s1_compared": 114,
+     "s1_changed": 70,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_metadata.py::TestMetadata::test_from_email_collects_required_fields_after_unparsed_known_header",
+      "call": 0,
+      "args": {
+       "data": "'Name: packaging\\nName: packaging-copy\\nUnknown-Field: value\\n'"
+      },
+      "base": "({}, {'unknown-field': ['value'], 'name': ['packaging', 'packaging-copy']})",
+      "head": "({'name': ['packaging', 'packaging-copy']}, {'unknown-field': ['value']})",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 4,
+     "desc": "L483 compare Eq->NotEq",
+     "source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n    for name_with_case in frozenset(parsed.keys()):\n        name = name_with_case.lower()\n        headers = parsed.get_all(name) or []\n        value = []\n        valid_encoding = True\n        for h in headers:\n            assert isinstance(h, (email.header.Header, str))\n            if isinstance(h, email.header.Header):\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode('utf8', 'strict')\n                    except UnicodeDecodeError:\n                        encoding = 'latin1'\n                        valid_encoding = False\n                    else:\n                        encoding = 'utf8'\n                    chunks.append((binary, encoding))\n                value.append(str(email.header.make_header(chunks)))\n            else:\n                value.append(h)\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            unparsed[name] = value\n            continue\n        if raw_name in _STRING_FIELDS and len(value) == 1:\n            raw[raw_name] = value[0]\n        elif raw_name != 'import_names' and value == ['']:\n            raw[raw_name] = []\n        elif raw_name in _LIST_FIELDS:\n            raw[raw_name] = value\n        elif raw_name == 'keywords' and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        elif raw_name == 'project_urls':\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        else:\n            unparsed[name] = value\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault('description', []).append(parsed.get_payload(decode=isinstance(data, bytes)))\n    else:\n        if payload:\n            if 'description' in raw:\n                description_header = cast('str', raw.pop('description'))\n                unparsed.setdefault('description', []).extend([description_header, payload])\n            elif 'description' in unparsed:\n                unparsed['description'].append(payload)\n            else:\n                raw['description'] = payload\n    return (cast('RawMetadata', raw), unparsed)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 2,
+     "s1_compared": 114,
+     "s1_changed": 2,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_metadata.py::TestMetadata::test_from_email_empty_import_name",
+      "call": 0,
+      "args": {
+       "data": "'Metadata-Version: 2.6\\nImport-Name:\\n'"
+      },
+      "base": "({'metadata_version': '2.6', 'import_names': []}, {})",
+      "head": "({'metadata_version': '2.6', 'import_names': ['']}, {})",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 5,
+     "desc": "L488 compare In->NotIn",
+     "source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n    for name_with_case in frozenset(parsed.keys()):\n        name = name_with_case.lower()\n        headers = parsed.get_all(name) or []\n        value = []\n        valid_encoding = True\n        for h in headers:\n            assert isinstance(h, (email.header.Header, str))\n            if isinstance(h, email.header.Header):\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode('utf8', 'strict')\n                    except UnicodeDecodeError:\n                        encoding = 'latin1'\n                        valid_encoding = False\n                    else:\n                        encoding = 'utf8'\n                    chunks.append((binary, encoding))\n                value.append(str(email.header.make_header(chunks)))\n            else:\n                value.append(h)\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            unparsed[name] = value\n            continue\n        if raw_name in _STRING_FIELDS and len(value) == 1:\n            raw[raw_name] = value[0]\n        elif raw_name == 'import_names' and value == ['']:\n            raw[raw_name] = []\n        elif raw_name not in _LIST_FIELDS:\n            raw[raw_name] = value\n        elif raw_name == 'keywords' and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        elif raw_name == 'project_urls':\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        else:\n            unparsed[name] = value\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault('description', []).append(parsed.get_payload(decode=isinstance(data, bytes)))\n    else:\n        if payload:\n            if 'description' in raw:\n                description_header = cast('str', raw.pop('description'))\n                unparsed.setdefault('description', []).extend([description_header, payload])\n            elif 'description' in unparsed:\n                unparsed['description'].append(payload)\n            else:\n                raw['description'] = payload\n    return (cast('RawMetadata', raw), unparsed)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 67,
+     "s1_compared": 114,
+     "s1_changed": 70,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_metadata.py::TestMetadata::test_from_email_collects_required_fields_after_unparsed_known_header",
+      "call": 0,
+      "args": {
+       "data": "'Name: packaging\\nName: packaging-copy\\nUnknown-Field: value\\n'"
+      },
+      "base": "({}, {'unknown-field': ['value'], 'name': ['packaging', 'packaging-copy']})",
+      "head": "({'name': ['packaging', 'packaging-copy']}, {'unknown-field': ['value']})",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 6,
+     "desc": "L478 compare Eq->NotEq",
+     "source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n    for name_with_case in frozenset(parsed.keys()):\n        name = name_with_case.lower()\n        headers = parsed.get_all(name) or []\n        value = []\n        valid_encoding = True\n        for h in headers:\n            assert isinstance(h, (email.header.Header, str))\n            if isinstance(h, email.header.Header):\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode('utf8', 'strict')\n                    except UnicodeDecodeError:\n                        encoding = 'latin1'\n                        valid_encoding = False\n                    else:\n                        encoding = 'utf8'\n                    chunks.append((binary, encoding))\n                value.append(str(email.header.make_header(chunks)))\n            else:\n                value.append(h)\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            unparsed[name] = value\n            continue\n        if raw_name in _STRING_FIELDS and len(value) != 1:\n            raw[raw_name] = value[0]\n        elif raw_name == 'import_names' and value == ['']:\n            raw[raw_name] = []\n        elif raw_name in _LIST_FIELDS:\n            raw[raw_name] = value\n        elif raw_name == 'keywords' and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        elif raw_name == 'project_urls':\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        else:\n            unparsed[name] = value\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault('description', []).append(parsed.get_payload(decode=isinstance(data, bytes)))\n    else:\n        if payload:\n            if 'description' in raw:\n                description_header = cast('str', raw.pop('description'))\n                unparsed.setdefault('description', []).extend([description_header, payload])\n            elif 'description' in unparsed:\n                unparsed['description'].append(payload)\n            else:\n                raw['description'] = payload\n    return (cast('RawMetadata', raw), unparsed)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 58,
+     "s1_compared": 114,
+     "s1_changed": 60,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_metadata.py::TestMetadata::test_from_email",
+      "call": 0,
+      "args": {
+       "data": "'Metadata-Version: 2.6'"
+      },
+      "base": "({'metadata_version': '2.6'}, {})",
+      "head": "({}, {'metadata-version': ['2.6']})",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 7,
+     "desc": "L483 compare Eq->NotEq",
+     "source": "def parse_email(data: bytes | str) -> tuple[RawMetadata, dict[str, list[str]]]:\n    \"\"\"Parse a distribution's metadata stored as email headers (e.g. from ``METADATA``).\n\n    This function returns a two-item tuple of dicts. The first dict is of\n    recognized fields from the core metadata specification. Fields that can be\n    parsed and translated into Python's built-in types are converted\n    appropriately. All other fields are left as-is. Fields that are allowed to\n    appear multiple times are stored as lists.\n\n    The second dict contains all other fields from the metadata. This includes\n    any unrecognized fields. It also includes any fields which are expected to\n    be parsed into a built-in type but were not formatted appropriately. Finally,\n    any fields that are expected to appear only once but are repeated are\n    included in this dict.\n\n    \"\"\"\n    raw: dict[str, str | list[str] | dict[str, str]] = {}\n    unparsed: dict[str, list[str]] = {}\n    if isinstance(data, str):\n        parsed = email.parser.Parser(policy=email.policy.compat32).parsestr(data)\n    else:\n        parsed = email.parser.BytesParser(policy=email.policy.compat32).parsebytes(data)\n    for name_with_case in frozenset(parsed.keys()):\n        name = name_with_case.lower()\n        headers = parsed.get_all(name) or []\n        value = []\n        valid_encoding = True\n        for h in headers:\n            assert isinstance(h, (email.header.Header, str))\n            if isinstance(h, email.header.Header):\n                chunks: list[tuple[bytes, str | None]] = []\n                for binary, _encoding in email.header.decode_header(h):\n                    try:\n                        binary.decode('utf8', 'strict')\n                    except UnicodeDecodeError:\n                        encoding = 'latin1'\n                        valid_encoding = False\n                    else:\n                        encoding = 'utf8'\n                    chunks.append((binary, encoding))\n                value.append(str(email.header.make_header(chunks)))\n            else:\n                value.append(h)\n        if not valid_encoding:\n            unparsed[name] = value\n            continue\n        raw_name = _EMAIL_TO_RAW_MAPPING.get(name)\n        if raw_name is None:\n            unparsed[name] = value\n            continue\n        if raw_name in _STRING_FIELDS and len(value) == 1:\n            raw[raw_name] = value[0]\n        elif raw_name == 'import_names' and value != ['']:\n            raw[raw_name] = []\n        elif raw_name in _LIST_FIELDS:\n            raw[raw_name] = value\n        elif raw_name == 'keywords' and len(value) == 1:\n            raw[raw_name] = _parse_keywords(value[0])\n        elif raw_name == 'project_urls':\n            try:\n                raw[raw_name] = _parse_project_urls(value)\n            except KeyError:\n                unparsed[name] = value\n        else:\n            unparsed[name] = value\n    try:\n        payload = _get_payload(parsed, data)\n    except ValueError:\n        unparsed.setdefault('description', []).append(parsed.get_payload(decode=isinstance(data, bytes)))\n    else:\n        if payload:\n            if 'description' in raw:\n                description_header = cast('str', raw.pop('description'))\n                unparsed.setdefault('description', []).extend([description_header, payload])\n            elif 'description' in unparsed:\n                unparsed['description'].append(payload)\n            else:\n                raw['description'] = payload\n    return (cast('RawMetadata', raw), unparsed)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 4,
+     "s1_compared": 114,
+     "s1_changed": 4,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "tests/test_metadata.py::TestMetadata::test_from_email_empty_import_name",
+      "call": 0,
+      "args": {
+       "data": "'Metadata-Version: 2.6\\nImport-Name:\\n'"
+      },
+      "base": "({'metadata_version': '2.6', 'import_names': []}, {})",
+      "head": "({'metadata_version': '2.6', 'import_names': ['']}, {})",
+      "new_raise": false
+     }
+    }
+   ]
+  },
+  {
+   "function": "src/packaging/tags.py::create_compatible_tags_selector",
+   "carriers": 41,
+   "carriers_passing": 41,
+   "base_calls": 41,
+   "unstable_calls": 25,
+   "original_source": "def create_compatible_tags_selector(\n    tags: Iterable[Tag],\n) -> Callable[[Iterable[tuple[_T, AbstractSet[Tag]]]], Iterator[_T]]:\n    \"\"\"Create a callable to select things compatible with supported tags.\n\n    This function accepts an ordered sequence of tags, with the preferred\n    tags first.\n\n    The returned callable accepts an iterable of tuples (thing, set[Tag]),\n    and returns an iterator of things, with the things with the best\n    matching tags first.\n\n    Example to select compatible wheel filenames:\n\n    >>> from packaging import tags\n    >>> from packaging.utils import parse_wheel_filename\n    >>> selector = tags.create_compatible_tags_selector(tags.sys_tags())\n    >>> filenames = [\"foo-1.0-py3-none-any.whl\", \"foo-1.0-py2-none-any.whl\"]\n    >>> list(selector([\n    ...     (filename, parse_wheel_filename(filename)[-1]) for filename in filenames\n    ... ]))\n    ['foo-1.0-py3-none-any.whl']\n\n    .. versionadded:: 26.1\n    \"\"\"\n    tag_ranks: dict[Tag, int] = {}\n    for rank, tag in enumerate(tags):\n        tag_ranks.setdefault(tag, rank)  # ignore duplicate tags, keep first\n    supported_tags = tag_ranks.keys()\n\n    def selector(\n        tagged_things: Iterable[tuple[_T, AbstractSet[Tag]]],\n    ) -> Iterator[_T]:\n        ranked_things: list[tuple[_T, int]] = []\n        for thing, thing_tags in tagged_things:\n            supported_thing_tags = thing_tags & supported_tags\n            if supported_thing_tags:\n                thing_rank = min(tag_ranks[t] for t in supported_thing_tags)\n                ranked_things.append((thing, thing_rank))\n        return iter(\n            thing for thing, _ in sorted(ranked_things, key=operator.itemgetter(1))\n        )\n\n    return selector",
+   "mutants": [
+    {
+     "id": 0,
+     "desc": "L1079 const 1->2",
+     "source": "def create_compatible_tags_selector(tags: Iterable[Tag]) -> Callable[[Iterable[tuple[_T, AbstractSet[Tag]]]], Iterator[_T]]:\n    \"\"\"Create a callable to select things compatible with supported tags.\n\n    This function accepts an ordered sequence of tags, with the preferred\n    tags first.\n\n    The returned callable accepts an iterable of tuples (thing, set[Tag]),\n    and returns an iterator of things, with the things with the best\n    matching tags first.\n\n    Example to select compatible wheel filenames:\n\n    >>> from packaging import tags\n    >>> from packaging.utils import parse_wheel_filename\n    >>> selector = tags.create_compatible_tags_selector(tags.sys_tags())\n    >>> filenames = [\"foo-1.0-py3-none-any.whl\", \"foo-1.0-py2-none-any.whl\"]\n    >>> list(selector([\n    ...     (filename, parse_wheel_filename(filename)[-1]) for filename in filenames\n    ... ]))\n    ['foo-1.0-py3-none-any.whl']\n\n    .. versionadded:: 26.1\n    \"\"\"\n    tag_ranks: dict[Tag, int] = {}\n    for rank, tag in enumerate(tags):\n        tag_ranks.setdefault(tag, rank)\n    supported_tags = tag_ranks.keys()\n\n    def selector(tagged_things: Iterable[tuple[_T, AbstractSet[Tag]]]) -> Iterator[_T]:\n        ranked_things: list[tuple[_T, int]] = []\n        for thing, thing_tags in tagged_things:\n            supported_thing_tags = thing_tags & supported_tags\n            if supported_thing_tags:\n                thing_rank = min((tag_ranks[t] for t in supported_thing_tags))\n                ranked_things.append((thing, thing_rank))\n        return iter((thing for thing, _ in sorted(ranked_things, key=operator.itemgetter(2))))\n    return selector",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 10,
+     "s1_compared": 16,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    },
+    {
+     "id": 1,
+     "desc": "L1075 negate if",
+     "source": "def create_compatible_tags_selector(tags: Iterable[Tag]) -> Callable[[Iterable[tuple[_T, AbstractSet[Tag]]]], Iterator[_T]]:\n    \"\"\"Create a callable to select things compatible with supported tags.\n\n    This function accepts an ordered sequence of tags, with the preferred\n    tags first.\n\n    The returned callable accepts an iterable of tuples (thing, set[Tag]),\n    and returns an iterator of things, with the things with the best\n    matching tags first.\n\n    Example to select compatible wheel filenames:\n\n    >>> from packaging import tags\n    >>> from packaging.utils import parse_wheel_filename\n    >>> selector = tags.create_compatible_tags_selector(tags.sys_tags())\n    >>> filenames = [\"foo-1.0-py3-none-any.whl\", \"foo-1.0-py2-none-any.whl\"]\n    >>> list(selector([\n    ...     (filename, parse_wheel_filename(filename)[-1]) for filename in filenames\n    ... ]))\n    ['foo-1.0-py3-none-any.whl']\n\n    .. versionadded:: 26.1\n    \"\"\"\n    tag_ranks: dict[Tag, int] = {}\n    for rank, tag in enumerate(tags):\n        tag_ranks.setdefault(tag, rank)\n    supported_tags = tag_ranks.keys()\n\n    def selector(tagged_things: Iterable[tuple[_T, AbstractSet[Tag]]]) -> Iterator[_T]:\n        ranked_things: list[tuple[_T, int]] = []\n        for thing, thing_tags in tagged_things:\n            supported_thing_tags = thing_tags & supported_tags\n            if not supported_thing_tags:\n                thing_rank = min((tag_ranks[t] for t in supported_thing_tags))\n                ranked_things.append((thing, thing_rank))\n        return iter((thing for thing, _ in sorted(ranked_things, key=operator.itemgetter(1))))\n    return selector",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 15,
+     "s1_compared": 16,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "name": "toycart",
+ "stratum": "fixture",
+ "url": "(local fixture)",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "extras",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "e757fcf892ba8612e8423dc50b774dfe89a3dcf1",
+ "head_date": "2026-12-08T09:32:00+00:00",
+ "extras": [
+  "test"
+ ],
+ "group_reqs": 0,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 4.5,
+ "collected": 10,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

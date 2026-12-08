@@ -1,0 +1,266 @@
+[
+ {
+  "base": "884772088134d701385458a99bb6da0a5bb80d42",
+  "head": "34e513b402804d0ab489b586ab3d7eb90a261bda",
+  "changed_functions": [
+   "src/click/_utils.py::Sentinel.__reduce_ex__"
+  ],
+  "errors": [],
+  "functions": {
+   "src/click/_utils.py::Sentinel.__reduce_ex__": {
+    "compared": 3,
+    "same": 3,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 3,
+  "base_run_s": 6.6,
+  "head_run_s": 0.5,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values"
+ },
+ {
+  "base": "e38188e9e205005d5af5f9e59df51904c984586a",
+  "head": "884772088134d701385458a99bb6da0a5bb80d42",
+  "changed_functions": [
+   "src/click/_compat.py::_AtomicFile.__enter__",
+   "src/click/_termui_impl.py::ProgressBar.__enter__",
+   "src/click/core.py::Context._make_sub_context",
+   "src/click/utils.py::_LazyFile.__enter__",
+   "src/click/utils.py::_KeepOpenFile.__enter__"
+  ],
+  "errors": [],
+  "functions": {
+   "src/click/core.py::Context._make_sub_context": {
+    "compared": 27,
+    "same": 27,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/click/_termui_impl.py::ProgressBar.__enter__": {
+    "compared": 46,
+    "same": 46,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/click/utils.py::_LazyFile.__enter__": {
+    "compared": 0,
+    "same": 0,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 1,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/click/utils.py::_KeepOpenFile.__enter__": {
+    "compared": 2,
+    "same": 2,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 73,
+  "base_run_s": 6.4,
+  "head_run_s": 0.7,
+  "new_functions": [],
+  "no_carrier": [
+   "src/click/_compat.py::_AtomicFile.__enter__"
+  ],
+  "subject": "Use `t.Self` and `catch_warnings()` filter arguments"
+ },
+ {
+  "base": "8abb77a8432e03ed14a95f972b44f905279415a7",
+  "head": "a2b9b2f29580aa253fdbc210718f047a1e98b916",
+  "changed_functions": [
+   "src/click/core.py::Context.__enter__",
+   "src/click/decorators.py::pass_context",
+   "src/click/decorators.py::pass_obj",
+   "src/click/decorators.py::make_pass_decorator",
+   "src/click/decorators.py::make_pass_decorator.decorator",
+   "src/click/decorators.py::pass_meta_key",
+   "src/click/decorators.py::pass_meta_key.decorator"
+  ],
+  "errors": [],
+  "functions": {
+   "src/click/core.py::Context.__enter__": {
+    "compared": 1407,
+    "same": 1407,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/click/decorators.py::pass_context": {
+    "compared": 81,
+    "same": 81,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/click/decorators.py::pass_obj": {
+    "compared": 2,
+    "same": 2,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/click/decorators.py::make_pass_decorator": {
+    "compared": 5,
+    "same": 5,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   },
+   "src/click/decorators.py::pass_meta_key": {
+    "compared": 3,
+    "same": 3,
+    "changed": 0,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": []
+   }
+  },
+  "carriers": 1293,
+  "base_run_s": 6.1,
+  "head_run_s": 1.6,
+  "new_functions": [],
+  "no_carrier": [
+   "src/click/decorators.py::make_pass_decorator.decorator",
+   "src/click/decorators.py::pass_meta_key.decorator"
+  ],
+  "subject": "Drop support for Python 3.10"
+ },
+ {
+  "base": "8abb77a8432e03ed14a95f972b44f905279415a7",
+  "head": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+  "changed_functions": [
+   "src/click/_textwrap.py::TextWrapper._wrap_chunks",
+   "src/click/formatting.py::wrap_text"
+  ],
+  "errors": [],
+  "functions": {
+   "src/click/_textwrap.py::TextWrapper._wrap_chunks": {
+    "compared": 591,
+    "same": 589,
+    "changed": 2,
+    "new_raise": 0,
+    "drift": 8,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "tests/test_formatting.py::test_wrap_text_visible_width[styled-long-word-breaks-on-visible-width]",
+      "call": 0,
+      "args": {
+       "self": "<click._textwrap.TextWrapper object at 0x?>",
+       "chunks": "['\\x1b[31mabcdefghij\\x1b[0m']"
+      },
+      "base": "['\\x1b[31mabcde', 'fghij\\x1b[0m']",
+      "head": "['\\x1b[31mabcdefghij\\x1b[0m']",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_formatting.py::test_wrap_text_visible_width[styled-long-word-breaks-on-visible-width]",
+      "call": 1,
+      "args": {
+       "self": "<click._textwrap.TextWrapper object at 0x?>",
+       "chunks": "['abcdefghij']"
+      },
+      "base": "['abcde', 'fghij']",
+      "head": "['abcdefghij']",
+      "new_raise": false
+     }
+    ]
+   },
+   "src/click/formatting.py::wrap_text": {
+    "compared": 594,
+    "same": 592,
+    "changed": 2,
+    "new_raise": 0,
+    "drift": 0,
+    "unstable": 0,
+    "missing_in_head": 0,
+    "signature_changed": false,
+    "witnesses": [
+     {
+      "test": "tests/test_formatting.py::test_wrap_text_visible_width[styled-long-word-breaks-on-visible-width]",
+      "call": 0,
+      "args": {
+       "text": "'\\x1b[31mabcdefghij\\x1b[0m'",
+       "width": "5",
+       "initial_indent": "''",
+       "subsequent_indent": "''",
+       "preserve_paragraphs": "False"
+      },
+      "base": "'\\x1b[31mabcde\\nfghij\\x1b[0m'",
+      "head": "'\\x1b[31mabcdefghij\\x1b[0m'",
+      "new_raise": false
+     },
+     {
+      "test": "tests/test_formatting.py::test_wrap_text_visible_width[styled-long-word-breaks-on-visible-width]",
+      "call": 1,
+      "args": {
+       "text": "'abcdefghij'",
+       "width": "5",
+       "initial_indent": "''",
+       "subsequent_indent": "''",
+       "preserve_paragraphs": "False"
+      },
+      "base": "'abcde\\nfghij'",
+      "head": "'abcdefghij'",
+      "new_raise": false
+     }
+    ]
+   }
+  },
+  "carriers": 267,
+  "base_run_s": 7.1,
+  "head_run_s": 1.3,
+  "new_functions": [],
+  "no_carrier": [],
+  "subject": "Help pages no longer break a line within a hyphenated word"
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "name": "cookiecutter",
+ "stratum": "tool",
+ "url": "https://github.com/cookiecutter/cookiecutter",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "c88fbe921c97c58b65f1883ba90a0ab53cc91b34",
+ "head_date": "2026-03-04T16:13:03+08:00",
+ "extras": [],
+ "group_reqs": 10,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 2.5,
+ "collected": 383,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

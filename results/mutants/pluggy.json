@@ -1,0 +1,239 @@
+{
+ "candidates": 2,
+ "reached_by_tests": 2,
+ "index_s": 0.9,
+ "index_truncated": false,
+ "functions": [
+  {
+   "function": "src/pluggy/_decorators.py::varnames",
+   "carriers": 150,
+   "carriers_passing": 150,
+   "base_calls": 392,
+   "unstable_calls": 0,
+   "original_source": "def varnames(\n    func: object, *, legacy_noself: bool = False, is_staticmethod: bool = False\n) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:  # pragma: no cover - pypy special case\n            return (), ()\n        is_bound = True\n    elif not inspect.isroutine(func):  # callable object?\n        try:\n            # Not a `callable()` check: the `__call__` attribute itself is\n            # wanted, so that its signature can be inspected below.\n            func = getattr(func, \"__call__\", func)  # noqa: B004\n        except Exception:  # pragma: no cover - pypy special case\n            return (), ()\n\n    # Track bound methods before unwrapping, since __func__ loses that info.\n    if inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)  # type: ignore[arg-type]\n    if inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n\n    try:\n        code: types.CodeType = func.__code__  # type: ignore[attr-defined]\n        defaults: tuple[object, ...] | None = func.__defaults__  # type: ignore[attr-defined]\n        qualname: str = func.__qualname__  # type: ignore[attr-defined]\n    except AttributeError:  # pragma: no cover\n        return (), ()\n\n    # Get positional argument names (positional-only + positional-or-keyword)\n    args: tuple[str, ...] = code.co_varnames[: code.co_argcount]\n\n    # Determine which args have defaults\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = args[:index], args[index:]\n    else:\n        kwargs = ()\n\n    # Strip implicit instance/class arg.\n    # Check if this looks like a method defined in a class by examining the\n    # qualname after the last \"<locals>.\" segment (if any). A remaining dot\n    # means it's a class method (e.g. \"MyClass.method\" or\n    # \"func.<locals>.MyClass.method\"), not just a nested function.\n    _tail = qualname.rsplit(\"<locals>.\", maxsplit=1)[-1]\n    _is_class_method = \".\" in _tail and not is_staticmethod\n    if args:\n        if is_bound or (_is_class_method and args[0] in _IMPLICIT_NAMES):\n            args = args[1:]\n        elif _is_class_method and legacy_noself and _tail not in _NOSELF_WARN_SUPPRESS:\n            warnings.warn(\n                f\"{qualname} is a method but its first parameter\"\n                f\" {args[0]!r} is not 'self'.\"\n                f\" Add 'self' as the first parameter or use @staticmethod.\"\n                f\" This will become an error in a future version of pluggy.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n\n    return args, kwargs",
+   "mutants": [
+    {
+     "id": 0,
+     "desc": "L318 compare NotIn->In",
+     "source": "def varnames(func: object, *, legacy_noself: bool=False, is_staticmethod: bool=False) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:\n            return ((), ())\n        is_bound = True\n    elif not inspect.isroutine(func):\n        try:\n            func = getattr(func, '__call__', func)\n        except Exception:\n            return ((), ())\n    if inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)\n    if inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n    try:\n        code: types.CodeType = func.__code__\n        defaults: tuple[object, ...] | None = func.__defaults__\n        qualname: str = func.__qualname__\n    except AttributeError:\n        return ((), ())\n    args: tuple[str, ...] = code.co_varnames[:code.co_argcount]\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = (args[:index], args[index:])\n    else:\n        kwargs = ()\n    _tail = qualname.rsplit('<locals>.', maxsplit=1)[-1]\n    _is_class_method = '.' in _tail and (not is_staticmethod)\n    if args:\n        if is_bound or (_is_class_method and args[0] in _IMPLICIT_NAMES):\n            args = args[1:]\n        elif _is_class_method and legacy_noself and (_tail in _NOSELF_WARN_SUPPRESS):\n            warnings.warn(f\"{qualname} is a method but its first parameter {args[0]!r} is not 'self'. Add 'self' as the first parameter or use @staticmethod. This will become an error in a future version of pluggy.\", DeprecationWarning, stacklevel=2)\n    return (args, kwargs)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 3,
+     "s1_compared": 392,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    },
+    {
+     "id": 1,
+     "desc": "L283 negate if",
+     "source": "def varnames(func: object, *, legacy_noself: bool=False, is_staticmethod: bool=False) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:\n            return ((), ())\n        is_bound = True\n    elif not inspect.isroutine(func):\n        try:\n            func = getattr(func, '__call__', func)\n        except Exception:\n            return ((), ())\n    if not inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)\n    if inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n    try:\n        code: types.CodeType = func.__code__\n        defaults: tuple[object, ...] | None = func.__defaults__\n        qualname: str = func.__qualname__\n    except AttributeError:\n        return ((), ())\n    args: tuple[str, ...] = code.co_varnames[:code.co_argcount]\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = (args[:index], args[index:])\n    else:\n        kwargs = ()\n    _tail = qualname.rsplit('<locals>.', maxsplit=1)[-1]\n    _is_class_method = '.' in _tail and (not is_staticmethod)\n    if args:\n        if is_bound or (_is_class_method and args[0] in _IMPLICIT_NAMES):\n            args = args[1:]\n        elif _is_class_method and legacy_noself and (_tail not in _NOSELF_WARN_SUPPRESS):\n            warnings.warn(f\"{qualname} is a method but its first parameter {args[0]!r} is not 'self'. Add 'self' as the first parameter or use @staticmethod. This will become an error in a future version of pluggy.\", DeprecationWarning, stacklevel=2)\n    return (args, kwargs)",
+     "ran": false,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 0,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    },
+    {
+     "id": 2,
+     "desc": "L286 negate if",
+     "source": "def varnames(func: object, *, legacy_noself: bool=False, is_staticmethod: bool=False) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:\n            return ((), ())\n        is_bound = True\n    elif not inspect.isroutine(func):\n        try:\n            func = getattr(func, '__call__', func)\n        except Exception:\n            return ((), ())\n    if inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)\n    if not inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n    try:\n        code: types.CodeType = func.__code__\n        defaults: tuple[object, ...] | None = func.__defaults__\n        qualname: str = func.__qualname__\n    except AttributeError:\n        return ((), ())\n    args: tuple[str, ...] = code.co_varnames[:code.co_argcount]\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = (args[:index], args[index:])\n    else:\n        kwargs = ()\n    _tail = qualname.rsplit('<locals>.', maxsplit=1)[-1]\n    _is_class_method = '.' in _tail and (not is_staticmethod)\n    if args:\n        if is_bound or (_is_class_method and args[0] in _IMPLICIT_NAMES):\n            args = args[1:]\n        elif _is_class_method and legacy_noself and (_tail not in _NOSELF_WARN_SUPPRESS):\n            warnings.warn(f\"{qualname} is a method but its first parameter {args[0]!r} is not 'self'. Add 'self' as the first parameter or use @staticmethod. This will become an error in a future version of pluggy.\", DeprecationWarning, stacklevel=2)\n    return (args, kwargs)",
+     "ran": false,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 0,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    },
+    {
+     "id": 3,
+     "desc": "L317 const 1->2",
+     "source": "def varnames(func: object, *, legacy_noself: bool=False, is_staticmethod: bool=False) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:\n            return ((), ())\n        is_bound = True\n    elif not inspect.isroutine(func):\n        try:\n            func = getattr(func, '__call__', func)\n        except Exception:\n            return ((), ())\n    if inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)\n    if inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n    try:\n        code: types.CodeType = func.__code__\n        defaults: tuple[object, ...] | None = func.__defaults__\n        qualname: str = func.__qualname__\n    except AttributeError:\n        return ((), ())\n    args: tuple[str, ...] = code.co_varnames[:code.co_argcount]\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = (args[:index], args[index:])\n    else:\n        kwargs = ()\n    _tail = qualname.rsplit('<locals>.', maxsplit=1)[-1]\n    _is_class_method = '.' in _tail and (not is_staticmethod)\n    if args:\n        if is_bound or (_is_class_method and args[0] in _IMPLICIT_NAMES):\n            args = args[2:]\n        elif _is_class_method and legacy_noself and (_tail not in _NOSELF_WARN_SUPPRESS):\n            warnings.warn(f\"{qualname} is a method but its first parameter {args[0]!r} is not 'self'. Add 'self' as the first parameter or use @staticmethod. This will become an error in a future version of pluggy.\", DeprecationWarning, stacklevel=2)\n    return (args, kwargs)",
+     "ran": false,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 0,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    },
+    {
+     "id": 4,
+     "desc": "L316 boolop And->Or",
+     "source": "def varnames(func: object, *, legacy_noself: bool=False, is_staticmethod: bool=False) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:\n            return ((), ())\n        is_bound = True\n    elif not inspect.isroutine(func):\n        try:\n            func = getattr(func, '__call__', func)\n        except Exception:\n            return ((), ())\n    if inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)\n    if inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n    try:\n        code: types.CodeType = func.__code__\n        defaults: tuple[object, ...] | None = func.__defaults__\n        qualname: str = func.__qualname__\n    except AttributeError:\n        return ((), ())\n    args: tuple[str, ...] = code.co_varnames[:code.co_argcount]\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = (args[:index], args[index:])\n    else:\n        kwargs = ()\n    _tail = qualname.rsplit('<locals>.', maxsplit=1)[-1]\n    _is_class_method = '.' in _tail and (not is_staticmethod)\n    if args:\n        if is_bound or (_is_class_method or args[0] in _IMPLICIT_NAMES):\n            args = args[1:]\n        elif _is_class_method and legacy_noself and (_tail not in _NOSELF_WARN_SUPPRESS):\n            warnings.warn(f\"{qualname} is a method but its first parameter {args[0]!r} is not 'self'. Add 'self' as the first parameter or use @staticmethod. This will become an error in a future version of pluggy.\", DeprecationWarning, stacklevel=2)\n    return (args, kwargs)",
+     "ran": true,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": true,
+     "kill_kind": "test-failure",
+     "failing_tests": 10,
+     "s1_compared": 389,
+     "s1_changed": 11,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": {
+      "test": "testing/test_helpers.py::test_varnames_hookspec_without_self",
+      "call": 0,
+      "args": {
+       "func": "<function test_varnames_hookspec_without_self.<locals>.MySpecs.my_hook at 0x?>",
+       "legacy_noself": "False",
+       "is_staticmethod": "False"
+      },
+      "base": "(('item', 'extra'), ())",
+      "head": "(('extra',), ())",
+      "new_raise": false
+     }
+    },
+    {
+     "id": 5,
+     "desc": "L315 negate if",
+     "source": "def varnames(func: object, *, legacy_noself: bool=False, is_staticmethod: bool=False) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:\n            return ((), ())\n        is_bound = True\n    elif not inspect.isroutine(func):\n        try:\n            func = getattr(func, '__call__', func)\n        except Exception:\n            return ((), ())\n    if inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)\n    if inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n    try:\n        code: types.CodeType = func.__code__\n        defaults: tuple[object, ...] | None = func.__defaults__\n        qualname: str = func.__qualname__\n    except AttributeError:\n        return ((), ())\n    args: tuple[str, ...] = code.co_varnames[:code.co_argcount]\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = (args[:index], args[index:])\n    else:\n        kwargs = ()\n    _tail = qualname.rsplit('<locals>.', maxsplit=1)[-1]\n    _is_class_method = '.' in _tail and (not is_staticmethod)\n    if not args:\n        if is_bound or (_is_class_method and args[0] in _IMPLICIT_NAMES):\n            args = args[1:]\n        elif _is_class_method and legacy_noself and (_tail not in _NOSELF_WARN_SUPPRESS):\n            warnings.warn(f\"{qualname} is a method but its first parameter {args[0]!r} is not 'self'. Add 'self' as the first parameter or use @staticmethod. This will become an error in a future version of pluggy.\", DeprecationWarning, stacklevel=2)\n    return (args, kwargs)",
+     "ran": false,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 0,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    },
+    {
+     "id": 6,
+     "desc": "L313 const 1->2",
+     "source": "def varnames(func: object, *, legacy_noself: bool=False, is_staticmethod: bool=False) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:\n            return ((), ())\n        is_bound = True\n    elif not inspect.isroutine(func):\n        try:\n            func = getattr(func, '__call__', func)\n        except Exception:\n            return ((), ())\n    if inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)\n    if inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n    try:\n        code: types.CodeType = func.__code__\n        defaults: tuple[object, ...] | None = func.__defaults__\n        qualname: str = func.__qualname__\n    except AttributeError:\n        return ((), ())\n    args: tuple[str, ...] = code.co_varnames[:code.co_argcount]\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = (args[:index], args[index:])\n    else:\n        kwargs = ()\n    _tail = qualname.rsplit('<locals>.', maxsplit=2)[-1]\n    _is_class_method = '.' in _tail and (not is_staticmethod)\n    if args:\n        if is_bound or (_is_class_method and args[0] in _IMPLICIT_NAMES):\n            args = args[1:]\n        elif _is_class_method and legacy_noself and (_tail not in _NOSELF_WARN_SUPPRESS):\n            warnings.warn(f\"{qualname} is a method but its first parameter {args[0]!r} is not 'self'. Add 'self' as the first parameter or use @staticmethod. This will become an error in a future version of pluggy.\", DeprecationWarning, stacklevel=2)\n    return (args, kwargs)",
+     "ran": true,
+     "truncated": false,
+     "rc": 0,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 392,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    },
+    {
+     "id": 7,
+     "desc": "L313 const 1->2",
+     "source": "def varnames(func: object, *, legacy_noself: bool=False, is_staticmethod: bool=False) -> tuple[tuple[str, ...], tuple[str, ...]]:\n    \"\"\"Return tuple of positional and keyword parameter names for a callable.\n\n    In case of a class, its ``__init__`` method is considered.\n    For bound methods, the already-bound first parameter is not included.\n    For unbound methods with a dotted ``__qualname__``, the first parameter is\n    stripped only if its name is a known implicit name (``self``, ``cls``).\n    Keyword-only parameters are not included.\n\n    :param legacy_noself:\n        If ``True``, support hookspec classes whose methods omit ``self``.\n        When the function looks like a class method but has no implicit first\n        parameter, a :class:`DeprecationWarning` is emitted.\n    :param is_staticmethod:\n        If ``True``, ``func`` was obtained from a :class:`staticmethod`, so its\n        first parameter is never implicit, whatever its name.\n    \"\"\"\n    is_bound = False\n    if inspect.isclass(func):\n        try:\n            func = func.__init__\n        except AttributeError:\n            return ((), ())\n        is_bound = True\n    elif not inspect.isroutine(func):\n        try:\n            func = getattr(func, '__call__', func)\n        except Exception:\n            return ((), ())\n    if inspect.ismethod(func):\n        is_bound = True\n    func = inspect.unwrap(func)\n    if inspect.ismethod(func):\n        is_bound = True\n        func = func.__func__\n    try:\n        code: types.CodeType = func.__code__\n        defaults: tuple[object, ...] | None = func.__defaults__\n        qualname: str = func.__qualname__\n    except AttributeError:\n        return ((), ())\n    args: tuple[str, ...] = code.co_varnames[:code.co_argcount]\n    kwargs: tuple[str, ...]\n    if defaults:\n        index = -len(defaults)\n        args, kwargs = (args[:index], args[index:])\n    else:\n        kwargs = ()\n    _tail = qualname.rsplit('<locals>.', maxsplit=1)[-2]\n    _is_class_method = '.' in _tail and (not is_staticmethod)\n    if args:\n        if is_bound or (_is_class_method and args[0] in _IMPLICIT_NAMES):\n            args = args[1:]\n        elif _is_class_method and legacy_noself and (_tail not in _NOSELF_WARN_SUPPRESS):\n            warnings.warn(f\"{qualname} is a method but its first parameter {args[0]!r} is not 'self'. Add 'self' as the first parameter or use @staticmethod. This will become an error in a future version of pluggy.\", DeprecationWarning, stacklevel=2)\n    return (args, kwargs)",
+     "ran": false,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 0,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    }
+   ]
+  },
+  {
+   "function": "src/pluggy/_execution.py::run_old_style_hookwrapper",
+   "carriers": 150,
+   "carriers_passing": 150,
+   "base_calls": 471,
+   "unstable_calls": 5,
+   "original_source": "def run_old_style_hookwrapper(\n    hook_impl: HookImpl,\n    hook_name: str,\n    args: Sequence[object],\n    kwargs: Mapping[str, object] | None,\n) -> Teardown:\n    \"\"\"\n    backward compatibility wrapper to run a old style hookwrapper as a wrapper\n    \"\"\"\n    if kwargs is None:\n        res = hook_impl.function(*args)\n    else:\n        res = hook_impl.function(*args, **kwargs)\n    if TYPE_CHECKING:\n        teardown = cast(Teardown, res)\n    else:\n        teardown = res\n    try:\n        next(teardown)\n    except StopIteration:\n        _raise_wrapfail(teardown, \"did not yield\")\n    try:\n        res = yield\n        result = Result(res, None)\n    except BaseException as exc:\n        result = Result(None, exc)\n    try:\n        teardown.send(result)\n    except StopIteration:\n        pass\n    except BaseException as e:\n        _warn_teardown_exception(hook_name, hook_impl, e)\n        raise\n    else:\n        _raise_wrapfail(teardown, \"has second yield\")\n    finally:\n        teardown.close()\n    return result.get_result()",
+   "mutants": [
+    {
+     "id": 0,
+     "desc": "L40 negate if",
+     "source": "def run_old_style_hookwrapper(hook_impl: HookImpl, hook_name: str, args: Sequence[object], kwargs: Mapping[str, object] | None) -> Teardown:\n    \"\"\"\n    backward compatibility wrapper to run a old style hookwrapper as a wrapper\n    \"\"\"\n    if kwargs is None:\n        res = hook_impl.function(*args)\n    else:\n        res = hook_impl.function(*args, **kwargs)\n    if not TYPE_CHECKING:\n        teardown = cast(Teardown, res)\n    else:\n        teardown = res\n    try:\n        next(teardown)\n    except StopIteration:\n        _raise_wrapfail(teardown, 'did not yield')\n    try:\n        res = (yield)\n        result = Result(res, None)\n    except BaseException as exc:\n        result = Result(None, exc)\n    try:\n        teardown.send(result)\n    except StopIteration:\n        pass\n    except BaseException as e:\n        _warn_teardown_exception(hook_name, hook_impl, e)\n        raise\n    else:\n        _raise_wrapfail(teardown, 'has second yield')\n    finally:\n        teardown.close()\n    return result.get_result()",
+     "ran": true,
+     "truncated": false,
+     "rc": 0,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 466,
+     "s1_changed": 0,
+     "s1_new_raise": 0,
+     "s1_drift": 0,
+     "witness": null
+    },
+    {
+     "id": 1,
+     "desc": "L36 compare Is->IsNot",
+     "source": "def run_old_style_hookwrapper(hook_impl: HookImpl, hook_name: str, args: Sequence[object], kwargs: Mapping[str, object] | None) -> Teardown:\n    \"\"\"\n    backward compatibility wrapper to run a old style hookwrapper as a wrapper\n    \"\"\"\n    if kwargs is not None:\n        res = hook_impl.function(*args)\n    else:\n        res = hook_impl.function(*args, **kwargs)\n    if TYPE_CHECKING:\n        teardown = cast(Teardown, res)\n    else:\n        teardown = res\n    try:\n        next(teardown)\n    except StopIteration:\n        _raise_wrapfail(teardown, 'did not yield')\n    try:\n        res = (yield)\n        result = Result(res, None)\n    except BaseException as exc:\n        result = Result(None, exc)\n    try:\n        teardown.send(result)\n    except StopIteration:\n        pass\n    except BaseException as e:\n        _warn_teardown_exception(hook_name, hook_impl, e)\n        raise\n    else:\n        _raise_wrapfail(teardown, 'has second yield')\n    finally:\n        teardown.close()\n    return result.get_result()",
+     "ran": false,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 1,
+     "s1_changed": 1,
+     "s1_new_raise": 1,
+     "s1_drift": 2,
+     "witness": {
+      "test": "testing/test_details.py::test_dist_facade_identity_equality_and_hash",
+      "call": 0,
+      "args": {
+       "hook_impl": "<HookImpl plugin_name='benchmark', plugin=<module 'pytest_benchmark.plugin' from '/var/lib/evcbox/work/repos/pluggy/.evc-venv/lib/python3.13/site-packages/pytest_benchmark/plugin.py'>>",
+       "hook_name": "'pytest_runtest_makereport'",
+       "args": "[<Function test_dist_facade_identity_equality_and_hash>, <CallInfo when='setup' result: None>]",
+       "kwargs": "None"
+      },
+      "base": "gen-done yields=['None']",
+      "head": "raises TypeError: pytest_benchmark.plugin.pytest_runtest_makereport() argument after ** must be a mapping, not NoneType",
+      "new_raise": true
+     }
+    },
+    {
+     "id": 2,
+     "desc": "L36 negate if",
+     "source": "def run_old_style_hookwrapper(hook_impl: HookImpl, hook_name: str, args: Sequence[object], kwargs: Mapping[str, object] | None) -> Teardown:\n    \"\"\"\n    backward compatibility wrapper to run a old style hookwrapper as a wrapper\n    \"\"\"\n    if not kwargs is None:\n        res = hook_impl.function(*args)\n    else:\n        res = hook_impl.function(*args, **kwargs)\n    if TYPE_CHECKING:\n        teardown = cast(Teardown, res)\n    else:\n        teardown = res\n    try:\n        next(teardown)\n    except StopIteration:\n        _raise_wrapfail(teardown, 'did not yield')\n    try:\n        res = (yield)\n        result = Result(res, None)\n    except BaseException as exc:\n        result = Result(None, exc)\n    try:\n        teardown.send(result)\n    except StopIteration:\n        pass\n    except BaseException as e:\n        _warn_teardown_exception(hook_name, hook_impl, e)\n        raise\n    else:\n        _raise_wrapfail(teardown, 'has second yield')\n    finally:\n        teardown.close()\n    return result.get_result()",
+     "ran": false,
+     "truncated": false,
+     "rc": 1,
+     "killed_by_tests": false,
+     "kill_kind": null,
+     "failing_tests": 0,
+     "s1_compared": 1,
+     "s1_changed": 1,
+     "s1_new_raise": 1,
+     "s1_drift": 2,
+     "witness": {
+      "test": "testing/test_details.py::test_dist_facade_identity_equality_and_hash",
+      "call": 0,
+      "args": {
+       "hook_impl": "<HookImpl plugin_name='benchmark', plugin=<module 'pytest_benchmark.plugin' from '/var/lib/evcbox/work/repos/pluggy/.evc-venv/lib/python3.13/site-packages/pytest_benchmark/plugin.py'>>",
+       "hook_name": "'pytest_runtest_makereport'",
+       "args": "[<Function test_dist_facade_identity_equality_and_hash>, <CallInfo when='setup' result: None>]",
+       "kwargs": "None"
+      },
+      "base": "gen-done yields=['None']",
+      "head": "raises TypeError: pytest_benchmark.plugin.pytest_runtest_makereport() argument after ** must be a mapping, not NoneType",
+      "new_raise": true
+     }
+    }
+   ]
+  }
+ ]
+}

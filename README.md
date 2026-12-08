@@ -15,9 +15,11 @@ unverified src/cart/report.py:14  export_csv: 변경 전 테스트가 이 함수
 
 규칙은 하나다. **변경 전 테스트가 기준이다.** 변경과 함께 고친 테스트는 증거로 세지 않는다.
 
+![VS Code에서 본 evc](docs/img/vscode-inline.png)
+
 ## 상태
 
-최소 PoC다. 자동 테스트와 실제 저장소 커밋 재생으로 확인했고, 실제 Claude Code 세션과 실제 편집기 화면에서는 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
+최소 PoC다. 자동 테스트, 실제 저장소의 커밋 재생, 실제 VS Code 서버 화면으로 확인했다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서는 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
 
 ## 빨리 써 보기
 
@@ -36,7 +38,13 @@ cd /tmp/demo-cart && python3 -m venv .venv && .venv/bin/pip install -q pytest &&
 자기 프로젝트에 붙이려면 그 저장소에서:
 
 ```bash
-evc init --claude --vscode
+evc init --claude
+```
+
+편집기에는 확장을 설치한다.
+
+```bash
+python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.3.0.vsix
 ```
 
 ## 구성
@@ -44,12 +52,13 @@ evc init --claude --vscode
 | 경로 | 내용 |
 | --- | --- |
 | `evc/` | MVP. 검사 엔진 하나와 표면 넷: `evc check`, Claude Code hook, `evc watch`(VS Code problem matcher), `evc lsp` |
+| `vscode/` | VS Code 확장. 밑줄, 함수 위 증거 한 줄, 줄 표시, 상태 표시줄, 빠른 수정 |
 | `tests/` | `evc/`의 end-to-end 테스트 |
 | `fixtures/` | 직접 만든 연습용 저장소 |
 | `evc0/` | 0단계 측정 장치. 실제 저장소 20개에서 가설을 잰 스파이크 |
 | `results/` | 측정 결과 원본 |
 | `microvm/` | 남의 코드를 격리 실행하는 microVM 이미지 빌드, 네트워크 스크립트 |
-| `docs/` | 구현 계획서 v1(증거 컴파일러)과 v2(인라인 MVP) |
+| `docs/` | 동작 명세(`SPEC.md`), 구현 계획서 v1(증거 컴파일러)과 v2(인라인 MVP) |
 | [GUIDE.md](GUIDE.md) | 사용법, 2주 평가 방법, microVM 학습 안내 |
 
 ## 요구 사항
@@ -62,4 +71,8 @@ evc init --claude --vscode
 
 ```bash
 python -m pytest tests -q
+```
+
+```bash
+node --test vscode/test/extension.test.js
 ```

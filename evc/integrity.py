@@ -8,32 +8,34 @@ faith: intended behaviour changes edit tests too. That is why the gate is
 from __future__ import annotations
 
 import ast
+from dataclasses import dataclass
 
 from .model import Diag
 
 SKIP_MARKS = {"skip", "skipif", "xfail"}
+ALL = "<all>"
 
 
-def _tests(src):
-    """{qualname: (node, number of assertions, has skip marker)} for test functions."""
-    try:
-        tree = ast.parse(src)
-    except SyntaxError:
-        return None
-    out = {}
-
-    def walk(body, prefix):
-        for node in body:
-            if isinstance(node, ast.ClassDef):
-                walk(node.body, prefix + node.name + ".")
-            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
-                out[prefix + node.name] = (node, _assertions(node), _skipped(node))
-
-    walk(tree.body, "")
-    return out
+@dataclass
+class TestInfo:
+    node: ast.AST
+    asserts: int
+    skipped: bool        # by its own marker, its class's marker, or a module-level pytestmark
+    hollow: bool         # the body returns or passes before doing anything
 
 
-def _assertions(fn):
+def _marks_skip(expr) -> bool:
+    for node in ast.walk(expr):
+        if isinstance(node, ast.Attribute) and node.attr in SKIP_MARKS:
+            return True
+    return False
+
+
+def _decorated_skip(node) -> bool:
+    return any(_marks_skip(d) for d in getattr(node, "decorator_list", []))
+
+
+def _assertions(fn) -> int:
     n = 0
     for node in ast.walk(fn):
         if isinstance(node, ast.Assert):
@@ -46,52 +48,91 @@ def _assertions(fn):
     return n
 
 
-def _skipped(fn):
-    for dec in fn.decorator_list:
-        target = dec.func if isinstance(dec, ast.Call) else dec
-        if isinstance(target, ast.Attribute) and target.attr in SKIP_MARKS:
-            return True
+def _body(fn):
+    body = fn.body
+    if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant) \
+            and isinstance(body[0].value.value, str):
+        body = body[1:]
+    return body
+
+
+def _hollow(fn) -> bool:
+    body = _body(fn)
+    return not body or isinstance(body[0], (ast.Return, ast.Pass))
+
+
+def _calls_skip(fn) -> bool:
     for node in ast.walk(fn):
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in {"skip", "xfail"}:
             return True
     return False
 
 
-def check_test_file(path: str, base_src: str | None, head_src: str | None) -> list[Diag]:
-    """Compare one test file before and after. base_src None = new file, head_src None = deleted file."""
-    if base_src is None:
-        return []
-    base = _tests(base_src)
-    if base is None:
-        return []
-    if head_src is None:
-        if not base:
-            return []
-        return [Diag("integrity", path, 1, f"테스트 파일이 삭제됐다 (테스트 {len(base)}개)", symbol="<file>")]
-    head = _tests(head_src)
-    if head is None:
-        return []                      # syntax errors are reported separately
-    out = []
-    for name, (bnode, bassert, bskip) in base.items():
-        if name not in head:
-            out.append(Diag("integrity", path, min(bnode.lineno, head_src.count("\n") + 1),
-                            f"테스트 {name} 이(가) 삭제됐다", symbol=name))
-            continue
-        hnode, hassert, hskip = head[name]
-        if hassert < bassert:
-            out.append(Diag("integrity", path, hnode.lineno,
-                            f"테스트 {name} 의 검증이 줄었다 (assert {bassert}개 → {hassert}개)", symbol=name))
-        if hskip and not bskip:
-            out.append(Diag("integrity", path, hnode.lineno,
-                            f"테스트 {name} 에 skip/xfail 이 추가됐다", symbol=name + "#skip"))
+def tests_in(src) -> dict | None:
+    """{qualname: TestInfo} for the test functions of a file, or None if it does not parse."""
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return None
+    module_skip = any(
+        isinstance(n, ast.Assign) and any(getattr(t, "id", "") == "pytestmark" for t in n.targets) and _marks_skip(n.value)
+        for n in tree.body)
+    out = {}
+
+    def walk(body, prefix, skipped):
+        for node in body:
+            if isinstance(node, ast.ClassDef):
+                walk(node.body, prefix + node.name + ".", skipped or _decorated_skip(node))
+            elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith("test"):
+                out[prefix + node.name] = TestInfo(node, _assertions(node),
+                                                   skipped or _decorated_skip(node) or _calls_skip(node), _hollow(node))
+
+    walk(tree.body, "", module_skip)
     return out
 
 
-ALL = "<all>"
+def check_test_file(path: str, base_src: str | None, head_src: str | None, moved_to=()) -> list[Diag]:
+    """Compare one test file before and after.
+
+    base_src None = new file, head_src None = deleted file. `moved_to` holds the test names found in
+    test files this change adds: a deleted file whose tests all reappear there was renamed, not removed.
+    """
+    if base_src is None:
+        return []
+    base = tests_in(base_src)
+    if base is None:
+        return []
+    if head_src is None:
+        gone = [name for name in base if name not in moved_to]
+        if not gone:
+            return []
+        return [Diag("integrity", path, 1, f"테스트 파일이 삭제됐다 (사라진 테스트 {len(gone)}개)", symbol="<file>",
+                     detail=gone[:8])]
+    head = tests_in(head_src)
+    if head is None:
+        return []                      # syntax errors are reported separately
+    out, last = [], head_src.count("\n") + 1
+    for name, b in base.items():
+        if name not in head:
+            if name not in moved_to:
+                out.append(Diag("integrity", path, min(b.node.lineno, last), f"테스트 {name} 이(가) 삭제됐다",
+                                symbol=name))
+            continue
+        h = head[name]
+        if h.asserts < b.asserts:
+            out.append(Diag("integrity", path, h.node.lineno,
+                            f"테스트 {name} 의 검증이 줄었다 (assert {b.asserts}개 → {h.asserts}개)", symbol=name))
+        if h.skipped and not b.skipped:
+            out.append(Diag("integrity", path, h.node.lineno, f"테스트 {name} 이(가) skip/xfail 처리됐다",
+                            symbol=name + "#skip"))
+        if h.hollow and not b.hollow:
+            out.append(Diag("integrity", path, h.node.lineno,
+                            f"테스트 {name} 이(가) 아무것도 하지 않고 끝나도록 바뀌었다", symbol=name + "#hollow"))
+    return out
 
 
 def _shared_code(src):
-    """The file with its test functions blanked out: imports, constants, fixtures, helpers."""
+    """The file with its test functions taken out: imports, constants, fixtures, helpers."""
     tree = ast.parse(src)
 
     def strip(body):
@@ -115,10 +156,10 @@ def edited_tests(base_src: str | None, head_src: str | None) -> set[str]:
     alone. If the change rewrote the test, or the imports and fixtures the test
     stands on, the failure may be the intended new behaviour: a human decides.
     """
-    base = _tests(base_src or "") or {}
+    base = tests_in(base_src or "") or {}
     if head_src is None:
         return {ALL}
-    head = _tests(head_src)
+    head = tests_in(head_src)
     if head is None:
         return {ALL}
     out = set()
@@ -127,7 +168,7 @@ def edited_tests(base_src: str | None, head_src: str | None) -> set[str]:
             out.add(ALL)
     except SyntaxError:
         out.add(ALL)
-    for name, (bnode, _, _) in base.items():
-        if name not in head or ast.dump(bnode) != ast.dump(head[name][0]):
+    for name, b in base.items():
+        if name not in head or ast.dump(b.node) != ast.dump(head[name].node):
             out.add(name)
     return out

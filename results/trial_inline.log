@@ -1,18 +1,9 @@
-click 34e513b4 [13.47, 6.27] clean | Drop `Sentinel.__copy__` and `__deepcopy__`, test 
-click 88477208 [9.99, 1.93] {'unverified': 2} | Use `t.Self` and `catch_warnings()` filter argumen
-click a2b9b2f2 [16.78, 7.29] {'unverified': 2} | Drop support for Python 3.10
-click 7996a89c [11.45, 3.31] {'regress': 1, 'pinned': 1, 'integrity': 2, 'unverified': 2} | Help pages no longer break a line within a hyphena
-click 90a2973f [9.95, 1.78] clean | Add `context_settings` parameter to `CliRunner.inv
-click df7fe0b9 [9.62, 2.17] {'unverified': 2} | Remove issue and PR references outside the changel
-flask bfc8f983 [3.96, 1.18] clean | add `versionchanged` for ctx signature change
-flask f2ef7a55 [7.71, 3.79] {'regress': 1, 'integrity': 1, 'changed': 1} | werkzeug 3.2 compat
-flask 7689f984 [7.53, 3.11] {'integrity': 1, 'unverified': 1} | drop support for Python 3.10
-flask 89992954 [5.71, 3.27] {'unverified': 1} | add app.query route decorator
-flask 7203feab [6.86, 3.04] clean | Fix IPv6 server name parsing
-more-itertools 4348a0ec [13.8, 1.88] {'integrity': 1, 'unverified': 1} | Issue 1374: Support slicing for more types, take 2
-more-itertools a59ba81b [25.6, 12.4] {'pinned': 1, 'integrity': 1, 'changed': 1} | Revert "Issue 1374: Support slicing for more types
-more-itertools 9b2f5843 [13.07, 1.66] clean | Issue 1374: Support slicing for more types
-more-itertools 50c9b147 [25.54, 14.02] {'pinned': 1, 'integrity': 5, 'changed': 1} | fix: limit random_product changes to negative repe
-more-itertools 78079025 [26.16, 12.64] {'unverified': 1} | Validate platform range before random_product cons
-packaging 17517100 [46.13, 1.92] clean | fix: recognize iPadOS in platform_tags() (#1610)
-packaging 1eb66ee0 [46.68, 2.48] {'changed': 1} | Reject backslashes in marker values (#1403)
+pluggy ae49d274 [2.61, 1.23] clean | Detect a staticmethod hookspec on an instance name
+pluggy 773d8282 [2.15, 1.23] {'changed': 1} | Keep a staticmethod's first parameter when it is n
+click 34e513b4 [13.56, 7.39] clean | Drop `Sentinel.__copy__` and `__deepcopy__`, test 
+click 88477208 [9.17, 1.55] {'unverified': 2} | Use `t.Self` and `catch_warnings()` filter argumen
+click a2b9b2f2 [20.31, 8.4] clean | Drop support for Python 3.10
+click 7996a89c [14.56, 7.05] {'pinned': 1, 'integrity': 2, 'unverified': 2, 'changed': 1} | Help pages no longer break a line within a hyphena
+click 90a2973f [14.97, 4.74] clean | Add `context_settings` parameter to `CliRunner.inv
+click df7fe0b9 [16.11, 8.37] clean | Remove issue and PR references outside the changel
+flask bfc8f983 [4.1, 0.96] clean | add `versionchanged` for ctx signature change

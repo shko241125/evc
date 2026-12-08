@@ -1,0 +1,33 @@
+{
+ "name": "mitmproxy",
+ "stratum": "service",
+ "url": "https://github.com/mitmproxy/mitmproxy",
+ "steps": [
+  {
+   "step": "install -e .",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "groups",
+   "rc": 0,
+   "tail": ""
+  },
+  {
+   "step": "pytest+coverage",
+   "rc": 0,
+   "tail": ""
+  }
+ ],
+ "ok": true,
+ "head": "ea511942c7c154cc50ea567546bc503ecac8684c",
+ "head_date": "2026-12-08T01:28:17+00:00",
+ "extras": [],
+ "group_reqs": 19,
+ "req_files": [],
+ "install_ok": true,
+ "setup_s": 5.4,
+ "collected": 2056,
+ "collect_rc": 0,
+ "collect_tail": ""
+}

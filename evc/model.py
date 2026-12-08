@@ -28,6 +28,7 @@ class Diag:
     message: str
     symbol: str = ""                       # function or test the finding is about
     detail: list = field(default_factory=list)
+    related: list = field(default_factory=list)   # [{file, line, message}] places worth jumping to
 
     @property
     def severity(self):
@@ -42,8 +43,13 @@ class Diag:
         """Stable across runs for the same finding, so it can be acknowledged and counted."""
         return hashlib.sha1(f"{self.kind}|{self.file}|{self.symbol}".encode()).hexdigest()[:8]
 
+    @property
+    def fingerprint(self):
+        """What exactly was found. An acknowledgement covers this content, not just this place."""
+        return hashlib.sha1((self.message + "|" + "|".join(map(str, self.detail))).encode()).hexdigest()[:12]
+
     def to_json(self):
-        return dict(asdict(self), severity=self.severity, gate=self.gate, id=self.id)
+        return dict(asdict(self), severity=self.severity, gate=self.gate, id=self.id, fingerprint=self.fingerprint)
 
 
 def sort_key(d: Diag):

@@ -1,11 +1,14 @@
 """The base-version oracle: run the pre-change tests against HEAD and against the working copy, compare.
 
-Nothing here touches the user's working tree. Both versions are materialised
-under .evc/cache/<HEAD>/:
-    base/   `git archive HEAD`
-    head/   base (hard links) + the uncommitted changes to NON-test files
-So the "head" run uses the tests exactly as they were before the change. A
-change cannot make itself look good by editing its own tests.
+Nothing here touches the user's working tree. Under .evc/cache/<HEAD>/ there are
+    base/       `git archive HEAD`. Never executed in, so it stays what HEAD is.
+    base-run/   a copy of base/ in which the pre-change tests run against HEAD's code
+    head/       a copy of base/ with the uncommitted source changes laid over it
+The copies are real copies, not hard links: tests write files, and a shared inode would let a
+test run in one copy rewrite the other.
+
+The "head" run uses the tests exactly as they were before the change. A change cannot make
+itself look good by editing its own tests.
 """
 from __future__ import annotations
 
@@ -19,10 +22,19 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from .gitio import git, is_test_path
-
 PLUGIN_DIR = Path(__file__).resolve().parent / "plugin"
-MAX_CARRIERS = 300
+MAX_CARRIERS = 2000         # above this many selected tests, run the whole suite instead
+CACHE_VERSION = 3
+_children: set = set()      # process groups of test runs in flight
+
+
+def kill_children():
+    """Called when the check itself is cancelled (an editor superseding it, Ctrl-C)."""
+    for pid in list(_children):
+        try:
+            os.killpg(pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
 
 
 def python_for(root: Path) -> str:
@@ -74,27 +86,27 @@ def snapshot_base(root: Path, sha: str) -> Path:
         subprocess.run(["tar", "-x", "-C", str(tmp)], stdin=ar.stdout, check=True)
         ar.wait()
         tmp.rename(d)
-        _prune(root, keep=sha[:12])
+        for old in (root / ".evc" / "cache").iterdir():       # a new HEAD: earlier snapshots are of no use
+            if old.is_dir() and old.name != sha[:12]:
+                shutil.rmtree(old, ignore_errors=True)
     return d
 
 
-def _prune(root: Path, keep: str):
-    for old in (root / ".evc" / "cache").iterdir():
-        if old.is_dir() and old.name != keep:
-            shutil.rmtree(old, ignore_errors=True)
+def _fresh_copy(src: Path, dst: Path) -> Path:
+    shutil.rmtree(dst, ignore_errors=True)
+    shutil.copytree(src, dst, symlinks=True)
+    return dst
 
 
-def snapshot_head(root: Path, sha: str, changes) -> Path:
-    base = snapshot_base(root, sha)
-    d = cache_dir(root, sha) / "head"
-    shutil.rmtree(d, ignore_errors=True)
-    shutil.copytree(base, d, copy_function=os.link, symlinks=True)
+def snapshot_head(root: Path, sha: str, changes, withhold) -> Path:
+    """HEAD plus the uncommitted changes, except the paths in `withhold` (the test side of the change)."""
+    d = _fresh_copy(snapshot_base(root, sha), cache_dir(root, sha) / "head")
     for status, path in changes:
-        if is_test_path(path):
-            continue                       # tests stay as they were at HEAD; new tests are not carriers
+        if path in withhold:
+            continue
         dst, src = d / path, root / path
         if dst.exists() or dst.is_symlink():
-            dst.unlink()                   # break the hard link before writing, or base would change too
+            dst.unlink()
         if status != "D" and src.is_file():
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
@@ -111,17 +123,19 @@ def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: floa
     env = dict(os.environ)
     paths = [str(PLUGIN_DIR)] + [str(snap / c) for c in ("src", ".") if (snap / c).is_dir()]
     env.update(PYTHONPATH=os.pathsep.join(paths), PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0",
-               EVC_TRACE_TARGETS=str(tfile), EVC_TRACE_OUT=str(ofile))
-    args = list(tests)
-    if len(args) > 40:
-        af = work / f"{tag}.args"
-        af.write_text("\n".join(args))
-        args = [f"@{af}"]
+               EVC_TRACE_TARGETS=str(tfile), EVC_TRACE_OUT=str(ofile),
+               EVC_TRACE_ROOTS=os.pathsep.join(sorted({str(snap), str(snap.resolve())})))
+    # --rootdir pins what test ids are relative to. Without it pytest derives the root from its
+    # arguments, a full run says "tests/test_a.py::t", a run of selected tests says "test_a.py::t",
+    # and the two recordings cannot be matched.
+    # --continue-on-collection-errors: one test file that fails to import must not hide all others.
+    cmd = [py, "-m", "pytest", "-q", f"--rootdir={snap}", "--continue-on-collection-errors",
+           "-p", "evc_trace", *flags, *tests]
     t0 = time.time()
-    p = subprocess.Popen([py, "-m", "pytest", "-q", "-p", "evc_trace", *flags, *args], cwd=snap, env=env,
-                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace",
-                         start_new_session=True)
-    truncated = False
+    p = subprocess.Popen(cmd, cwd=snap, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         text=True, errors="replace", start_new_session=True)
+    _children.add(p.pid)
+    truncated, out = False, ""
     try:
         out, _ = p.communicate(timeout=max(2.0, budget))
     except subprocess.TimeoutExpired:
@@ -133,7 +147,8 @@ def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: floa
                 break
             except (subprocess.TimeoutExpired, ProcessLookupError):
                 out = ""
-    calls, outcomes, lines, collect_errors = defaultdict(list), {}, {}, []
+    _children.discard(p.pid)
+    calls, outcomes, lines, collect_errors, wide = defaultdict(list), {}, {}, [], False
     if ofile.exists():
         for line in ofile.read_text().splitlines():
             r = json.loads(line)
@@ -145,11 +160,19 @@ def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: floa
                 if r["outcome"] != "passed" or r["t"] not in outcomes:
                     outcomes[r["t"]] = r["outcome"]
             else:
+                # A call made at import time, or while a module/session fixture is set up, serves
+                # tests we cannot name: selecting tests by "who called it" is then not safe.
+                if "::" not in r["t"] or r.get("shared"):
+                    wide = True
                 calls[f"{r['t']}\t{r['f']}"].append(r)
     for v in calls.values():
         v.sort(key=lambda r: r["i"])
-    return dict(calls=dict(calls), outcomes=outcomes, lines=lines, collect_errors=collect_errors,
-                rc=p.returncode, s=round(time.time() - t0, 2), truncated=truncated, tail=(out or "")[-400:])
+    # pytest exit codes: 0 all passed, 1 some failed, 5 nothing collected. 2, 3, 4 (interrupted,
+    # internal error, usage error) or no report at all mean the run did not do its job.
+    aborted = (not truncated) and (p.returncode not in (0, 1, 5) or (not outcomes and p.returncode != 5))
+    return dict(calls=dict(calls), outcomes=outcomes, lines=lines, collect_errors=collect_errors, wide=wide,
+                rc=p.returncode, aborted=aborted, s=round(time.time() - t0, 2), truncated=truncated,
+                tail=(out or "")[-600:])
 
 
 def _out(r):
@@ -165,11 +188,11 @@ def fmt(r):
     return f"{k} yields={list(r.get('y', []))[:8]}"
 
 
-def unstable_calls(b1, b2):
+def unstable_calls(c1, c2):
     """Calls recorded differently by two runs of the same base: useless as evidence, so masked."""
     bad = set()
-    for ck in set(b1["calls"]) | set(b2["calls"]):
-        x, y = b1["calls"].get(ck, []), b2["calls"].get(ck, [])
+    for ck in set(c1) | set(c2):
+        x, y = c1.get(ck, []), c2.get(ck, [])
         for i in range(max(len(x), len(y))):
             if i >= len(x) or i >= len(y) or x[i]["a"] != y[i]["a"] or _out(x[i]) != _out(y[i]):
                 bad.add(f"{ck}\t{i}")
@@ -206,26 +229,42 @@ def compare(base_calls, head_calls, unstable):
 
 
 def base_evidence(root: Path, sha: str, py: str, flags, targets, budget: float):
-    """Traced base runs, cached per (HEAD, target set): the expensive half happens once per edit session."""
-    key = hashlib.sha1(json.dumps(sorted(targets)).encode()).hexdigest()[:12]
+    """Traced runs of the pre-change tests on HEAD's code, cached.
+
+    The cache key is (HEAD, changed functions, interpreter). A cached result is not reused if it
+    was cut off by a smaller budget than the one asked for now, and a run in which no test
+    reported anything (a broken environment) is never cached.
+    """
+    key = hashlib.sha1(json.dumps([CACHE_VERSION, sorted(targets), os.path.realpath(py)]).encode()).hexdigest()[:12]
     cfile = cache_dir(root, sha) / f"base-{key}.json"
     if cfile.exists():
-        return json.loads(cfile.read_text()), True
-    base = snapshot_base(root, sha)
-    b1 = run_trace(base, py, flags, targets, [], "b1", budget)
-    hit = sorted({ck.split("\t")[0] for ck in b1["calls"] if "::" in ck.split("\t")[0]})[:MAX_CARRIERS]
+        ev = json.loads(cfile.read_text())
+        if not (ev["truncated"] and budget > ev.get("budget", 0)):
+            return ev, True
+    run = _fresh_copy(snapshot_base(root, sha), cache_dir(root, sha) / "base-run")
+    b1 = run_trace(run, py, flags, targets, [], "b1", budget)
+    hit = sorted({ck.split("\t")[0] for ck in b1["calls"] if "::" in ck.split("\t")[0]})
+    wide = b1["wide"] or len(hit) > MAX_CARRIERS
     hitset = set(hit)
     calls = {ck: v for ck, v in b1["calls"].items() if ck.split("\t")[0] in hitset}
-    unstable, stable_pass = [], dict(b1["outcomes"])
-    if hit:
-        b2 = run_trace(base, py, flags, targets, hit, "b2", budget)
-        calls2 = {ck: v for ck, v in b2["calls"].items() if ck.split("\t")[0] in hitset}
-        unstable = sorted(unstable_calls(dict(calls=calls), dict(calls=calls2)))
-        for t in hit:                                   # a test that flips between runs proves nothing
-            if b2["outcomes"].get(t, "passed") != b1["outcomes"].get(t):
-                stable_pass[t] = "flaky"
-    ev = dict(calls=calls, outcomes=stable_pass, hit=hit, unstable=unstable, truncated=b1["truncated"],
-              collect_errors=b1["collect_errors"], s=b1["s"], tail=b1["tail"] if not b1["outcomes"] else "")
-    if not b1["truncated"]:
+    unstable, outcomes, truncated, notes = [], dict(b1["outcomes"]), b1["truncated"], []
+    if hit and not wide:
+        run = _fresh_copy(snapshot_base(root, sha), run)     # the first run may have written files
+        b2 = run_trace(run, py, flags, targets, hit, "b2", budget)
+        truncated = truncated or b2["truncated"]
+        if b2["aborted"]:
+            notes.append("기준 버전의 두 번째 실행이 중단됐다. 실행마다 달라지는 호출을 가려내지 못했다")
+        else:
+            calls2 = {ck: v for ck, v in b2["calls"].items() if ck.split("\t")[0] in b2["outcomes"]}
+            seen = {ck: v for ck, v in calls.items() if ck.split("\t")[0] in b2["outcomes"]}
+            unstable = sorted(unstable_calls(seen, calls2))
+            for t in hit:                                   # a test that flips between runs proves nothing
+                if t in b2["outcomes"] and b2["outcomes"][t] != outcomes.get(t):
+                    outcomes[t] = "flaky"
+    shutil.rmtree(run, ignore_errors=True)
+    ev = dict(calls=calls, outcomes=outcomes, hit=hit, wide=wide, unstable=unstable, truncated=truncated,
+              budget=budget, collect_errors=b1["collect_errors"], s=b1["s"], notes=notes,
+              tail=b1["tail"] if not b1["outcomes"] else "")
+    if outcomes:
         cfile.write_text(json.dumps(ev))
     return ev, False

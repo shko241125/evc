@@ -1,118 +1,152 @@
-"""Map changed lines to functions and to the statements whose execution proves the change ran."""
+"""What changed in a Python file, decided by comparing syntax trees, not diff lines.
+
+For one file, before and after:
+  changed functions   same qualified name, different body or signature
+  new functions       not present before
+  removed functions   present before, gone now
+  wide                something outside function bodies changed (imports, constants, class
+                      attributes, decorators), or a function was removed. Such a change can
+                      affect any test, so the caller must not limit itself to selected tests.
+
+Comments, blank lines and docstrings change nothing. Diff hunks are used for one thing only:
+picking the changed lines inside a changed function ("probes"), so that a later run can say
+whether those very lines executed.
+"""
 from __future__ import annotations
 
 import ast
+import copy
 from dataclasses import dataclass, field
+
+FUNC = (ast.FunctionDef, ast.AsyncFunctionDef)
 
 
 @dataclass
 class Unit:
     file: str
-    qualname: str                 # "<module>" for module or class level code
-    kind: str                     # "function" | "module"
+    qualname: str                 # as in code.co_qualname for top-level functions and methods
     lineno: int = 1
     probes: set = field(default_factory=set)   # statement-start lines inside the change
-    nested: bool = False          # defined inside another function: not traceable by name
+    new: bool = False
+    kind: str = "function"
+    nested: bool = False          # kept for the report format; nested functions fold into their parent
 
 
-class _Index(ast.NodeVisitor):
-    def __init__(self):
-        self.stmts = []           # (lineno, end_lineno, node, enclosing function qualname)
-        self.funcs = {}           # qualname -> (node, nested)
-        self._names, self._kinds = [], []
-
-    def generic_visit(self, node):
-        if isinstance(node, ast.stmt):
-            self.stmts.append((node.lineno, getattr(node, "end_lineno", node.lineno), node, self._enclosing()))
-        scope = isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
-        if scope:
-            is_fn = not isinstance(node, ast.ClassDef)
-            if is_fn:
-                self.funcs[".".join(self._names + [node.name])] = (node, "f" in self._kinds)
-            self._names.append(node.name)
-            self._kinds.append("f" if is_fn else "c")
-        super().generic_visit(node)
-        if scope:
-            self._names.pop()
-            self._kinds.pop()
-
-    def _enclosing(self):
-        for i in range(len(self._kinds) - 1, -1, -1):
-            if self._kinds[i] == "f":
-                return ".".join(self._names[: i + 1])
-        return "<module>"
-
-    def qual_of(self, node):
-        for qn, (n, _) in self.funcs.items():
-            if n is node:
-                return qn
-        return "<module>"
-
-
-def index(src: str):
-    ix = _Index()
-    ix.visit(ast.parse(src))
-    return ix
+def _strip_doc(body):
+    if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant) \
+            and isinstance(body[0].value.value, str):
+        return body[1:] or [ast.Pass()]
+    return body
 
 
 def first_body_line(fn):
-    body = fn.body
-    if body and isinstance(body[0], ast.Expr) and isinstance(getattr(body[0], "value", None), ast.Constant) \
-            and isinstance(body[0].value.value, str):
-        body = body[1:]
-    return body[0].lineno if body else None
+    body = _strip_doc(fn.body)
+    return getattr(body[0], "lineno", fn.lineno) if body else fn.lineno
 
 
-def _locate(ix, line):
-    """(function qualname, probe line or None) for one source line."""
-    best = None
-    for lo, hi, node, fq in ix.stmts:
-        if lo <= line <= hi and (best is None or (hi - lo) <= (best[1] - best[0])):
-            best = (lo, hi, node, fq)
-    if best is None:
-        return "<module>", None
-    lo, hi, node, fq = best
-    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
-        return ix.qual_of(node), first_body_line(node)       # signature change: runs only if called
-    if isinstance(node, ast.ClassDef):
-        return fq, lo
-    body = getattr(node, "body", None)
-    if isinstance(body, list) and body and line >= body[0].lineno:
-        return fq, None                                       # blank or comment line inside a block
-    if isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, str):
-        return fq, None                                       # docstring
-    return fq, lo
+def functions(tree) -> dict:
+    """{qualname: [nodes]} for functions that can be called by name: top level and methods.
 
+    A property getter and setter share a qualname, hence the list. Functions defined inside
+    another function are not listed: a change in one shows up as a change of its parent.
+    """
+    out: dict[str, list] = {}
 
-def units_for(path: str, src: str, hunks) -> list[Unit]:
-    ix = index(src)
-    nlines = src.count("\n") + 1
-    units: dict[str, Unit] = {}
+    def walk(body, prefix):
+        for node in body:
+            if isinstance(node, FUNC):
+                out.setdefault(prefix + node.name, []).append(node)
+            elif isinstance(node, ast.ClassDef):
+                walk(node.body, prefix + node.name + ".")
 
-    def unit(qn):
-        if qn not in units:
-            node, nested = ix.funcs.get(qn, (None, False))
-            units[qn] = Unit(path, qn, "function" if node is not None else "module",
-                             getattr(node, "lineno", 1), nested=nested)
-        return units[qn]
-
-    for start, count in hunks:
-        lines = range(start, start + count) if count else (start, start + 1)   # deletion: its neighbours
-        for line in lines:
-            if 1 <= line <= nlines:
-                qn, probe = _locate(ix, line)
-                u = unit(qn)
-                if probe:
-                    u.probes.add(probe)
-    return [u for u in units.values() if u.probes]
-
-
-def all_functions(path: str, src: str) -> list[Unit]:
-    """Every function of a brand-new file."""
-    ix = index(src)
-    out = []
-    for qn, (node, nested) in ix.funcs.items():
-        probe = first_body_line(node)
-        if probe:
-            out.append(Unit(path, qn, "function", node.lineno, {probe}, nested))
+    walk(tree.body, "")
     return out
+
+
+def _fn_key(nodes) -> str:
+    """Identity of a function's behaviour as written: signature and body, no decorators, no docstring."""
+    parts = []
+    for node in nodes:
+        n = copy.copy(node)
+        n.decorator_list = []
+        n.body = _strip_doc(n.body)
+        parts.append(ast.dump(n))
+    return "\n".join(parts)
+
+
+def skeleton(tree) -> str:
+    """Everything that runs at import time: the module with every function body blanked out.
+
+    Decorators stay (they run at import), as do class attributes, imports and constants.
+    """
+
+    def strip(body):
+        out = []
+        for node in _strip_doc(body):
+            if isinstance(node, FUNC):
+                n = copy.copy(node)
+                n.body = [ast.Pass()]
+                n.args = ast.arguments(posonlyargs=[], args=[], kwonlyargs=[], kw_defaults=[], defaults=[])
+                n.returns = None
+                out.append(n)
+            elif isinstance(node, ast.ClassDef):
+                n = copy.copy(node)
+                n.body = strip(node.body)
+                out.append(n)
+            else:
+                out.append(node)
+        return out
+
+    return ast.dump(ast.Module(body=strip(tree.body), type_ignores=[]))
+
+
+def _probes(nodes, changed_lines) -> set:
+    """Statement-start lines of the changed lines that fall inside these function nodes."""
+    probes = set()
+    for fn in nodes:
+        stmts = [n for n in ast.walk(fn) if isinstance(n, ast.stmt) and n is not fn]
+        doc = fn.body[0] if _strip_doc(fn.body) is not fn.body else None
+        for line in changed_lines:
+            if not (fn.lineno <= line <= fn.end_lineno):
+                continue
+            best = None
+            for s in stmts:
+                if s.lineno <= line <= s.end_lineno and (best is None or
+                                                         (s.end_lineno - s.lineno) <= (best.end_lineno - best.lineno)):
+                    best = s
+            if best is None or best is doc:
+                continue                                   # signature, decorator or docstring line
+            body = getattr(best, "body", None)
+            if isinstance(body, list) and body and not isinstance(best, FUNC) and line >= body[0].lineno:
+                continue                                   # blank or comment line inside a block
+            probes.add(best.lineno)
+    return probes
+
+
+def diff_file(path: str, base_src: str | None, head_src: str, hunks) -> tuple[list[Unit], bool, list[str]]:
+    """Compare one file before and after. Returns (units, wide, removed qualnames).
+
+    base_src None means the file is new. Both sources must parse; the caller handles those that do not.
+    """
+    head_tree = ast.parse(head_src)
+    head_fns = functions(head_tree)
+    if base_src is None:
+        return [Unit(path, qn, nodes[0].lineno, {first_body_line(nodes[0])}, new=True)
+                for qn, nodes in head_fns.items()], False, []
+    base_tree = ast.parse(base_src)
+    base_fns = functions(base_tree)
+
+    changed_lines = set()
+    for start, count in hunks:
+        changed_lines.update(range(start, start + count) if count else (start, start + 1))   # deletion: neighbours
+
+    units = []
+    for qn, nodes in head_fns.items():
+        if qn not in base_fns:
+            units.append(Unit(path, qn, nodes[0].lineno, {first_body_line(nodes[0])}, new=True))
+        elif _fn_key(nodes) != _fn_key(base_fns[qn]):
+            probes = _probes(nodes, changed_lines) or {first_body_line(nodes[0])}
+            units.append(Unit(path, qn, nodes[0].lineno, probes))
+    removed = sorted(qn for qn in base_fns if qn not in head_fns)
+    wide = bool(removed) or skeleton(base_tree) != skeleton(head_tree)
+    return units, wide, removed

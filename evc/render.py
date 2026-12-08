@@ -41,8 +41,11 @@ def problem_lines(report) -> list[str]:
 def for_agent(diags: list[Diag], limit=6000) -> str:
     """Factual statements for a model's context. No instructions beyond what the finding itself implies."""
     parts = []
-    for d in diags:
+    weak = [d for d in diags if d.kind == "unverified"]
+    for d in [d for d in diags if d.kind != "unverified"] + weak[:8]:
         parts.append(f"- {LABEL[d.kind]} {d.file}:{d.line} {d.message}")
         parts += [f"    {x}" for x in d.detail[:6]]
+    if len(weak) > 8:
+        parts.append(f"- unverified 항목이 {len(weak) - 8}건 더 있다 (.evc/last.json)")
     s = "\n".join(parts)
     return s if len(s) <= limit else s[:limit] + "\n... (잘림: .evc/last.json 에 전체 보고가 있다)"

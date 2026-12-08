@@ -9,6 +9,9 @@ Config (environment):
   EVC_TRACE_TARGETS    JSON file: [{"file": "/abs/path.py", "qualname": "Class.method", "key": "rel/path.py::Class.method"}]
   EVC_TRACE_OUT        JSONL output path
   EVC_TRACE_MAX_CALLS  recorded calls per (test, function), default 25
+  EVC_TRACE_ROOTS      os.pathsep-separated spellings of the directory the run happens in. They are
+                       replaced by "<repo>" in recorded values, so that the same code running in two
+                       different copies of the repository records the same text.
 
 Built on sys.monitoring (PEP 669, Python 3.12+). A code object that is not a
 target switches its own events off the first time it is seen, so the rest of
@@ -19,9 +22,13 @@ import os
 import re
 import sys
 
+import pytest
+
 TOOL = 4
 MAXC = int(os.environ.get("EVC_TRACE_MAX_CALLS", "25"))
 ADDR = re.compile(r" at 0x[0-9a-fA-F]+")
+PLAIN = re.compile(r"^<[\w.<>]+ object at 0x[0-9a-fA-F]+>$")     # object.__repr__: says nothing about content
+ROOTS = sorted((r for r in os.environ.get("EVC_TRACE_ROOTS", "").split(os.pathsep) if r), key=len, reverse=True)
 GEN_FLAGS = 0x20 | 0x80 | 0x200      # generator, coroutine, async generator
 
 _targets = {}     # realpath -> {co_qualname: key}
@@ -34,14 +41,21 @@ _lines = {}       # key -> executed line numbers
 _buf = []
 _fh = None
 _active = False
+_shared = 0       # depth of fixtures with a scope wider than one test that are being set up right now
 
 
-def _r(v, lim=400):
+def _r(v, lim=400, deep=True):
     try:
         s = repr(v)
+        if deep and PLAIN.match(s):
+            # No __repr__ of its own: show its attributes, one level, so that a change in them is visible.
+            attrs = sorted(vars(v).items())[:12]
+            s = f"<{type(v).__qualname__} " + ", ".join(f"{k}={_r(x, 80, False)}" for k, x in attrs) + ">"
     except BaseException as e:
         s = f"<repr failed: {type(e).__name__}>"
     s = ADDR.sub(" at 0x?", s)
+    for root in ROOTS:
+        s = s.replace(root, "<repo>")
     return s if len(s) <= lim else s[:lim] + f"...<{len(s)} chars>"
 
 
@@ -74,7 +88,10 @@ def _on_start(code, offset):
     nargs = code.co_argcount + code.co_kwonlyargcount + bool(code.co_flags & 0x04) + bool(code.co_flags & 0x08)
     loc = frame.f_locals
     args = {name: (_r(loc[name]) if name in loc else "<unset>") for name in code.co_varnames[:nargs]}
-    _open[id(frame)] = {"t": _cur, "f": key, "i": n, "a": args, "y": []}
+    rec = {"t": _cur, "f": key, "i": n, "a": args, "y": []}
+    if _shared:
+        rec["shared"] = 1          # made on behalf of more tests than the current one
+    _open[id(frame)] = rec
     return None
 
 
@@ -152,6 +169,20 @@ def pytest_configure(config):
     mon.register_callback(TOOL, E.LINE, _on_line)
     mon.set_events(TOOL, E.PY_START | E.PY_RETURN | E.PY_YIELD | E.PY_UNWIND)
     _active = True
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_fixture_setup(fixturedef, request):
+    """A call made while a module/session fixture is set up serves every test that uses the fixture."""
+    global _shared
+    wide = fixturedef.scope != "function"
+    if wide:
+        _shared += 1
+    try:
+        yield
+    finally:
+        if wide:
+            _shared -= 1
 
 
 def pytest_collectreport(report):

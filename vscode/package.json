@@ -1,0 +1,63 @@
+{
+  "name": "evc",
+  "displayName": "evc: inline evidence for code changes",
+  "description": "Shows, at the line, what an uncommitted change broke, changed and never ran, judged by the tests as they were before the change.",
+  "version": "0.3.0",
+  "publisher": "evc-poc",
+  "license": "MIT",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Testing", "Linters"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "evc는 검사를 위해 이 폴더의 테스트를 실행한다. 신뢰하는 폴더에서만 동작한다."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "evc.check", "title": "evc: 지금 검사" },
+      { "command": "evc.showReport", "title": "evc: 마지막 보고 보기" },
+      { "command": "evc.toggle", "title": "evc: 자동 검사 켜기/끄기" },
+      { "command": "evc.ackPick", "title": "evc: 의도한 변경으로 확인 (ack)" },
+      { "command": "evc.installClaudeHooks", "title": "evc: Claude Code hook 설치" }
+    ],
+    "configuration": {
+      "title": "evc",
+      "properties": {
+        "evc.command": {
+          "type": "string",
+          "default": "evc",
+          "description": "evc 실행 명령. 예: \"evc\", \"python3 -m evc\", \"/path/to/venv/bin/evc\"."
+        },
+        "evc.python": {
+          "type": "string",
+          "default": "",
+          "description": "프로젝트의 테스트를 돌릴 Python (3.12 이상, pytest 포함). 비우면 evc가 .venv/bin/python, python3 순으로 찾는다."
+        },
+        "evc.budgetSeconds": {
+          "type": "number",
+          "default": 60,
+          "description": "테스트 실행 한 번의 시간 한도(초). 넘으면 결과를 부분적이라고 표시한다."
+        },
+        "evc.runOnChange": {
+          "type": "boolean",
+          "default": true,
+          "description": "파일이 저장되거나 디스크에서 바뀌면(에이전트의 편집 포함) 자동으로 검사한다."
+        },
+        "evc.showCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "고친 함수 위에 증거 요약을 보여 준다."
+        },
+        "evc.showLineEvidence": {
+          "type": "boolean",
+          "default": true,
+          "description": "고친 줄이 변경 전 테스트로 실행됐는지 줄 왼쪽에 표시한다."
+        }
+      }
+    }
+  }
+}

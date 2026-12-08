@@ -1,0 +1,1200 @@
+{
+ "name": "celery",
+ "stratum": "service",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "88615b3f18c635fe0a6af58ecc08dc30dd296097",
+   "base": "36fd466f0c1d9e29d378abb0f4148bad1aa450a4",
+   "date": "2026-12-07T17:45:43+06:00",
+   "subject": "Fix canvas issues with group result order, signature replacement, and stamping (#11203)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/integration/test_canvas.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/tasks/test_canvas.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/tasks/test_stamping.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/canvas.py",
+     "qualname": "Signature.replace",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      696,
+      698,
+      700
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/canvas.py",
+     "qualname": "Signature._stamp_headers",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      749
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/canvas.py",
+     "qualname": "Signature.stamp_links",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      812,
+      820,
+      821,
+      835,
+      836
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/canvas.py",
+     "qualname": "group._freeze_unroll",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2290
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 92.5,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 2,
+     "s": 90.8,
+     "truncated": true,
+     "summary": "4 passed, 2 warnings, 6 errors, 11 rerun in 87.78s (0:01:27)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": -9,
+     "s": 260.1,
+     "truncated": true,
+     "summary": "......................."
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "36fd466f0c1d9e29d378abb0f4148bad1aa450a4",
+   "base": "d3548df3b98ece4b6d1968662177457e0af29307",
+   "date": "2026-12-07T15:35:54+06:00",
+   "subject": "Fix typos in first-steps-with-django.rst (#11212)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/django/first-steps-with-django.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "d3548df3b98ece4b6d1968662177457e0af29307",
+   "base": "e9239d3de3e5523d1e75e93cf2fab9b2e5b65e32",
+   "date": "2026-12-07T12:14:10+06:00",
+   "subject": "Skip revoked or expired queued tasks in non-signal-safe pools (#11205)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/smoke/tests/test_revoke_queued.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/concurrency/test_concurrency.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/worker/test_request.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/concurrency/base.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      12
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/concurrency/base.py",
+     "qualname": "apply_target",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      28,
+      29,
+      31
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "Request.execute_using_pool",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      372
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "Request._new_accept_callback",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      584,
+      585,
+      592
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "Request._new_accept_callback.on_accepted",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      588,
+      589,
+      590
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      68
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "create_request_cls.Request.execute_using_pool",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1138
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 97.8,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 2,
+     "s": 95.5,
+     "truncated": true,
+     "summary": "1 failed, 917 passed, 2 skipped, 8 warnings, 3 errors, 5 rerun in 88.69s (0:01:28)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": -9,
+     "s": 260.0,
+     "truncated": true,
+     "summary": "..............."
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "e9239d3de3e5523d1e75e93cf2fab9b2e5b65e32",
+   "base": "90d8e013a9c71708cb95e2109effa7e764ad83b3",
+   "date": "2026-12-05T09:46:32+06:00",
+   "subject": "worker: send worker_shutdown on cold shutdown (SIGQUIT) (#11104)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/smoke/tests/test_signals.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/worker/test_worker.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/worker/worker.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      68
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/worker/worker.py",
+     "qualname": "WorkController._send_worker_shutdown",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      270,
+      271,
+      272
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/worker/worker.py",
+     "qualname": "WorkController.terminate",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      340
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 93.7,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 2,
+     "s": 92.2,
+     "truncated": true,
+     "summary": "2 failed, 3 passed, 1 warning, 9 rerun in 88.46s (0:01:28)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": -9,
+     "s": 260.1,
+     "truncated": true,
+     "summary": ".............."
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "90d8e013a9c71708cb95e2109effa7e764ad83b3",
+   "base": "26ac5f57add029f77c4c667ebc944b78a53e04d8",
+   "date": "2026-12-04T23:04:21+06:00",
+   "subject": "Read the Redis result consumer's replies when sending a task (#11200)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/getting-started/backends-and-brokers/redis.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/integration/test_redis_backend.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/smoke/tasks.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/smoke/tests/test_result_consumer_drain.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/backends/test_redis.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/backends/redis.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      5,
+      211,
+      218
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/backends/redis.py",
+     "qualname": "ResultConsumer.consume_from",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      419,
+      422
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/backends/redis.py",
+     "qualname": "ResultConsumer._drain_received",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      433,
+      434,
+      435,
+      436,
+      438
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 92.8,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 8,
+     "rc": 2,
+     "s": 91.5,
+     "truncated": true,
+     "summary": "5 failed, 1 warning, 2 errors in 88.98s (0:01:28)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": -9,
+     "s": 260.0,
+     "truncated": true,
+     "summary": "............................."
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "26ac5f57add029f77c4c667ebc944b78a53e04d8",
+   "base": "e3179b4c2c467d6f364427700f4c786159d083f3",
+   "date": "2026-12-03T09:41:26+06:00",
+   "subject": "docs: explain dynamic task replacement workflows (#11000)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/userguide/canvas.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "e3179b4c2c467d6f364427700f4c786159d083f3",
+   "base": "5c67264064e141411af2ed10ae7aa63d967a8d05",
+   "date": "2026-12-01T22:54:48+06:00",
+   "subject": "Restore a KV-store chord's group only on the part that completes it (#11176)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/integration/test_cache_backend.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/backends/test_base.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/backends/test_cache.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/backends/test_chord_parts.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/tasks/test_chord.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._claim_chord",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1461
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._get_key_for_chord_done",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1523
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1380
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend.on_chord_part_return",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1757,
+      1770,
+      1771,
+      1772,
+      1773,
+      1774,
+      1776,
+      1777,
+      1778,
+      1779,
+      1782,
+      1783,
+      1784,
+      1785,
+      1786,
+      1787,
+      1788,
+      1839
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._restore_chord_group",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1843,
+      1844,
+      1845,
+      1847,
+      1848,
+      1849,
+      1853,
+      1854,
+      1857,
+      1858,
+      1859,
+      1860,
+      1862,
+      1863,
+      1864,
+      1868
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._expire_chord_part",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1872,
+      1874,
+      1875
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    },
+    {
+     "file": "celery/canvas.py",
+     "qualname": "_chord.run",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2683,
+      2718,
+      2719
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 93.4,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 2,
+     "s": 91.3,
+     "truncated": true,
+     "summary": "4 passed, 1 warning, 6 errors, 11 rerun in 88.30s (0:01:28)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": -9,
+     "s": 260.1,
+     "truncated": true,
+     "summary": "uu.uuu.uuu.uuu.uuu.uuu.uuu.....uuu..."
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "5c67264064e141411af2ed10ae7aa63d967a8d05",
+   "base": "350025af0d3114ffd5f3b8bc0a0235816d340a8b",
+   "date": "2026-11-30T18:37:13+06:00",
+   "subject": "Don't fail to set up the database backend while the database is down (#11193)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "Changelog.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/backends/test_database.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/backends/database/__init__.py",
+     "qualname": "DatabaseBackend.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      123,
+      124,
+      129,
+      130,
+      131
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 111.0,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 0,
+     "s": 9.1,
+     "truncated": false,
+     "summary": "139 passed in 6.63s"
+    },
+    {
+     "phase": "full",
+     "rc": -9,
+     "s": 100.9,
+     "truncated": true,
+     "summary": ".E.E.E.E.E.E.E.E.E.E.E.E.E.E.E"
+    },
+    {
+     "phase": "full-ext",
+     "rc": -9,
+     "s": 260.1,
+     "truncated": true,
+     "summary": "...................................................."
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "350025af0d3114ffd5f3b8bc0a0235816d340a8b",
+   "base": "e6e77e3cf247ebad292c3340c452f991307ccd17",
+   "date": "2026-11-30T18:31:57+06:00",
+   "subject": "fix(backends): stop new threads reusing a finished thread's rpc reply queue (#10970)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/unit/app/test_app.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/app/base.py",
+     "qualname": "Celery.thread_oid",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1728
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 94.8,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 2,
+     "s": 92.5,
+     "truncated": true,
+     "summary": "395 passed, 2 warnings, 5 errors, 10 rerun in 88.49s (0:01:28)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": -9,
+     "s": 260.1,
+     "truncated": true,
+     "summary": "...................................."
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "e6e77e3cf247ebad292c3340c452f991307ccd17",
+   "base": "659ec75958b2d0ebebed797b4d04025d5cec068e",
+   "date": "2026-11-30T18:09:45+06:00",
+   "subject": "fix(app): apply eventlet/gevent patches in Celery.start() (GH-8168) (#10980)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/unit/app/test_app.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/app/base.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      29
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "celery/app/base.py",
+     "qualname": "Celery.start",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      615,
+      616,
+      622,
+      623,
+      629
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 95.3,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 2,
+     "s": 92.0,
+     "truncated": true,
+     "summary": "395 passed, 2 warnings, 5 errors, 10 rerun in 88.09s (0:01:28)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": -9,
+     "s": 260.1,
+     "truncated": true,
+     "summary": ".................................."
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "659ec75958b2d0ebebed797b4d04025d5cec068e",
+   "base": "8fde6a01cc6eec22f8fcb82c96102edbc5d6716a",
+   "date": "2026-11-30T12:41:23+06:00",
+   "subject": "Complete a chord whose header chain ends in a group (#11186)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/userguide/configuration.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/integration/test_cache_backend.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/smoke/tests/test_memcached_backend.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/backends/test_chord_parts.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": true,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._delete_chord_part_keys",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1493
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1380
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._chord_header_task_ids",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1504,
+      1510
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._chord_header_task_ids.task_ids",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1505,
+      1506,
+      1507,
+      1509
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._chord_header_size",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1515
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend._complete_chord_once",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1537
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "BaseKeyValueStoreBackend.on_chord_part_return",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1791,
+      1834,
+      1835
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/backends/gcs.py",
+     "qualname": "GCSBackend.on_chord_part_return",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      276
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "8fde6a01cc6eec22f8fcb82c96102edbc5d6716a",
+   "base": "0e92f006b2df43f1d7efbb153a8089b3bade6b47",
+   "date": "2026-11-30T12:30:53+06:00",
+   "subject": "Stop the result store wait before the worker's own time limits (#11183)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/smoke/tests/test_backend_outage.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/tasks/test_trace_started_store.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/worker/test_request.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": true,
+   "non_executable_units": 2,
+   "units": [
+    {
+     "file": "celery/app/trace.py",
+     "qualname": "build_tracer.trace_task",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      739,
+      740,
+      742,
+      743,
+      744,
+      748,
+      753
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/backends/base.py",
+     "qualname": "Backend.store_result",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      906,
+      907,
+      908,
+      909,
+      912,
+      913,
+      914
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "Request.execute_using_pool",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      369,
+      370,
+      372
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "_first_time_limit",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1070,
+      1071,
+      1072
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "_with_time_limits",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1086,
+      1087,
+      1088,
+      1090,
+      1091,
+      1092,
+      1094,
+      1095,
+      1096,
+      1097,
+      1099,
+      1101
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "create_request_cls.Request.execute_using_pool",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1124,
+      1125,
+      1126
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "0e92f006b2df43f1d7efbb153a8089b3bade6b47",
+   "base": "a651e086b7db3b196ef592e1f7dbb5418ec910b3",
+   "date": "2026-11-30T12:20:12+06:00",
+   "subject": "Fix AttributeError when --autoscale gets a non-integer value (#11188)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/unit/bin/test_worker.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": true,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/bin/worker.py",
+     "qualname": "Autoscale.convert",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      106,
+      118
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "a651e086b7db3b196ef592e1f7dbb5418ec910b3",
+   "base": "ce68a202adb14a230298b90e62b9dc2aa48426a4",
+   "date": "2026-11-30T12:12:05+06:00",
+   "subject": "fix(worker): store no failure for a task requeued by a time limit (#11185)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/userguide/configuration.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/userguide/tasks.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/smoke/tasks.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/smoke/tests/test_tasks.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/worker/test_request.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": true,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/worker/request.py",
+     "qualname": "Request.on_timeout",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      603,
+      608
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "ce68a202adb14a230298b90e62b9dc2aa48426a4",
+   "base": "07ec498c4c259c159f62ae535b34afd9cbdc9c3a",
+   "date": "2026-11-29T21:44:42+06:00",
+   "subject": "Merge signature options in chunks apply_async (#11050)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "t/integration/test_canvas.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "t/unit/tasks/test_canvas.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": true,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "celery/canvas.py",
+     "qualname": "chunks.apply_async",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1745,
+      1749,
+      1750,
+      1756,
+      1757,
+      1758,
+      1759,
+      1760
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  }
+ ]
+}

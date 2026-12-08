@@ -12,10 +12,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import signal
 import sys
 from pathlib import Path
 
-from . import engine, hooks, render, watch as watch_mod
+from . import behavior, engine, hooks, render, watch as watch_mod
 from .gitio import repo_root
 
 
@@ -38,23 +39,23 @@ def cmd_check(a):
 
 def cmd_ack(a):
     root = _need_root()
-    f = engine.state_dir(root) / "acks.json"
-    acks = engine.load_acks(root)
+    last_file = root / ".evc" / "last.json"
+    last = json.loads(last_file.read_text()) if last_file.exists() else {}
+    sha = last.get("head") or engine.head_sha(root)
+    acks = engine.load_acks(root, sha)
     if a.clear:
-        acks = set()
-    elif a.ids:
-        last = json.loads((root / ".evc" / "last.json").read_text()) if (root / ".evc" / "last.json").exists() else {}
-        known = {d["id"]: d for d in last.get("diagnostics", [])}
-        for i in a.ids:
-            d = known.get(i)
-            if d is None:
-                print(f"evc: {i}: 마지막 검사에 없는 id다")
-            elif d["gate"] != "confirm":
-                print(f"evc: {i}: {d['kind']} 은(는) 확인으로 넘길 수 없다. 코드를 고쳐야 한다")
-            else:
-                acks.add(i)
-                print(f"evc: 확인함 {i}  {d['message']}")
-    f.write_text(json.dumps(sorted(acks)))
+        acks = {}
+    known = {d["id"]: d for d in last.get("diagnostics", [])}
+    for i in a.ids:
+        d = known.get(i)
+        if d is None:
+            print(f"evc: {i}: 마지막 검사에 없는 id다. 먼저 evc check 를 실행한다")
+        elif d["gate"] != "confirm":
+            print(f"evc: {i}: {d['kind']} 은(는) 확인으로 넘길 수 없다. 코드를 고쳐야 한다")
+        else:
+            acks[i] = d["fingerprint"]          # this finding, with this content, on this HEAD
+            print(f"evc: 확인함 {i}  {d['message']}")
+    engine.save_acks(root, sha, acks)
     if not a.ids:
         print("확인된 항목:", ", ".join(sorted(acks)) or "(없음)")
     return 0
@@ -94,7 +95,8 @@ def main(argv=None):
     p = sub.add_parser("check")
     p.add_argument("--root", default=".")
     p.add_argument("--budget", type=float, default=60.0, help="seconds per test run")
-    p.add_argument("--no-behavior", action="store_true", help="only the checks that run no tests")
+    p.add_argument("--fast", "--no-behavior", dest="no_behavior", action="store_true",
+                   help="only the checks that run no tests (under a second)")
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("ack")
     p.add_argument("ids", nargs="*")
@@ -105,11 +107,18 @@ def main(argv=None):
     p.add_argument("--budget", type=float, default=60.0)
     p = sub.add_parser("hook")
     p.add_argument("event", choices=["post-edit", "stop"])
-    p.add_argument("--budget", type=float, default=90.0)
+    p.add_argument("--budget", type=float, default=60.0)
     p = sub.add_parser("init")
     p.add_argument("--claude", action="store_true")
     p.add_argument("--vscode", action="store_true")
     a = ap.parse_args(argv)
+
+    def cancelled(signum, frame):          # an editor superseding this run, or Ctrl-C: leave no test process behind
+        behavior.kill_children()
+        sys.exit(130)
+
+    signal.signal(signal.SIGTERM, cancelled)
+    signal.signal(signal.SIGINT, cancelled)
 
     if a.cmd == "check":
         return cmd_check(a)

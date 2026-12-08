@@ -41,8 +41,11 @@ def pytest_env(name, extra_pythonpath=()):
 
 
 def pytest_cmd(name):
-    from .envsetup import venv_py
-    return [str(venv_py(name)), "-m", "pytest"]
+    # --rootdir pins the directory test ids are relative to. Without it pytest derives the root
+    # from the arguments, so a full run says "tests/test_a.py::t" and a run of selected tests
+    # says "test_a.py::t", and recordings of the two cannot be matched.
+    from .envsetup import venv_py, repo_dir
+    return [str(venv_py(name)), "-m", "pytest", f"--rootdir={repo_dir(name)}"]
 
 
 def coverage_cmd(name, rcfile, append=False):

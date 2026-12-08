@@ -1,0 +1,55 @@
+== applicability (oracle: existing tests only, budget 90 s) ==
+repo            stratum  env       D1 py units       functions      ext budget  opaque(rt/build)
+attrs           library  ok           0/6 = 0%        0/2 = 0%        0/6 = 0%  0/30
+black           tool     ok        11/29 = 38%      6/24 = 25%     11/29 = 38%  3/0
+celery          service  ok        13/28 = 46%      7/22 = 32%     13/28 = 46%  0/0
+click           library  ok        33/34 = 97%     27/28 = 96%     33/34 = 97%  0/22
+cookiecutter    tool     ok         1/1 = 100%             n/a      1/1 = 100%  0/13
+datasette       service  ok       17/17 = 100%    12/12 = 100%    17/17 = 100%  22/3
+flask           service  ok       16/16 = 100%      8/8 = 100%    16/16 = 100%  0/3
+httpie          tool     ok       10/10 = 100%      6/6 = 100%    10/10 = 100%  0/6
+httpx           service  FAIL         0/4 = 0%             n/a        0/4 = 0%  0/11
+marshmallow     library  ok         2/2 = 100%      1/1 = 100%      2/2 = 100%  0/14
+mitmproxy       service  ok       28/28 = 100%    25/25 = 100%    28/28 = 100%  9/15
+mkdocs          tool     FAIL         0/5 = 0%        0/4 = 0%        0/5 = 0%  4/0
+more-itertools  library  ok       10/10 = 100%      7/7 = 100%    10/10 = 100%  0/0
+packaging       library  ok       45/45 = 100%    39/39 = 100%    45/45 = 100%  0/7
+pipx            tool     ok        29/448 = 6%      1/406 = 0%     38/448 = 8%  2/2
+pluggy          library  ok         5/5 = 100%      5/5 = 100%      5/5 = 100%  0/12
+pre-commit      tool     ok         2/2 = 100%      1/1 = 100%      2/2 = 100%  0/17
+requests        library  ok                n/a             n/a             n/a  0/24
+rich            library  ok      373/392 = 95%   312/328 = 95%   373/392 = 95%  0/15
+saleor          service  FAIL        0/67 = 0%       0/30 = 0%       0/67 = 0%  4/16
+-- library: D1 468/494 = 95%  D2 468/494 = 95%  D3 468/618 = 76%  functions 391/410 = 95%  not measured (over cap) 0
+-- ALL: D1 595/1149 = 52%  D2 595/1193 = 50%  D3 595/1403 = 42%  functions 457/948 = 48%  not measured (over cap) 176
+-- tool: D1 53/495 = 11%  D2 53/504 = 11%  D3 53/542 = 10%  functions 14/441 = 3%  not measured (over cap) 158
+-- service: D1 74/160 = 46%  D2 74/195 = 38%  D3 74/243 = 30%  functions 52/97 = 54%  not measured (over cap) 18
+V2 wall time per executed commit: median 52 s, max 111 s, n=77
+
+== seeded faults (library stratum) ==
+attrs            functions 4  mutants 29  killed by tests 28  survived 1  of those surfaced by S1 0
+click            functions 4  mutants 23  killed by tests 17  survived 6  of those surfaced by S1 1
+marshmallow      functions 3  mutants 21  killed by tests 20  survived 1  of those surfaced by S1 0
+more-itertools   functions 4  mutants 17  killed by tests 17  survived 0  of those surfaced by S1 0
+packaging        functions 4  mutants 24  killed by tests 24  survived 0  of those surfaced by S1 0
+pluggy           functions 2  mutants 4  killed by tests 2  survived 2  of those surfaced by S1 0
+requests         functions 4  mutants 19  killed by tests 13  survived 6  of those surfaced by S1 5
+rich             functions 4  mutants 32  killed by tests 26  survived 6  of those surfaced by S1 0
+-- total: {'mutants': 169, 'killed': 147, 'survived': 22, 'surv_surfaced': 6, 'surv_new_raise': 0}
+
+== S1 on real commits ==
+{'commits': 48, 'changed_functions': 831, 'functions_compared': 78, 'functions_with_change': 20, 'new_functions': 31, 'error_regress': 11, 'error_safe': 3}
+   celery 90d8e013a9 regress t/unit/backends/test_redis.py::test_RedisResultConsumer::test_pubsub_operations_hold_pubsub_lock | Read the Redis result consumer's replies when send
+   datasette 3eeecaa98f regress tests/test_api.py::test_no_files_uses_memory_database | Database metadata on the homepage (#3190)
+   datasette 3eeecaa98f regress tests/test_homepage.py::test_homepage_json | Database metadata on the homepage (#3190)
+   flask f2ef7a553e regress tests/test_request.py::test_trusted_hosts_config | werkzeug 3.2 compat
+   mitmproxy 0466185268 regress test/mitmproxy/proxy/layers/http/test_http3.py::test_fail_without_header | Update to aioquic 1.9.0 (#8642)
+   more-itertools a59ba81be8 regress tests/test_more.py::SequenceViewTests::test_slicing_deque | Revert "Issue 1374: Support slicing for more types
+   more-itertools a59ba81be8 safe more_itertools/more.py::SequenceView.__getitem__ | Revert "Issue 1374: Support slicing for more types
+   more-itertools 50c9b147c9 regress tests/test_recipes.py::RandomProductTests::test_invalid_repeat_preserves_input | fix: limit random_product changes to negative repe
+   more-itertools 50c9b147c9 regress tests/test_recipes.py::RandomProductTests::test_out_of_range_repeat_preserves_input | fix: limit random_product changes to negative repe
+   more-itertools 50c9b147c9 regress tests/test_recipes.py::RandomProductTests::test_repeat_index_protocol | fix: limit random_product changes to negative repe
+   more-itertools 50c9b147c9 regress tests/test_recipes.py::RandomProductTests::test_zero_repeat_does_not_open_input | fix: limit random_product changes to negative repe
+   more-itertools 50c9b147c9 regress tests/test_recipes.py::RandomProductTests::test_zero_repeat_preserves_input | fix: limit random_product changes to negative repe
+   more-itertools 50c9b147c9 safe more_itertools/recipes.py::random_product | fix: limit random_product changes to negative repe
+   more-itertools 50c9b147c9 safe more_itertools/recipes.py::random_product | fix: limit random_product changes to negative repe

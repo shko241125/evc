@@ -1,0 +1,885 @@
+{
+ "name": "datasette",
+ "stratum": "service",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "3eeecaa98f9bc016dc0eaae2e47b85e02bc01dea",
+   "base": "60476d51a17851bfa99e8509f50b5def98d721fc",
+   "date": "2026-12-06T23:08:14-08:00",
+   "subject": "Database metadata on the homepage (#3190)",
+   "opaque": [
+    {
+     "file": "datasette/static/app.css",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/templates/_catalog_cards.html",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/templates/_homepage_results.html",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/templates/_homepage_summary.html",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "docs/changelog.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/template_context.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_api.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_homepage.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "datasette/homepage.py",
+     "qualname": "build_catalog",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      84,
+      377,
+      378,
+      383,
+      384,
+      387,
+      388,
+      395,
+      396
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/views/index.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      28
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 96.2,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 10.6,
+     "truncated": false,
+     "summary": "32 passed in 8.38s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 81.3,
+     "truncated": true,
+     "summary": "666 passed, 330 skipped, 1 xpassed in 78.02s (0:01:18)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 2,
+     "s": 244.0,
+     "truncated": true,
+     "summary": "2338 passed, 334 skipped, 2 xpassed, 159 subtests passed in 238.60s (0:03:58)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "60476d51a17851bfa99e8509f50b5def98d721fc",
+   "base": "ac06d3917fa3018dfb1fa8c80fbcdcd6f6084265",
+   "date": "2026-12-06T20:29:29-08:00",
+   "subject": "Remember only the 100 most recently finished background tasks",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/changelog.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/internals.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "docs/introspection.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_background_tasks.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "datasette/background_tasks.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      30,
+      40,
+      99
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/background_tasks.py",
+     "qualname": "BackgroundTaskSupervisor.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      125,
+      129
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/background_tasks.py",
+     "qualname": "BackgroundTaskSupervisor._retire",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      164,
+      165,
+      167,
+      168,
+      169,
+      170,
+      171
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/background_tasks.py",
+     "qualname": "BackgroundTaskSupervisor.tasks",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      228
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/background_tasks.py",
+     "qualname": "_on_task_done",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      243,
+      248,
+      249,
+      250
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 97.9,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 3.0,
+     "truncated": false,
+     "summary": "12 passed in 0.84s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 90.2,
+     "truncated": true,
+     "summary": "833 passed, 330 skipped, 1 xpassed in 86.02s (0:01:26)"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 2,
+     "s": 244.6,
+     "truncated": true,
+     "summary": "2229 passed, 333 skipped, 2 xpassed, 159 subtests passed in 238.59s (0:03:58)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "ac06d3917fa3018dfb1fa8c80fbcdcd6f6084265",
+   "base": "56c9fa88eceaabbc6f1f254f39182ac61e62e1ae",
+   "date": "2026-12-06T18:35:41-08:00",
+   "subject": "Bump terser from 5.15.1 to 5.51.4",
+   "opaque": [
+    {
+     "file": "package-lock.json",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "56c9fa88eceaabbc6f1f254f39182ac61e62e1ae",
+   "base": "a384ab42674dd74e335dc3761822120195f4b7b3",
+   "date": "2026-12-06T18:33:28-08:00",
+   "subject": "Changelog for changes since 1.0a47",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/changelog.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "a384ab42674dd74e335dc3761822120195f4b7b3",
+   "base": "bdba8e3134feb9b769722a948efc02841a448dae",
+   "date": "2026-12-06T16:08:25-08:00",
+   "subject": "Forced schema refresh waits for a refresh that is in progress",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/test_internal_db.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "datasette/app.py",
+     "qualname": "Datasette.refresh_schemas",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      801,
+      810
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 96.6,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 60.5,
+     "truncated": false,
+     "summary": "651 passed, 5 skipped, 1 xpassed in 57.16s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 31.4,
+     "truncated": true,
+     "summary": "193 passed, 329 skipped, 1 xpassed in 28.15s"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 2,
+     "s": 245.9,
+     "truncated": true,
+     "summary": "2309 passed, 334 skipped, 2 xpassed, 159 subtests passed in 239.86s (0:03:59)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "bdba8e3134feb9b769722a948efc02841a448dae",
+   "base": "c821079a31b3f68bb088af745ed1201f1b8ff153",
+   "date": "2026-12-06T16:08:25-08:00",
+   "subject": "Create table preview does not focus the primary key select on touch screens",
+   "opaque": [
+    {
+     "file": "datasette/static/edit-tools-table.js",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "tests/browser/test_create_tables_from_files.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "c821079a31b3f68bb088af745ed1201f1b8ff153",
+   "base": "8caa581797bd17b3419e61697bdf31904f7900e9",
+   "date": "2026-12-06T16:08:25-08:00",
+   "subject": "Mobile footer test waits for the dialog to finish opening",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/browser/test_row_editing.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "8caa581797bd17b3419e61697bdf31904f7900e9",
+   "base": "ccc087ccb33571e1dd63aa651e561368c6738f13",
+   "date": "2026-12-06T16:08:25-08:00",
+   "subject": "Create table from several dropped files at once",
+   "opaque": [
+    {
+     "file": "datasette/static/app.css",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/static/edit-tools-loader.js",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/static/edit-tools-table.js",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/static/edit-tools.js",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "tests/browser/test_create_table.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_create_tables_from_files.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_page_file_drop.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "ccc087ccb33571e1dd63aa651e561368c6738f13",
+   "base": "69d63cdb08e88bd1a9f6518e13ac004cd2a927a4",
+   "date": "2026-12-06T16:08:04-08:00",
+   "subject": "Fix flaky mobile footer test: measure after the dialog animation",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "tests/browser/test_row_editing.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "69d63cdb08e88bd1a9f6518e13ac004cd2a927a4",
+   "base": "c963faf3d9af9e4d60c1c53b15306d9521767683",
+   "date": "2026-12-06T16:08:04-08:00",
+   "subject": "Recalculate static asset hashes and ETags when files change",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "docs/custom_templates.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_internals_datasette.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_utils.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "datasette/app.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      69
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/app.py",
+     "qualname": "Datasette.__init__",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      574,
+      575
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/app.py",
+     "qualname": "Datasette._static_asset_hash",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1683
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/utils/__init__.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      27,
+      2076
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/utils/__init__.py",
+     "qualname": "_file_stat_key",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2091,
+      2092
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/utils/__init__.py",
+     "qualname": "sha256_file_cached",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2103,
+      2104,
+      2105,
+      2106,
+      2107,
+      2108,
+      2110,
+      2111,
+      2112
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/utils/__init__.py",
+     "qualname": "calculate_etag",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      2116
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/utils/asgi.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      12
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "datasette/utils/asgi.py",
+     "qualname": "asgi_static.inner_static",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      526,
+      527,
+      528
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 96.7,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 12,
+     "rc": 0,
+     "s": 41.4,
+     "truncated": false,
+     "summary": "670 passed, 5 skipped in 38.37s"
+    },
+    {
+     "phase": "full",
+     "rc": 2,
+     "s": 50.5,
+     "truncated": true,
+     "summary": "364 passed, 319 skipped, 1 xpassed in 47.04s"
+    },
+    {
+     "phase": "full-ext",
+     "rc": 2,
+     "s": 244.8,
+     "truncated": true,
+     "summary": "2154 passed, 322 skipped, 2 xpassed, 159 subtests passed in 239.07s (0:03:59)"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "c963faf3d9af9e4d60c1c53b15306d9521767683",
+   "base": "8f96a20325efdd9d6a399cefef0c71a0eaf6e834",
+   "date": "2026-12-06T08:02:51-08:00",
+   "subject": "Dragged column: unbroken side shadows instead of a blurred box-shadow",
+   "opaque": [
+    {
+     "file": "datasette/static/app.css",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "8f96a20325efdd9d6a399cefef0c71a0eaf6e834",
+   "base": "61e09d76b2c01a15262401d69e6759d524e9f808",
+   "date": "2026-12-06T08:02:12-08:00",
+   "subject": "Insert row dialog: \"Insert and add another\" button",
+   "opaque": [
+    {
+     "file": "datasette/static/app.css",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/static/edit-tools-rows.js",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "tests/browser/test_row_editing.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "61e09d76b2c01a15262401d69e6759d524e9f808",
+   "base": "356ca5c0b157ca5b1a96ca9bdec5602a4a3b474f",
+   "date": "2026-12-06T07:58:54-08:00",
+   "subject": "Drop or paste a CSV, TSV or JSON file onto a database or table page (#3184)",
+   "opaque": [
+    {
+     "file": "datasette/static/app.css",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/static/edit-tools-loader.js",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/static/edit-tools-rows.js",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/static/edit-tools-table.js",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/static/edit-tools.js",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "tests/browser/test_create_table.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_page_file_drop.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_row_editing.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "356ca5c0b157ca5b1a96ca9bdec5602a4a3b474f",
+   "base": "07335939f315d143cc1f819684c884793a92988b",
+   "date": "2026-12-04T06:14:56-08:00",
+   "subject": "Write SQL page: Multi-line toggle beside inputs, drop Database column",
+   "opaque": [
+    {
+     "file": "datasette/templates/_execute_write_analysis_scripts.html",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/templates/_execute_write_analysis_table.html",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/templates/_sql_parameter_scripts.html",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/templates/_sql_parameter_styles.html",
+     "category": "other-code"
+    },
+    {
+     "file": "datasette/templates/_sql_parameters.html",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "07335939f315d143cc1f819684c884793a92988b",
+   "base": "755f2632b0e1f9d2b73f52662606b4a81a170850",
+   "date": "2026-12-03T19:53:26-08:00",
+   "subject": "Split Playwright tests into tests/browser/, closes #3175 (#3177)",
+   "opaque": [
+    {
+     "file": ".github/workflows/playwright.yml",
+     "category": "ci"
+    },
+    {
+     "file": "Justfile",
+     "category": "ci"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "docs/contributing.rst",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/__init__.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/conftest.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/helpers.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_alter_table.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_bulk_insert.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_column_statistics.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_columns.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_copy_button.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_create_table.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_export_data.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_filter_form.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_m2m_alter_dialog.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_m2m_create_item.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_m2m_edit_dialog.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_m2m_filter_form.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_m2m_pills.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_menus.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_mobile_safari.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_modal.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_navigation.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_row_delete_dialog.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_row_editing.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_row_page.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_set_label_column.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/browser/test_table_page.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "tests/test_playwright.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  }
+ ]
+}

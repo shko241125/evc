@@ -1,0 +1,863 @@
+{
+ "name": "mitmproxy",
+ "stratum": "service",
+ "env_ok": true,
+ "commits": [
+  {
+   "sha": "ea511942c7c154cc50ea567546bc503ecac8684c",
+   "base": "69ae4b209a887454e16ad234ccfd712b7fdb1912",
+   "date": "2026-12-08T01:28:17+00:00",
+   "subject": "examples: fix ImportError in ntlm_upstream_proxy.py (#8683)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "examples/contrib/ntlm_upstream_proxy.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "69ae4b209a887454e16ad234ccfd712b7fdb1912",
+   "base": "96f268eeb1845a5d269a2081bcfb3bef34b438ac",
+   "date": "2026-12-07T22:13:30+01:00",
+   "subject": "Update to aioquic 1.9.3 (#8679)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "96f268eeb1845a5d269a2081bcfb3bef34b438ac",
+   "base": "aee2aad41a3736779d1f7bbe0000088f535bc1e9",
+   "date": "2026-12-05T12:43:21+01:00",
+   "subject": "build(deps-dev): bump ruff from 0.17.2 to 0.17.6 (#8666)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "aee2aad41a3736779d1f7bbe0000088f535bc1e9",
+   "base": "0ee999bc199726d656d44e74b32fde37d0e61de7",
+   "date": "2026-12-04T17:32:16+01:00",
+   "subject": "Fix CI: improve filter input clear behavior and validation (#8675)",
+   "opaque": [
+    {
+     "file": "web/src/js/__tests__/components/Header/FilterInputSpec.tsx",
+     "category": "other-code"
+    },
+    {
+     "file": "web/src/js/components/Header/FilterInput.tsx",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "0ee999bc199726d656d44e74b32fde37d0e61de7",
+   "base": "b296f60a2c0c99a6e9be18798a185ec3920e7b42",
+   "date": "2026-12-04T16:55:35+01:00",
+   "subject": "mitmweb: add search input to Options modal (#8635)",
+   "opaque": [
+    {
+     "file": "web/src/js/__tests__/components/Modal/OptionModalSpec.tsx",
+     "category": "other-code"
+    },
+    {
+     "file": "web/src/js/components/Modal/OptionModal.tsx",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "web/src/css/global.less",
+     "category": "other",
+     "reason": "not a unit"
+    },
+    {
+     "file": "web/src/css/header.less",
+     "category": "other",
+     "reason": "not a unit"
+    },
+    {
+     "file": "web/src/css/modal.less",
+     "category": "other",
+     "reason": "not a unit"
+    },
+    {
+     "file": "web/src/js/__tests__/components/Modal/__snapshots__/ModalSpec.tsx.snap",
+     "category": "other",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "b296f60a2c0c99a6e9be18798a185ec3920e7b42",
+   "base": "a8e2fe536f4967c3a85c7cebe6fd8ff5953e938d",
+   "date": "2026-12-04T16:45:43+01:00",
+   "subject": "Validate mitmweb flow filters on the backend (#8331)",
+   "opaque": [
+    {
+     "file": "web/src/js/__tests__/components/Header/FilterInputSpec.tsx",
+     "category": "other-code"
+    },
+    {
+     "file": "web/src/js/components/Header/FilterInput.tsx",
+     "category": "other-code"
+    },
+    {
+     "file": "web/src/js/filt/filt.js",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "test/mitmproxy/tools/web/test_app.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "web/src/js/filt/filt.peg",
+     "category": "other",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mitmproxy/tools/web/app.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      376,
+      915
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/tools/web/app.py",
+     "qualname": "FilterDescription.get",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      378,
+      381,
+      383,
+      385,
+      386,
+      387,
+      389,
+      390,
+      392,
+      394
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/tools/web/app.py",
+     "qualname": "ClientConnection.on_message",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      513,
+      514,
+      518
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 41.7,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 5,
+     "rc": 2,
+     "s": 4.1,
+     "truncated": false,
+     "summary": "2 warnings, 1 error in 2.46s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 34.4,
+     "truncated": false,
+     "summary": "2 failed, 2050 passed, 4 skipped, 23 warnings in 29.31s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "a8e2fe536f4967c3a85c7cebe6fd8ff5953e938d",
+   "base": "c45a741c36cccbcf862d60629dd343f7a5155310",
+   "date": "2026-12-02T09:00:37+01:00",
+   "subject": "build(deps): bump certifi from 2026.10.23 to 2026.11.20 (#8665)",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "c45a741c36cccbcf862d60629dd343f7a5155310",
+   "base": "191cd6f962ea4b2eb9455fe9a0bcf5feda02c2d3",
+   "date": "2026-12-02T08:59:55+01:00",
+   "subject": "build(deps): bump tornado from 6.5.10 to 6.6.1 (#8667)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "191cd6f962ea4b2eb9455fe9a0bcf5feda02c2d3",
+   "base": "2c4d853be94a4686533c97777bc93e63dec0ef56",
+   "date": "2026-12-02T08:58:55+01:00",
+   "subject": "build(deps-dev): bump the tox group with 2 updates (#8662)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "2c4d853be94a4686533c97777bc93e63dec0ef56",
+   "base": "046618526875cad96d23043bef78b3ffd422b033",
+   "date": "2026-12-02T08:58:11+01:00",
+   "subject": "build(deps-dev): bump pyinstaller-hooks-contrib from 2026.9 to 2026.10 in the pyinstaller group (#8661)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "046618526875cad96d23043bef78b3ffd422b033",
+   "base": "c491986978a6280c29977482cb18698d6523a662",
+   "date": "2026-11-23T11:00:12+00:00",
+   "subject": "Update to aioquic 1.9.0 (#8642)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "test/mitmproxy/proxy/layers/http/test_http3.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mitmproxy/proxy/layers/http/_http3.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      11,
+      34,
+      35
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http3.py",
+     "qualname": "Http3Connection._handle_event",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      85,
+      86,
+      91,
+      92,
+      138,
+      179,
+      180,
+      185,
+      186,
+      210,
+      213
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http3.py",
+     "qualname": "Http3Connection.fail_unencodable_stream",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      277
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http3.py",
+     "qualname": "Http3Client._handle_event",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      354
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      6,
+      7,
+      9,
+      11,
+      13,
+      44,
+      126,
+      129,
+      134,
+      316
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      56,
+      58,
+      59,
+      61
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic.can_send_stream_data",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      70
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic.close",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      82,
+      83
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic.get_next_available_stream_id",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      89
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic.is_closing",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      92
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic.reset_stream",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      95,
+      96
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic.send_stream_data",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      101,
+      102
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic.stop_stream",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      107,
+      108
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic._stream_type",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      114
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "MockQuic._use_stream",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      118,
+      119,
+      120
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "LayeredH3Connection.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      144
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "LayeredH3Connection._closed",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      161
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "LayeredH3Connection.close_connection",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      178
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "LayeredH3Connection.get_open_stream_ids",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      191
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "LayeredH3Connection.handle_stream_event",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      205,
+      209,
+      210,
+      212,
+      215,
+      219,
+      222,
+      226,
+      229,
+      230,
+      231,
+      232
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "LayeredH3Connection.reserve_stream_id",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      252,
+      255,
+      256
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "LayeredH3Connection.send_headers",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      274
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    },
+    {
+     "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+     "qualname": "LayeredH3Connection.terminate_request",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      300,
+      301,
+      304,
+      305,
+      306,
+      307
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 39.9,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 0,
+     "s": 3.8,
+     "truncated": false,
+     "summary": "54 passed, 2 warnings in 0.42s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 33.4,
+     "truncated": false,
+     "summary": "2 failed, 2045 passed, 4 skipped, 23 warnings in 30.50s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "c491986978a6280c29977482cb18698d6523a662",
+   "base": "423328435b6a1e300badc17d3ec81837335d5d9e",
+   "date": "2026-11-19T12:59:33+01:00",
+   "subject": "mitmweb: add clear button to filter inputs (#8626)",
+   "opaque": [
+    {
+     "file": "web/src/js/__tests__/components/Header/FilterInputSpec.tsx",
+     "category": "other-code"
+    },
+    {
+     "file": "web/src/js/components/Header/FilterInput.tsx",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "web/src/css/header.less",
+     "category": "other",
+     "reason": "not a unit"
+    },
+    {
+     "file": "web/src/js/__tests__/components/Header/__snapshots__/FilterInputSpec.tsx.snap",
+     "category": "other",
+     "reason": "not a unit"
+    },
+    {
+     "file": "web/src/js/__tests__/components/Header/__snapshots__/MainMenuSpec.tsx.snap",
+     "category": "other",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "423328435b6a1e300badc17d3ec81837335d5d9e",
+   "base": "f7701d5f6b69e103bcc4995a641447ae70574e99",
+   "date": "2026-11-19T10:24:08+01:00",
+   "subject": "Show the traceback when client replay crashes (#8614)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    },
+    {
+     "file": "test/mitmproxy/addons/test_clientplayback.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mitmproxy/addons/clientplayback.py",
+     "qualname": "ReplayHandler.log",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      124,
+      125
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 49.0,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 1,
+     "rc": 0,
+     "s": 3.9,
+     "truncated": false,
+     "summary": "15 passed, 2 warnings in 2.60s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 42.2,
+     "truncated": false,
+     "summary": "40 failed, 2002 passed, 4 skipped, 23 warnings in 39.73s"
+    }
+   ],
+   "ran": true
+  },
+  {
+   "sha": "f7701d5f6b69e103bcc4995a641447ae70574e99",
+   "base": "0c08a9b7035cefbc962ed1f0bb079e465d64cf9f",
+   "date": "2026-11-14T23:27:21+00:00",
+   "subject": "update mitmproxy-rs (#8615)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "non_executable_units": 0,
+   "units": [],
+   "ran": false
+  },
+  {
+   "sha": "0c08a9b7035cefbc962ed1f0bb079e465d64cf9f",
+   "base": "3da37a52218f47478ae992c49447136c0a44fa54",
+   "date": "2026-11-14T23:05:37+00:00",
+   "subject": "Skip addons that don't implement an event in trigger_event (#8577)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "CHANGELOG.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "mitmproxy/addonmanager.py",
+     "qualname": "AddonManager.trigger_event",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      289,
+      294,
+      295
+     ],
+     "executed_v2": true,
+     "executed_ext": true,
+     "file_measured": true
+    }
+   ],
+   "v2_s": 51.6,
+   "phases": [
+    {
+     "phase": "selected",
+     "n_files": 2,
+     "rc": 0,
+     "s": 5.4,
+     "truncated": false,
+     "summary": "29 passed, 2 warnings in 2.49s"
+    },
+    {
+     "phase": "full",
+     "rc": 1,
+     "s": 43.2,
+     "truncated": false,
+     "summary": "40 failed, 2001 passed, 4 skipped, 23 warnings in 40.71s"
+    }
+   ],
+   "ran": true
+  }
+ ]
+}

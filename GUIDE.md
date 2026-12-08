@@ -8,7 +8,9 @@
 
 | 디렉터리 | 내용 | 상태 |
 | --- | --- | --- |
-| `evc/` | 인라인 MVP. 커밋 전 변경에 대해 실행 증거를 내는 엔진 하나와 표면 넷(CLI, Claude Code hook, 편집기 problem matcher, LSP) | 자동 테스트 9개 통과 |
+| `evc/` | 인라인 MVP. 커밋 전 변경에 대해 실행 증거를 내는 엔진 하나와 표면(CLI, Claude Code hook, problem matcher, LSP) | 자동 테스트 통과 |
+| `vscode/` | VS Code 확장. 밑줄, CodeLens, 줄 표시, 상태 표시줄, 빠른 수정 | 자동 테스트 통과, 실제 VS Code 서버 화면에서 확인 |
+| `docs/SPEC.md` | 동작 명세와 검증표 | |
 | `evc0/` | 0단계 측정 장치. 실제 저장소 20개에서 가설을 잰 스파이크 | 측정 완료, 결과는 `results/` |
 | `microvm/` | microVM guest 이미지 빌드와 네트워크 스크립트 | QEMU `microvm`으로 검증, Firecracker 실행기는 미검증 |
 | `fixtures/` | 직접 만든 연습용 저장소 | |
@@ -16,7 +18,7 @@
 
 `evc`는 LLM을 쓰지 않는다. 전부 결정적 검사다.
 
-요구 사항은 Linux 또는 macOS, git, 그리고 대상 프로젝트의 테스트를 돌릴 Python 3.12 이상과 pytest다. 동작 비교가 `sys.monitoring`(Python 3.12에 추가)을 쓰기 때문이다.
+요구 사항은 Linux 또는 macOS, git, Python 3.12 이상, 그리고 대상 프로젝트의 가상환경에 pytest다. 동작 비교가 `sys.monitoring`(Python 3.12에 추가)을 쓰기 때문이다.
 
 설치:
 
@@ -76,7 +78,7 @@ evc: FAIL. 차단 1, 확인 필요 2, 참고 2. ...
 evc ack 23b16ac9
 ```
 
-`confirm` 항목은 사라진다. `error[crash]`의 id로 같은 명령을 주면 거절된다. 반증은 확인으로 넘길 수 없다.
+`confirm` 항목은 사라진다. `error[crash]`의 id로 같은 명령을 주면 거절된다. 반증은 확인으로 넘길 수 없다. 확인은 그 발견의 그 내용에만 걸리고, commit을 하면 모두 풀린다.
 
 ```bash
 git checkout -- tests/test_core.py && evc check
@@ -115,7 +117,7 @@ evc init --claude
 | 시점 | 하는 일 | 에이전트에게 보이는 것 |
 | --- | --- | --- |
 | `PostToolUse` (Edit, Write 직후) | 방금 고친 파일만 본다. 구문 오류, 테스트 약화. 1초 미만 | 문제가 있으면 즉시 한 줄 |
-| `Stop` (턴 종료 시도) | 전체 검사 | `error`가 있으면 턴 종료를 막고 증거를 준다. 같은 항목은 최대 3번까지 막는다. 나머지는 사실로 한 번 전달해 최종 보고에 담기게 한다 |
+| `Stop` (턴 종료 시도) | 전체 검사 | `error`가 있으면 턴 종료를 막고 증거를 준다. 같은 항목은 최대 3번까지 막는다. 나머지는, 그리고 3번 막고도 남은 `error`는, 사실로 한 번 전달해 최종 보고에 담기게 한다 |
 
 에이전트가 "완료했습니다"라고 말하려는 순간에, 그 말이 맞는지를 변경 전 테스트로 확인하는 것이 요점이다.
 
@@ -125,13 +127,43 @@ evc init --claude
 
 ### 2.3 편집기 인라인
 
-**VS Code, Cursor.** 확장을 설치하지 않는다.
+**VS Code 확장 (권장).** VS Code, Cursor, VSCodium, code-server에서 쓴다. 확장에는 검사 로직이 없고, `evc check --json`의 결과를 화면에 옮기기만 한다.
+
+```bash
+python3 vscode/package_vsix.py
+```
+
+```bash
+code --install-extension vscode/evc-0.3.0.vsix
+```
+
+![VS Code에서 본 evc](docs/img/vscode-inline.png)
+
+| 화면 요소 | 내용 |
+| --- | --- |
+| 밑줄과 Problems 패널 | 발견 하나하나. hover하면 입력과 전후 값이 보이고, 운반한 테스트로 가는 링크가 붙는다 |
+| 함수 위 한 줄 (CodeLens) | 고친 함수의 증거 요약. 누르면 옆 창에 상세가 열린다 |
+| 줄 왼쪽 표시 | 고친 줄이 변경 전 테스트로 실행됐으면 실선, 실행되지 않았으면 점선 |
+| 상태 표시줄 | 차단·확인 필요 건수. 검사 중에는 회전 표시. 누르면 전체 보고 |
+| 빠른 수정 (전구) | `confirm` 항목에서 "의도한 변경으로 확인 (ack)" |
+
+알아 둘 동작:
+
+- **파일이 디스크에서 바뀌면 다시 검사한다.** 이 편집기에서 저장한 것이든, 터미널의 에이전트가 고친 것이든, `git checkout`이든 같다. 에이전트가 일하는 동안 편집기를 열어 두면 증거가 따라 바뀌는 것을 볼 수 있다.
+- **두 번 답한다.** 테스트를 실행하지 않는 검사(구문, 테스트 약화)가 1초 안에 먼저 오고, 전체 검사가 뒤따른다.
+- **새 변경이 진행 중인 검사를 끊는다.** 끊긴 검사의 테스트 프로세스도 함께 끝난다.
+- **신뢰한 폴더에서만 돈다.** 저장소의 테스트를 실행하기 때문에 Restricted Mode에서는 꺼져 있다.
+- **저장 전 편집 중에는** 줄 표시가 사라지고 CodeLens에 "저장 전 결과"가 붙는다.
+
+`evc` 명령이 PATH에 없으면 설정 `evc.command`를 `python3 -m evc`나 가상환경의 경로로 바꾼다. 테스트를 돌릴 Python은 `evc.python`으로 정한다.
+
+**확장을 쓸 수 없는 곳에서는** 확장 없이도 밑줄을 띄울 수 있다.
 
 ```bash
 evc init --vscode
 ```
 
-`.vscode/tasks.json`에 백그라운드 작업 `evc: watch`가 생긴다. 폴더를 열 때 자동으로 시작하도록 되어 있고, 처음 한 번은 "Allow Automatic Tasks"를 허용해야 한다. 수동으로는 명령 팔레트에서 "Tasks: Run Task" → `evc: watch`다. 파일을 저장하면 결과가 해당 줄의 밑줄과 Problems 패널에 나타난다.
+`.vscode/tasks.json`에 백그라운드 작업 `evc: watch`가 생기고, 그 출력을 problem matcher가 진단으로 바꾼다. CodeLens와 줄 표시는 없다.
 
 **Neovim 0.11 이상** (그 밖에 임의의 language server를 받는 편집기):
 
@@ -140,9 +172,7 @@ vim.lsp.config('evc', { cmd = { 'evc', 'lsp' }, filetypes = { 'python' }, root_m
 vim.lsp.enable('evc')
 ```
 
-저장하면 두 번 응답한다. 그 파일의 구문·테스트 약화 검사는 즉시, 테스트를 실행하는 전체 검사는 끝나는 대로 온다.
-
-> 미검증: `evc watch`의 출력 형식과 `evc lsp`의 프로토콜 응답은 자동 테스트로 확인했지만, 실제 VS Code와 Neovim 화면에서 확인하지는 못했다.
+> 확인 범위: 확장은 실제 VS Code 서버(1.149, 웹 빌드)에 설치해 브라우저 자동 조작으로 화면을 확인했다. 위 그림이 그 화면이다. 데스크톱 VS Code, Cursor, Neovim에서는 확인하지 못했다.
 
 ### 2.4 속도에 대해
 

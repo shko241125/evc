@@ -318,3 +318,83 @@ datasette ccc087cc - 0 / 0 Fix flaky mobile footer test: measure after the di
 celery 88615b3f ran 0 / 4 Fix canvas issues with group result order, signatu
 celery 36fd466f - 0 / 0 Fix typos in first-steps-with-django.rst (#11212)
 pipx d3ccd9f1 ran 2 / 19 🐛 fix(venv): check interpreters during maintenance
+datasette 69d63cdb ran 9 / 9 Recalculate static asset hashes and ETags when fil
+datasette c963faf3 - 0 / 0 Dragged column: unbroken side shadows instead of a
+datasette 8f96a203 - 0 / 0 Insert row dialog: "Insert and add another" button
+datasette 61e09d76 - 0 / 0 Drop or paste a CSV, TSV or JSON file onto a datab
+datasette 356ca5c0 - 0 / 0 Write SQL page: Multi-line toggle beside inputs, d
+datasette 07335939 - 0 / 0 Split Playwright tests into tests/browser/, closes
+11:40:55 datasette s1 3eeecaa9 errors: 2 changed fns: 1
+celery d3548df3 ran 7 / 7 Skip revoked or expired queued tasks in non-signal
+pipx 0cfe9310 ran 0 / 1 🐛 fix(python): isolate version probes (#2695)
+11:45:08 datasette s1 60476d51 errors: 0 changed fns: 0
+celery e9239d3d ran 1 / 3 worker: send worker_shutdown on cold shutdown (SIG
+pipx 933335db ran 0 / 1 🔒 fix(preinstall): resolve relative find-links (#2
+pipx d0ebf3e0 - 0 / 32 🐛 fix(pip-args): remove editable options with thei
+pipx 24edf0b6 - 0 / 76 🐛 fix(reinstall): keep backups through recovery (#
+pipx ebf8a841 - 0 / 25 🐛 fix(install): restore preinstalled requirements 
+pipx 91b6c7e4 - 0 / 8 🔒 fix(uv): validate local package paths (#2703)
+pipx 8ab2d33b - 0 / 0 👷 ci: allow slower Linux test installs (#2704)
+pipx e7dea778 - 0 / 10 🐛 fix(pip): run package lookups from the pipx home
+11:49:18 datasette s1 a384ab42 errors: 0 changed fns: 1
+11:50:16 pipx s1 6e9c27e5 errors: 0 changed fns: 0
+celery 90d8e013 ran 1 / 3 Read the Redis result consumer's replies when send
+celery 26ac5f57 - 0 / 0 docs: explain dynamic task replacement workflows (
+11:53:18 pipx s1 04ee7754 errors: 0 changed fns: 0
+11:53:34 datasette s1 69d63cdb errors: 0 changed fns: 0
+11:53:34 datasette done
+11:53:38 saleor env FAILED collected 0
+saleor f2f4d444 - 0 / 3 Fix missing shipping tax in order undiscounted tot
+saleor da46ac5a - 0 / 11 Add externalReference support to ProductMedia (#19
+saleor 2e15a0cf - 0 / 17 Add externalReference lookups to attributes, metad
+saleor fd3a4580 - 0 / 2 Filter product variants by externalReference (#199
+saleor db4d503f - 0 / 0 chore: bump Django v5.2.20 (#20065)
+saleor e41e3857 - 0 / 0 docs: update security policy (#20057)
+saleor d2f08adc - 0 / 0 Drop unused product id query from handle_promotion
+saleor e1ccf4d5 - 0 / 0 build(deps): bump the all-github-action-updates gr
+saleor 4974a295 - 0 / 0 build(deps): bump django-countries from 7.6.1 to 9
+saleor 559428a2 - 0 / 0 build(deps): bump faker from 40.32.0 to 40.43.0 (#
+saleor b8025bac - 0 / 9 Fix deadlock between order line mutations and orde
+saleor 2d5b63d5 - 0 / 2 Fix password reset links expiring while the user h
+saleor f172c777 - 0 / 5 Allow target="_blank" on EditorJS links by default
+saleor 5e1679b1 - 0 / 0 build(deps): upgrade filelock and setuptools (#200
+saleor 6f714faf - 0 / 18 Type parameter modernisation (#20006)
+11:53:54 mitmproxy env ok collected 2056
+mitmproxy ea511942 - 0 / 0 examples: fix ImportError in ntlm_upstream_proxy.p
+mitmproxy 69ae4b20 - 0 / 0 Update to aioquic 1.9.3 (#8679)
+mitmproxy 96f268ee - 0 / 0 build(deps-dev): bump ruff from 0.17.2 to 0.17.6 (
+mitmproxy aee2aad4 - 0 / 0 Fix CI: improve filter input clear behavior and va
+mitmproxy 0ee999bc - 0 / 0 mitmweb: add search input to Options modal (#8635)
+mitmproxy b296f60a ran 3 / 3 Validate mitmweb flow filters on the backend (#833
+mitmproxy a8e2fe53 - 0 / 0 build(deps): bump certifi from 2026.10.23 to 2026.
+mitmproxy c45a741c - 0 / 0 build(deps): bump tornado from 6.5.10 to 6.6.1 (#8
+mitmproxy 191cd6f9 - 0 / 0 build(deps-dev): bump the tox group with 2 updates
+mitmproxy 2c4d853b - 0 / 0 build(deps-dev): bump pyinstaller-hooks-contrib fr
+mitmproxy 04661852 ran 23 / 23 Update to aioquic 1.9.0 (#8642)
+mitmproxy c4919869 - 0 / 0 mitmweb: add clear button to filter inputs (#8626)
+mitmproxy 42332843 ran 1 / 1 Show the traceback when client replay crashes (#86
+mitmproxy f7701d5f - 0 / 0 update mitmproxy-rs (#8615)
+11:56:20 pipx s1 79c33b1b errors: 0 changed fns: 0
+mitmproxy 0c08a9b7 ran 1 / 1 Skip addons that don't implement an event in trigg
+11:57:31 mitmproxy s1 b296f60a errors: 0 changed fns: 0
+11:58:27 mitmproxy s1 04661852 errors: 1 changed fns: 4
+celery e3179b4c ran 1 / 7 Restore a KV-store chord's group only on the part 
+11:59:08 mitmproxy s1 42332843 errors: 0 changed fns: 0
+11:59:24 pipx s1 f05f89e3 errors: 0 changed fns: 0
+11:59:24 pipx done
+12:00:17 mitmproxy s1 0c08a9b7 errors: 0 changed fns: 0
+12:00:17 mitmproxy done
+celery 5c672640 ran 1 / 1 Don't fail to set up the database backend while th
+celery 350025af ran 1 / 1 fix(backends): stop new threads reusing a finished
+celery e6e77e3c ran 1 / 2 fix(app): apply eventlet/gevent patches in Celery.
+celery 659ec759 - 0 / 8 Complete a chord whose header chain ends in a grou
+celery 8fde6a01 - 0 / 6 Stop the result store wait before the worker's own
+celery 0e92f006 - 0 / 1 Fix AttributeError when --autoscale gets a non-int
+celery a651e086 - 0 / 1 fix(worker): store no failure for a task requeued 
+celery ce68a202 - 0 / 1 Merge signature options in chunks apply_async (#11
+12:20:51 celery s1 88615b3f errors: 0 changed fns: 1
+12:25:21 celery s1 d3548df3 errors: 0 changed fns: 0
+12:29:59 celery s1 e9239d3d errors: 0 changed fns: 0
+12:33:35 celery s1 90d8e013 errors: 1 changed fns: 0
+12:33:35 celery done
+12:33:35 all done in 111.2 min

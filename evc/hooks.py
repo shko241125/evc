@@ -8,8 +8,8 @@ Contract (https://code.claude.com/docs/en/hooks):
 What evc does with that:
   after each Edit/Write   parse the file; if it is a test file, compare it with HEAD        (< 1 s)
   when the agent stops    full check. "block" findings keep it working, at most 3 times per
-                          finding. Everything else is told to it once, as facts, so that its
-                          final message to the human can carry them.
+                          finding. Everything else, and a block that was given up on, is told to
+                          it once, as facts, so that its final message to the human can carry them.
 """
 from __future__ import annotations
 
@@ -55,21 +55,33 @@ def post_edit() -> int:
     return 2
 
 
-def stop(budget: float = 90.0) -> int:
+def stop(budget: float = 60.0) -> int:
+    """Decide, from the findings and from what this session was already told, whether the turn may end.
+
+    State is kept per session. A finding that is gone is forgotten, so if it comes back it counts
+    from zero again. Whether Claude Code is already continuing because of a stop hook
+    (`stop_hook_active`) plays no part: what was said is tracked here, finding by finding, and a
+    finding is either still blocking, still unsaid, or done with.
+    """
     data = _input()
     root = _root(data)
     if root is None:
         return 0
     report = engine.check(root, budget=budget)
     diags = report["_diags"]
-    sdir = engine.state_dir(root)
-    sfile = sdir / "hook-state.json"
+    sfile = engine.state_dir(root) / "hook-state.json"
     try:
-        state = json.loads(sfile.read_text())
-    except (OSError, ValueError):
-        state = {}
-    if state.get("session") != data.get("session_id") or state.get("head") != report["head"]:
-        state = dict(session=data.get("session_id"), head=report["head"], blocks={}, told=[])
+        store = json.loads(sfile.read_text())
+        sessions = store["sessions"]
+    except (OSError, ValueError, KeyError, TypeError):
+        sessions = {}
+    sid = str(data.get("session_id") or "-")
+    state = sessions.get(sid)
+    if not state or state.get("head") != report["head"]:
+        state = dict(head=report["head"], blocks={}, told=[])
+    live = {d.id for d in diags}
+    state["blocks"] = {i: n for i, n in state["blocks"].items() if i in live}
+    state["told"] = [i for i in state["told"] if i in live]
 
     blocking = [d for d in diags if d.gate == "block" and state["blocks"].get(d.id, 0) < MAX_BLOCKS_PER_FINDING]
     gave_up = [d for d in diags if d.gate == "block" and d not in blocking]
@@ -81,19 +93,24 @@ def stop(budget: float = 90.0) -> int:
         reason = ["evc: 이 변경에는 해석이 필요 없는 반증이 있다.", render.for_agent(blocking)]
         if rest:
             reason += ["그 밖에 확인된 사실:", render.for_agent(rest, 2500)]
+            state["told"] = sorted(set(state["told"]) | {d.id for d in rest})
         out = {"decision": "block", "reason": "\n".join(reason)}
     else:
         news = [d for d in rest + gave_up if d.id not in state["told"]]
-        # Tell each fact once. stop_hook_active means we are already inside a continuation.
-        if news and not data.get("stop_hook_active"):
+        if news:                          # each fact once; the conversation continues one more step
             state["told"] += [d.id for d in news]
             facts = ["evc 가 커밋되지 않은 변경에 대해 확인한 사실 (사용자에게 아직 보고되지 않았다):",
                      render.for_agent(news)]
             if any(d.gate == "confirm" for d in news):
                 facts.append("confirm 항목은 변경 전 테스트가 고정하던 동작이 바뀐 경우다. "
                              "의도한 변경인지는 사용자만 확정할 수 있다 (evc ack <id>).")
+            if gave_up:
+                facts.append("error 항목은 여러 번 알렸지만 남아 있다. 해결되지 않았다는 사실을 사용자에게 알려야 한다.")
             out = {"hookSpecificOutput": {"hookEventName": "Stop", "additionalContext": "\n".join(facts)}}
-    sfile.write_text(json.dumps(state))
+    sessions[sid] = state
+    for old in list(sessions)[:-8]:       # keep the few most recent sessions
+        del sessions[old]
+    sfile.write_text(json.dumps(dict(sessions=sessions)))
     if out:
         print(json.dumps(out, ensure_ascii=False))
     return 0
@@ -103,6 +120,6 @@ CLAUDE_SETTINGS = {
     "hooks": {
         "PostToolUse": [{"matcher": "Edit|Write|MultiEdit",
                          "hooks": [{"type": "command", "command": "evc hook post-edit", "timeout": 10}]}],
-        "Stop": [{"hooks": [{"type": "command", "command": "evc hook stop", "timeout": 240}]}],
+        "Stop": [{"hooks": [{"type": "command", "command": "evc hook stop", "timeout": 300}]}],
     }
 }

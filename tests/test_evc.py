@@ -58,11 +58,20 @@ def test_untouched_failing_test_is_a_regression(demo):
 
 def test_ack_only_for_confirm_findings(demo):
     report = engine.check(demo, budget=60)
-    ids = {d.kind: d.id for d in report["_diags"]}
-    (demo / ".evc" / "acks.json").write_text(json.dumps([ids["pinned"], ids["crash"]]))
+    by_kind = {d.kind: d for d in report["_diags"]}
+    engine.save_acks(demo, report["head"], {d.id: d.fingerprint for d in (by_kind["pinned"], by_kind["crash"])})
     got = kinds(engine.check(demo, budget=60))
     assert not any(k == "pinned" for k, _ in got)              # a human may accept an intended change
     assert any(k == "crash" for k, _ in got)                   # but not wave a refutation through
+
+
+def test_ack_covers_one_finding_on_one_head(demo):
+    report = engine.check(demo, budget=60)
+    pinned = next(d for d in report["_diags"] if d.kind == "pinned")
+    engine.save_acks(demo, report["head"], {pinned.id: "some-other-content"})
+    assert any(k == "pinned" for k, _ in kinds(engine.check(demo, budget=60)))   # same place, different finding
+    engine.save_acks(demo, "0" * 40, {pinned.id: pinned.fingerprint})
+    assert any(k == "pinned" for k, _ in kinds(engine.check(demo, budget=60)))   # given for another HEAD
 
 
 def test_syntax_error_blocks_and_skips_behaviour(demo):
@@ -92,16 +101,48 @@ def test_post_edit_hook(demo, monkeypatch, capsys):
 
 
 def test_stop_hook_blocks_then_gives_up_then_tells_once(demo, monkeypatch, capsys):
-    payload = dict(cwd=str(demo), session_id="s1", stop_hook_active=False)
-    for _ in range(hooks.MAX_BLOCKS_PER_FINDING):
+    # As Claude Code calls it: after the first block, every later Stop of the turn has stop_hook_active true.
+    for n in range(hooks.MAX_BLOCKS_PER_FINDING):
+        payload = dict(cwd=str(demo), session_id="s1", stop_hook_active=n > 0)
         rc, out, _ = run_hook(hooks.stop, payload, monkeypatch, capsys)
         assert rc == 0 and json.loads(out)["decision"] == "block"
         assert "average_unit_price" in json.loads(out)["reason"]
-    rc, out, _ = run_hook(hooks.stop, payload, monkeypatch, capsys)             # same finding, 4th time: no block
+    payload = dict(cwd=str(demo), session_id="s1", stop_hook_active=True)
+    rc, out, _ = run_hook(hooks.stop, payload, monkeypatch, capsys)             # 4th time: no block, one last word
     ctx = json.loads(out)["hookSpecificOutput"]["additionalContext"]
-    assert "pinned" in ctx and "crash" in ctx
+    assert "crash" in ctx and "해결되지 않았다" in ctx
     rc, out, _ = run_hook(hooks.stop, payload, monkeypatch, capsys)             # already told: silence
     assert out.strip() == ""
+
+
+def test_stop_hook_tells_about_a_test_rewritten_after_a_block(demo, monkeypatch, capsys):
+    subprocess.run(["git", "-C", str(demo), "checkout", "--", "tests/test_core.py"], check=True)
+    core = demo / "src/cart/core.py"
+    core.write_text(core.read_text().replace("    units = sum(item.qty for item in items)\n    return",
+                                             "    units = sum(item.qty for item in items)\n    if units == 0:\n        return 0\n    return"))
+    payload = dict(cwd=str(demo), session_id="s3", stop_hook_active=False)
+    rc, out, _ = run_hook(hooks.stop, payload, monkeypatch, capsys)
+    assert "regress" in json.loads(out)["reason"]                               # untouched test fails: block
+    tc = demo / "tests/test_core.py"
+    tc.write_text(tc.read_text().replace("== 1350", "== 1230"))                 # the agent "fixes" the test
+    payload["stop_hook_active"] = True
+    rc, out, _ = run_hook(hooks.stop, payload, monkeypatch, capsys)
+    assert "pinned" in json.loads(out)["hookSpecificOutput"]["additionalContext"]
+
+
+def test_stop_hook_forgets_a_finding_that_went_away(demo, monkeypatch, capsys):
+    core = demo / "src/cart/core.py"
+    broken = core.read_text()
+    fixed = broken.replace("    units = sum(item.qty for item in items)\n    return",
+                           "    units = sum(item.qty for item in items)\n    if units == 0:\n        return 0\n    return")
+    payload = dict(cwd=str(demo), session_id="s4")
+    for _ in range(hooks.MAX_BLOCKS_PER_FINDING):
+        assert "decision" in json.loads(run_hook(hooks.stop, payload, monkeypatch, capsys)[1])
+    core.write_text(fixed)
+    run_hook(hooks.stop, payload, monkeypatch, capsys)
+    core.write_text(broken)                                                     # it comes back: counts from zero
+    out = run_hook(hooks.stop, payload, monkeypatch, capsys)[1]
+    assert json.loads(out).get("decision") == "block"
 
 
 def test_stop_hook_is_silent_on_a_clean_tree(demo, monkeypatch, capsys):
@@ -152,3 +193,50 @@ def test_failure_after_shared_test_code_changed_is_not_a_block(demo):
     report = engine.check(demo, budget=60)
     assert not [d for d in report["_diags"] if d.gate == "block"], [d.message for d in report["_diags"]]
     assert any(d.kind == "pinned" for d in report["_diags"])
+
+
+def test_test_ids_match_between_full_and_selected_runs(demo):
+    # A second pytest configuration file inside tests/ (rich has one): a run that names test files
+    # picks it up and takes tests/ as its root, a full run takes the repository root. Without a
+    # pinned root the same test gets two different ids and no recorded call can be matched.
+    (demo / "tests/pytest.ini").write_text("[pytest]\n")
+    subprocess.run(["git", "-C", str(demo), "add", "tests/pytest.ini"], check=True)
+    subprocess.run(["git", "-C", str(demo), "commit", "-q", "-m", "second pytest config", "tests/pytest.ini"], check=True)
+    report = engine.check(demo, budget=60)
+    assert report["stats"]["compared"] == 2, report["stats"]
+    assert ("crash", "average_unit_price#raise") in kinds(report)
+
+
+def test_one_broken_test_file_does_not_hide_the_others(demo):
+    # A pre-change test file that cannot even be imported (here: at HEAD already) must not stop the rest.
+    (demo / "tests/test_broken.py").write_text("import module_that_does_not_exist\n\ndef test_x():\n    pass\n")
+    subprocess.run(["git", "-C", str(demo), "add", "tests/test_broken.py"], check=True)
+    subprocess.run(["git", "-C", str(demo), "commit", "-q", "-m", "broken test file", "tests/test_broken.py"], check=True)
+    report = engine.check(demo, budget=60)
+    assert report["stats"]["behavior"] == "ran"
+    assert ("crash", "average_unit_price#raise") in kinds(report)
+    assert not any(k == "regress" for k, _ in kinds(report))
+
+
+def test_lsp_clears_a_quick_finding_once_the_file_is_fixed(demo):
+    server = lsp.Server(io.BytesIO(), io.BytesIO(), budget=60)
+    server.set_root(str(demo))
+    sent = []
+    server.send = sent.append
+    bad = demo / "tests/test_report.py"
+    good = bad.read_text()
+    bad.write_text("def broken(:\n")
+    server.publish(engine.check_file_fast(server.root, "tests/test_report.py"), only_file="tests/test_report.py")
+    bad.write_text(good)
+    server.publish(engine.check_file_fast(server.root, "tests/test_report.py"), only_file="tests/test_report.py")
+    mine = [m["params"]["diagnostics"] for m in sent if m["params"]["uri"].endswith("tests/test_report.py")]
+    assert [len(x) for x in mine] == [1, 0]
+
+
+def test_lsp_uses_the_paths_of_a_client_that_came_through_a_symlink(demo):
+    link = demo.parent / "link"
+    link.symlink_to(demo)
+    server = lsp.Server(io.BytesIO(), io.BytesIO())
+    server.set_root(str(link))
+    assert server.uri("src/cart/core.py") == (link / "src/cart/core.py").as_uri()
+    assert server.rel((link / "src/cart/core.py").as_uri()) == "src/cart/core.py"

@@ -6,12 +6,12 @@
   "runs": [
    {
     "label": "cold",
-    "wall_s": 2.99,
+    "wall_s": 2.61,
     "rc": 0
    },
    {
     "label": "warm",
-    "wall_s": 1.38,
+    "wall_s": 1.23,
     "rc": 0
    }
   ],
@@ -21,8 +21,11 @@
    "compared": 1,
    "unchanged": 1,
    "behavior": "ran",
-   "carriers": 114,
    "base_cached": true,
+   "base_seconds": 0.74,
+   "carriers": 114,
+   "scope": "selected",
+   "head_seconds": 0.8,
    "acknowledged": 0
   },
   "diagnostics": []
@@ -34,12 +37,12 @@
   "runs": [
    {
     "label": "cold",
-    "wall_s": 2.82,
+    "wall_s": 2.15,
     "rc": 0
    },
    {
     "label": "warm",
-    "wall_s": 1.2,
+    "wall_s": 1.23,
     "rc": 0
    }
   ],
@@ -47,12 +50,32 @@
    "changed_files": 5,
    "functions": 4,
    "compared": 4,
-   "unchanged": 4,
+   "unchanged": 3,
    "behavior": "ran",
-   "carriers": 179,
    "base_cached": true,
+   "base_seconds": 0.88,
+   "carriers": 179,
+   "scope": "all",
+   "head_seconds": 0.79,
    "acknowledged": 0
   },
-  "diagnostics": []
+  "diagnostics": [
+   {
+    "kind": "changed",
+    "file": "src/pluggy/_manager.py",
+    "line": 183,
+    "message": "PluginManager.register: 기록된 호출 133개 중 105개에서 결과가 달라졌다",
+    "symbol": "PluginManager.register#changed",
+    "detail": [
+     "입력 {'self': \"<test_parse_hookimpl_override.<locals>.MyPluginManager _inner_hookexec=<function _multicall at 0x?>, _name2dist={}, _name2plugin={}, hook=<pluggy._caller.HookRelay object at 0x?>, project_name='example', trace=<pluggy._tracing.TagTracerSub object at 0x?>>\", 'plugin': '<test_parse_hookimpl_override.<locals>.Plugin >', 'name': 'None'}  기준 '139790831696736'  변경 '140178107530080'",
+     "입력 {'self': \"<PluginManager _inner_hookexec=<function _multicall at 0x?>, _name2dist={}, _name2plugin={}, hook=<pluggy._caller.HookRelay object at 0x?>, project_name='example', trace=<pluggy._tracing.TagTracerSub object at 0x?>>\", 'plugin': '<test_warn_when_deprecated_specified.<locals>.Plugin >', 'name': 'None'}  기준 '139790826799856'  변경 '140178105828080'"
+    ],
+    "related": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "6578b45b",
+    "fingerprint": "53323ebae3ff"
+   }
+  ]
  }
 ]

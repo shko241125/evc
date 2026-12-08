@@ -10,7 +10,9 @@ TEST_DIRS = {"tests", "test", "testing"}
 
 
 def git(root, *args, check=True):
-    p = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, errors="replace")
+    # --no-optional-locks: a background reader must not rewrite the index (`git status` otherwise may).
+    p = subprocess.run(["git", "--no-optional-locks", "-C", str(root), *args], capture_output=True, text=True,
+                       errors="replace")
     if check and p.returncode != 0:
         raise RuntimeError(f"git {' '.join(args)}: {p.stderr.strip()[:300]}")
     return p.stdout
@@ -53,7 +55,7 @@ def changed_paths(root):
 
 def show_head(root, path):
     """File content at HEAD, or None if it did not exist."""
-    p = subprocess.run(["git", "-C", str(root), "show", f"HEAD:{path}"], capture_output=True, text=True,
+    p = subprocess.run(["git", "--no-optional-locks", "-C", str(root), "show", f"HEAD:{path}"], capture_output=True, text=True,
                        errors="replace")
     return p.stdout if p.returncode == 0 else None
 
@@ -69,8 +71,19 @@ def head_hunks(root, path):
     return hunks
 
 
+def in_test_dir(path: str) -> bool:
+    return bool(set(x.lower() for x in Path(path).parts[:-1]) & TEST_DIRS)
+
+
+def named_like_test(path: str) -> bool:
+    name = Path(path).name
+    return name.endswith(".py") and (name.startswith("test_") or name.endswith("_test.py"))
+
+
+def is_conftest(path: str) -> bool:
+    return Path(path).name == "conftest.py"
+
+
 def is_test_path(path: str) -> bool:
-    p = Path(path)
-    name = p.name
-    return bool(set(x.lower() for x in p.parts[:-1]) & TEST_DIRS) or name.startswith("test_") \
-        or name.endswith("_test.py") or name == "conftest.py"
+    """By name alone. The engine refines this with the file's content (see engine.test_side)."""
+    return in_test_dir(path) or named_like_test(path) or is_conftest(path)

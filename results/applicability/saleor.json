@@ -1,0 +1,1365 @@
+{
+ "name": "saleor",
+ "stratum": "service",
+ "env_ok": false,
+ "commits": [
+  {
+   "sha": "f2f4d44476e0237916c37ff3cffcda2e8b87af8e",
+   "base": "da46ac5af72c1e3c46b9297ab0b5a485b600e866",
+   "date": "2026-12-04T11:02:13+01:00",
+   "subject": "Fix missing shipping tax in order undiscounted total (#20058)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "saleor/checkout/tests/test_checkout_complete.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/checkout/tests/test_order_from_checkout.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/checkout/tests/mutations/test_checkout_complete_with_transactions.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/order/tests/mutations/test_order_discount.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/order/tests/test_calculations.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "saleor/checkout/complete_checkout.py",
+     "qualname": "_prepare_order_data",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      715,
+      721
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/checkout/complete_checkout.py",
+     "qualname": "_create_order_from_checkout",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      1518,
+      1524
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/order/calculations.py",
+     "qualname": "_recalculate_with_plugins",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      506,
+      509,
+      536,
+      548,
+      554
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "da46ac5af72c1e3c46b9297ab0b5a485b600e866",
+   "base": "2e15a0cfd3d37dcdc23fdc9d6ebb886b5342ad26",
+   "date": "2026-12-03T12:43:32+01:00",
+   "subject": "Add externalReference support to ProductMedia (#19874) (#20064)",
+   "opaque": [
+    {
+     "file": "saleor/graphql/schema.graphql",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "saleor/graphql/product/tests/mutations/test_product_media_create.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/product/tests/mutations/test_product_media_delete.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/product/tests/mutations/test_product_media_update.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "saleor/graphql/product/mutations/product/product_media_create.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      13,
+      34,
+      52,
+      64
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/product/mutations/product/product_media_create.py",
+     "qualname": "ProductMediaCreate.perform_mutation",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      140,
+      145,
+      149
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/product/mutations/product/product_media_delete.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      7,
+      9,
+      15,
+      20,
+      21,
+      29,
+      30,
+      31
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/product/mutations/product/product_media_delete.py",
+     "qualname": "ProductMediaDelete.perform_mutation",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      40,
+      41
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/product/mutations/product/product_media_update.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      9,
+      11,
+      20,
+      29,
+      34,
+      35,
+      46,
+      47,
+      48
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/product/mutations/product/product_media_update.py",
+     "qualname": "ProductMediaUpdate.perform_mutation",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      57,
+      59,
+      60,
+      61,
+      62,
+      76,
+      77,
+      78,
+      79
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/product/types/products.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1979
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/product/migrations/0216_productmedia_external_reference.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      4,
+      5,
+      9
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/product/migrations/0217_productmedia_external_reference_unique_constraint.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      4,
+      9,
+      11,
+      15
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/product/migrations/0218_merge_20261202_1145.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3,
+      6,
+      7,
+      12
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/product/models.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      598
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "2e15a0cfd3d37dcdc23fdc9d6ebb886b5342ad26",
+   "base": "fd3a4580036e980bb921ecdfe8b5e2c8746ae848",
+   "date": "2026-12-03T09:51:49+01:00",
+   "subject": "Add externalReference lookups to attributes, metadata mutations and stockBulkUpdate results (#19958) (#20063)",
+   "opaque": [
+    {
+     "file": "saleor/graphql/schema.graphql",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "saleor/graphql/attribute/tests/queries/test_attribute_where.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/meta/tests/mutations/test_external_reference.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/warehouse/tests/bulk_mutations/test_stock_bulk_update.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 1,
+   "units": [
+    {
+     "file": "saleor/graphql/attribute/filters.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      14,
+      276
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/attribute/filters.py",
+     "qualname": "filter_attribute_external_reference",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      233
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/enums.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      29
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/base.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      20,
+      22,
+      23,
+      24,
+      26,
+      62
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/base.py",
+     "qualname": "object_id_argument",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      32
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/base.py",
+     "qualname": "external_reference_argument",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      41
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/base.py",
+     "qualname": "external_reference_type_argument",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      49
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/base.py",
+     "qualname": "BaseMetadataMutation.mutate",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      189
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/base.py",
+     "qualname": "BaseMetadataMutation.resolve_external_reference",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      248,
+      249,
+      250,
+      257,
+      258,
+      259,
+      268,
+      269,
+      270,
+      280,
+      283,
+      284,
+      286,
+      287,
+      288
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/delete_metadata.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      9,
+      29,
+      30,
+      31
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/delete_private_metadata.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      6,
+      26,
+      27,
+      28
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/update_metadata.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3,
+      8,
+      28,
+      29,
+      30
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/mutations/update_private_metadata.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      5,
+      25,
+      26,
+      27
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/meta/permissions.py",
+     "qualname": "external_reference_lookup_permissions",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      409,
+      410,
+      415
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/warehouse/bulk_mutations/stock_bulk_update.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      18,
+      41,
+      49
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/warehouse/bulk_mutations/stock_bulk_update.py",
+     "qualname": "StockBulkUpdate.get_results",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      431
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/warehouse/bulk_mutations/stock_bulk_update.py",
+     "qualname": "StockBulkUpdate.perform_mutation",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      451,
+      452,
+      466,
+      480
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "fd3a4580036e980bb921ecdfe8b5e2c8746ae848",
+   "base": "db4d503fa2d4cb23486dba4e04bc60a616e706f5",
+   "date": "2026-12-03T09:41:31+01:00",
+   "subject": "Filter product variants by externalReference (#19905) (#20062)",
+   "opaque": [
+    {
+     "file": "saleor/graphql/schema.graphql",
+     "category": "other-code"
+    }
+   ],
+   "skipped": [
+    {
+     "file": "saleor/graphql/product/tests/queries/test_product_query.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/product/tests/queries/test_product_variants_query_with_where.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "saleor/graphql/product/filters/product_variant.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      18,
+      105,
+      112
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/product/filters/product_variant.py",
+     "qualname": "ProductVariantWhere.filter_external_reference",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      151
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "db4d503fa2d4cb23486dba4e04bc60a616e706f5",
+   "base": "e41e385707866e76b8be3ccca0e49da4c7341a53",
+   "date": "2026-12-02T16:17:06+01:00",
+   "subject": "chore: bump Django v5.2.20 (#20065)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "e41e385707866e76b8be3ccca0e49da4c7341a53",
+   "base": "d2f08adcb5a3ab90d29ca2b7a4ea35bcadcc2947",
+   "date": "2026-12-02T10:07:40+01:00",
+   "subject": "docs: update security policy (#20057)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "SECURITY.md",
+     "category": "doc",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "d2f08adcb5a3ab90d29ca2b7a4ea35bcadcc2947",
+   "base": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+   "date": "2026-11-30T07:51:42+01:00",
+   "subject": "Drop unused product id query from handle_promotion_toggle (#20046)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "saleor/discount/tasks.py",
+     "category": "py-aux",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/discount/tests/test_tasks.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+   "base": "4974a295ddd33b1a34ebac1b1d6c0730d7edc8ee",
+   "date": "2026-11-20T13:18:25+01:00",
+   "subject": "build(deps): bump the all-github-action-updates group across 1 directory with 5 updates (#20038)",
+   "opaque": [
+    {
+     "file": ".github/workflows/bump-dependencies.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/create-tag-with-release-pr.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/dispatch-release-pr-manually.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/e2e.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/linters.yaml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/publish-containers.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/publish-load-test.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/test-migrations-compatibility.yml",
+     "category": "ci"
+    },
+    {
+     "file": ".github/workflows/tests.yaml",
+     "category": "ci"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "4974a295ddd33b1a34ebac1b1d6c0730d7edc8ee",
+   "base": "559428a21ccc014afc56825e91dde3436d71e37a",
+   "date": "2026-11-19T14:17:06+01:00",
+   "subject": "build(deps): bump django-countries from 7.6.1 to 9.1.0 (#20003)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "saleor/graphql/schema.graphql",
+     "category": "other-code"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "559428a21ccc014afc56825e91dde3436d71e37a",
+   "base": "b8025bac2a0bdcf9f23e65be1db72e6b7ecfe043",
+   "date": "2026-11-19T13:30:56+01:00",
+   "subject": "build(deps): bump faker from 40.32.0 to 40.43.0 (#20004)",
+   "opaque": [
+    {
+     "file": "pyproject.toml",
+     "category": "build"
+    },
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "b8025bac2a0bdcf9f23e65be1db72e6b7ecfe043",
+   "base": "2d5b63d5a3569754448edb40a444acb7a388da6f",
+   "date": "2026-11-16T15:19:11+01:00",
+   "subject": "Fix deadlock between order line mutations and order price recalculation (#20017) (#20030)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "saleor/graphql/order/tests/mutations/test_order_discount.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/order/tests/mutations/test_order_line_delete.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/order/tests/mutations/test_order_line_update.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/graphql/order/tests/mutations/test_order_lines_create.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/order/tests/test_calculations.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    },
+    {
+     "file": "saleor/tests/fixtures.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "saleor/graphql/order/mutations/order_line_delete.py",
+     "qualname": "OrderLineDelete.perform_mutation",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      68
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/order/mutations/order_line_discount_remove.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      7
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/order/mutations/order_line_discount_remove.py",
+     "qualname": "OrderLineDiscountRemove.perform_mutation",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      53,
+      57
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/order/mutations/order_line_discount_update.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      7
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/order/mutations/order_line_discount_update.py",
+     "qualname": "OrderLineDiscountUpdate.perform_mutation",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      66,
+      70
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/order/mutations/order_line_update.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      9
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/order/mutations/order_line_update.py",
+     "qualname": "OrderLineUpdate.save",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      89,
+      93,
+      95,
+      101
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/order/mutations/order_lines_create.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      14
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/order/mutations/order_lines_create.py",
+     "qualname": "OrderLinesCreate.perform_mutation",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      202,
+      206
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "2d5b63d5a3569754448edb40a444acb7a388da6f",
+   "base": "f172c77763ecbc8ea9b4c886058f92e2c83afdf2",
+   "date": "2026-11-16T13:36:15+01:00",
+   "subject": "Fix password reset links expiring while the user has a session (#20018)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "saleor/graphql/account/tests/mutations/authentication/test_set_password.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "saleor/core/tokens.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      34,
+      75,
+      78,
+      83,
+      89
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/core/tokens.py",
+     "qualname": "SessionIndependentTokenGenerator._make_hash_value",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      47
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "f172c77763ecbc8ea9b4c886058f92e2c83afdf2",
+   "base": "5e1679b1e91f76ac9fd553a62adeffb6e9acf5c3",
+   "date": "2026-11-16T13:14:19+01:00",
+   "subject": "Allow target=\"_blank\" on EditorJS links by default (#20028)",
+   "opaque": [],
+   "skipped": [
+    {
+     "file": "saleor/core/editorjs/tests/test_editorjs.py",
+     "category": "py-test",
+     "reason": "not a unit"
+    }
+   ],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "saleor/core/cleaners/editorjs.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      11,
+      21,
+      22,
+      26,
+      40
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/core/cleaners/editorjs.py",
+     "qualname": "EditorJsCleanerSettings.reload",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      44,
+      46,
+      47,
+      50,
+      51,
+      53,
+      54,
+      58,
+      59,
+      60,
+      61,
+      62
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/core/cleaners/editorjs.py",
+     "qualname": "EditorJsCleanerSettings.parse",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      66
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/core/editorjs/cleaners.py",
+     "qualname": "_clean_text",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      107
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/settings.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      32,
+      1253
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  },
+  {
+   "sha": "5e1679b1e91f76ac9fd553a62adeffb6e9acf5c3",
+   "base": "6f714faf25f3dbdd6ee2cbc2427b40cc890990c5",
+   "date": "2026-11-13T15:55:51+01:00",
+   "subject": "build(deps): upgrade filelock and setuptools (#20016)",
+   "opaque": [
+    {
+     "file": "uv.lock",
+     "category": "build"
+    }
+   ],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": []
+  },
+  {
+   "sha": "6f714faf25f3dbdd6ee2cbc2427b40cc890990c5",
+   "base": "b6b478571dc8ee76b03185ddadc3f1f1ee3158b2",
+   "date": "2026-11-12T16:05:31+01:00",
+   "subject": "Type parameter modernisation (#20006)",
+   "opaque": [],
+   "skipped": [],
+   "ran": false,
+   "over_cap": false,
+   "non_executable_units": 0,
+   "units": [
+    {
+     "file": "saleor/core/prices.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/core/utils/update_mutation_manager.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      2
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/core/utils/update_mutation_manager.py",
+     "qualname": "InstanceTracker.__init__",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      19
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/discount/utils/manual_discount.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      2
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/account/dataloaders.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3,
+      178
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/core/context.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3,
+      83,
+      92,
+      97
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/core/dataloaders.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      3
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/core/federation/entities.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      1
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/core/federation/entities.py",
+     "qualname": "federated_entity",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      7
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/core/federation/entities.py",
+     "qualname": "federated_entity.federate_entity",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      9
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/core/mutations.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      6,
+      140,
+      285,
+      298,
+      311,
+      403
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/core/mutations.py",
+     "qualname": "BaseMutation._get_node_by_pk",
+     "kind": "function",
+     "deletion_only": false,
+     "probes": [
+      240
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/site/dataloaders.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      2
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/site/dataloaders.py",
+     "qualname": "load_site_callback",
+     "kind": "function",
+     "deletion_only": true,
+     "probes": [
+      71
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/graphql/translations/dataloaders.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      1
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/webhook/response_schemas/shipping.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      3
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/webhook/response_schemas/utils/annotations.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": true,
+     "probes": [
+      23
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    },
+    {
+     "file": "saleor/webhook/transport/synchronous/transport.py",
+     "qualname": "<module>",
+     "kind": "module",
+     "deletion_only": false,
+     "probes": [
+      4
+     ],
+     "executed_v2": false,
+     "executed_ext": false,
+     "file_measured": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+[
+ {
+  "repo": "pre-commit",
+  "sha": "860d07d18211a0154ffaa4e77bf2a43c2b2473a9",
+  "subject": "don't leak GIT_* env into `npm install` for `language: node`",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 181.81,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 62.85,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 60.45,
+   "carriers": 3,
+   "scope": "all",
+   "head_seconds": 62.43,
+   "balance": {
+    "tests": 478,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 1
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "pre_commit/languages/node.py",
+    "line": 77,
+    "message": "install_environment: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 2, 불안정한 호출 1)",
+    "symbol": "install_environment",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2a1d6e55",
+    "fingerprint": "da1869748b48",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "pre_commit/languages/node.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "9f1afb01",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "pre_commit/languages/node.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f2fb0f7c",
+    "fingerprint": "50c0d6a7e4b8",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ }
+]

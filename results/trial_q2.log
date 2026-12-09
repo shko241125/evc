@@ -45,3 +45,15 @@ datasette 69d63cdb [167.1, 113.1] {'integrity': 3, 'unverified': 3, 'note': 3} |
 httpie 2ef4a57d [185.11, 83.2] {'note': 2} | Fix/refactor default cert loading
 httpie ff742581 [145.88, 36.56] {'note': 1} | Cleanup default cert loading
 httpie fd30c4ef [155.84, 62.21] {'note': 2} | Explicitly load default certificates when creating
+pre-commit 860d07d1 [181.81, 62.85] {'unverified': 1, 'note': 2} | don't leak GIT_* env into `npm install` for `langu
+celery 88615b3f [82.96, 3.88] {'unverified': 4, 'note': 1} | Fix canvas issues with group result order, signatu
+celery d3548df3 [205.35, 137.87] {'unverified': 4, 'note': 4} | Skip revoked or expired queued tasks in non-signal
+celery e9239d3d [188.91, 123.1] {'unverified': 2, 'note': 4} | worker: send worker_shutdown on cold shutdown (SIG
+celery 90d8e013 [205.54, 108.29] {'unverified': 4, 'note': 3} | Read the Redis result consumer's replies when send
+celery e3179b4c [211.52, 114.14] {'unverified': 4, 'note': 3} | Restore a KV-store chord's group only on the part 
+celery 5c672640 [88.16, 5.77] {'unverified': 1, 'note': 1} | Don't fail to set up the database backend while th
+pipx 6e9c27e5 [62.46, 62.21] {'note': 2} | 🐛 fix(venv): report files in place of environments
+pipx 04ee7754 [61.99, 62.02] {'note': 2} | 🐛 fix(inspect): count only other active packages a
+pipx 79c33b1b [62.39, 62.09] {'note': 2} | 🐛 fix(list): identify standalone Python by its res
+pipx f05f89e3 [66.52, 66.05] {'integrity': 20, 'note': 2} | 🐛 fix(pipx): preserve managed app state (#2705)
+pipx b638520f [63.38, 63.26] {'note': 2} | 🐛 fix(pip): reject conflicting upload cutoffs (#26

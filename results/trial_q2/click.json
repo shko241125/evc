@@ -1,0 +1,540 @@
+[
+ {
+  "repo": "click",
+  "sha": "34e513b402804d0ab489b586ab3d7eb90a261bda",
+  "subject": "Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 17.66,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 7.54,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 0,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.16
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 7.06,
+   "carriers": 0,
+   "scope": "all",
+   "head_seconds": 7.03,
+   "balance": {
+    "tests": 2626,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "click",
+  "sha": "884772088134d701385458a99bb6da0a5bb80d42",
+  "subject": "Use `t.Self` and `catch_warnings()` filter arguments",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 11.33,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.65,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 7,
+   "functions": 5,
+   "compared": 3,
+   "unchanged": 3,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.12
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 6.67,
+   "carriers": 73,
+   "scope": "selected",
+   "head_seconds": 0.53,
+   "balance": {
+    "tests": 73,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/click/_compat.py",
+    "line": 476,
+    "message": "_AtomicFile.__enter__: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "_AtomicFile.__enter__",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f75f0503",
+    "fingerprint": "c839ffbc0274",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "src/click/utils.py",
+    "line": 179,
+    "message": "_LazyFile.__enter__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+    "symbol": "_LazyFile.__enter__",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "004462fe",
+    "fingerprint": "ac125f1ba673",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "click",
+  "sha": "a2b9b2f29580aa253fdbc210718f047a1e98b916",
+  "subject": "Drop support for Python 3.10",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 23.27,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 8.83,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 33,
+   "functions": 5,
+   "compared": 5,
+   "unchanged": 5,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.15
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 7.76,
+   "carriers": 1293,
+   "scope": "all",
+   "head_seconds": 7.64,
+   "balance": {
+    "tests": 2623,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "click",
+  "sha": "7996a89c5a4ce1c451e2e1c9c5a00eb0c844d4ce",
+  "subject": "Help pages no longer break a line within a hyphenated word",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 19.69,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 8.34,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 6,
+   "functions": 2,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.15
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 7.25,
+   "carriers": 267,
+   "scope": "all",
+   "head_seconds": 6.83,
+   "balance": {
+    "tests": 2448,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "src/click/_textwrap.py",
+    "line": 20,
+    "message": "변경 전 테스트 175개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: test_ansi_re_matches_whole_sequence[\\x1b[0 q], test_ansi_re_matches_whole_sequence[\\x1b[0m], test_ansi_re_matches_whole_sequence[\\x1b[1;1H] 외. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "tests/test_compat.py#tests",
+    "detail": [
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[0 q]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[0m]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[1;1H]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[1;24r]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[1;38:2::255:0:0m]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[1m]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[2 q]",
+     "tests/test_compat.py::test_ansi_re_matches_whole_sequence[\\x1b[200~]"
+    ],
+    "related": [
+     {
+      "file": "tests/test_compat.py",
+      "line": 242,
+      "message": "입력을 운반한 테스트 test_ansi_re_matches_whole_sequence"
+     },
+     {
+      "file": "tests/test_compat.py",
+      "line": 242,
+      "message": "입력을 운반한 테스트 test_ansi_re_matches_whole_sequence"
+     },
+     {
+      "file": "tests/test_compat.py",
+      "line": 242,
+      "message": "입력을 운반한 테스트 test_ansi_re_matches_whole_sequence"
+     }
+    ],
+    "at_line": false,
+    "level": "restrict",
+    "files": [
+     "CHANGES.md",
+     "docs/documentation.md",
+     "src/click/_textwrap.py",
+     "src/click/formatting.py",
+     "tests/test_compat.py"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "7496a157",
+    "fingerprint": "21c391c22595",
+    "code": "C0001",
+    "rule": "pinned",
+    "help": "의도한 변경이면 사람이 직접 `evc ack 7496a157`. 아니면 코드를 되돌린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_compat.py",
+    "line": 248,
+    "message": "테스트 test_truncate_visible 이(가) 삭제됐다",
+    "symbol": "test_truncate_visible",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "b0b674ea",
+    "fingerprint": "e17685695117",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack b0b674ea`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_formatting.py",
+    "line": 503,
+    "message": "테스트 test_write_usage_styled_prefix_keeps_options_on_one_line 이(가) 삭제됐다",
+    "symbol": "test_write_usage_styled_prefix_keeps_options_on_one_line",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "96b5508a",
+    "fingerprint": "78a196eb39e8",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack 96b5508a`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "src/click/formatting.py",
+    "line": 31,
+    "message": "wrap_text: 기록된 호출 594개 중 2개에서 결과가 달라졌다",
+    "symbol": "wrap_text#changed",
+    "detail": [
+     "입력 {'text': \"'\\\\x1b[31mabcdefghij\\\\x1b[0m'\", 'width': '5', 'initial_indent': \"''\", 'subsequent_indent': \"''\", 'preserve_paragraphs': 'False'}  기준 '\\x1b[31mabcde\\nfghij\\x1b[0m'  변경 '\\x1b[31mabcdefghij\\x1b[0m'",
+     "입력 {'text': \"'abcdefghij'\", 'width': '5', 'initial_indent': \"''\", 'subsequent_indent': \"''\", 'preserve_paragraphs': 'False'}  기준 'abcde\\nfghij'  변경 'abcdefghij'"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "76316ffc",
+    "fingerprint": "5555ed392db6",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "src/click/_textwrap.py",
+    "line": 20,
+    "message": "TextWrapper._wrap_chunks: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 599, 불안정한 호출 0)",
+    "symbol": "TextWrapper._wrap_chunks",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "63e2fff7",
+    "fingerprint": "ff19d89b0206",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "src/click/_textwrap.py",
+    "line": 39,
+    "message": "TextWrapper._wrap_chunks: 변경한 줄 39 이(가) 실행되지 않았다",
+    "symbol": "TextWrapper._wrap_chunks#lines",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "729b5b08",
+    "fingerprint": "e295a85e6155",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "click",
+  "sha": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+  "subject": "Add `context_settings` parameter to `CliRunner.invoke`",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 18.86,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 5.01,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.12
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 6.79,
+   "carriers": 1214,
+   "scope": "selected",
+   "head_seconds": 4.23,
+   "balance": {
+    "tests": 1214,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "click",
+  "sha": "df7fe0b97297d07748dc2f88008e2bd136e0cf43",
+  "subject": "Remove issue and PR references outside the changelog",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 17.54,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 8.54,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 26,
+   "functions": 0,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.12
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 6.73,
+   "carriers": 0,
+   "scope": "all",
+   "head_seconds": 6.76,
+   "balance": {
+    "tests": 2434,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ }
+]

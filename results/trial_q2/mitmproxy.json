@@ -1,0 +1,732 @@
+[
+ {
+  "repo": "mitmproxy",
+  "sha": "b296f60a2c0c99a6e9be18798a185ec3920e7b42",
+  "subject": "Validate mitmweb flow filters on the backend (#8331)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 105.45,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 55.76,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 7,
+   "functions": 2,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "languages": {
+    "js (web)": {
+     "level": 2,
+     "base_cached": false,
+     "tests": 0,
+     "base_seconds": 0.1
+    }
+   },
+   "compilers": {
+    "mypy": {
+     "base": 82,
+     "head": 82,
+     "new": 0,
+     "seconds": 0.25
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 30.54,
+   "carriers": 2,
+   "scope": "all",
+   "head_seconds": 31.65,
+   "balance": {
+    "tests": 2045,
+    "candidates": 40,
+    "leak": 0,
+    "growth": 0,
+    "collections": 44
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "integrity",
+    "file": "web/src/js/__tests__/components/Header/FilterInputSpec.tsx",
+    "line": 1,
+    "message": "테스트 5개가 사라졌다: should handle change, should handle focus, should handle getDesc",
+    "symbol": "<removed>",
+    "detail": [
+     "should handle change",
+     "should handle focus",
+     "should handle getDesc",
+     "should handle isValid",
+     "should handle selectFilter"
+    ],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "d6dd3bac",
+    "fingerprint": "70d77d1fd8e7",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack d6dd3bac`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/tools/web/app.py",
+    "line": 377,
+    "message": "FilterDescription.get: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "FilterDescription.get",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "3c06e4fc",
+    "fingerprint": "3f0435bdb392",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/tools/web/app.py",
+    "line": 508,
+    "message": "ClientConnection.on_message: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 5)",
+    "symbol": "ClientConnection.on_message",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "c18fc862",
+    "fingerprint": "ee9408fb1c32",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/tools/web/app.py",
+    "line": 518,
+    "message": "ClientConnection.on_message: 변경한 줄 518 이(가) 실행되지 않았다",
+    "symbol": "ClientConnection.on_message#lines",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f4586e59",
+    "fingerprint": "8317f3022a36",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "web/src/js/components/Header/FilterInput.tsx",
+    "line": 1,
+    "message": "기준 버전에서 실행된 테스트가 없다. ",
+    "symbol": "<no-tests-js_web>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "8097be7a",
+    "fingerprint": "fde911293854",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "mitmproxy",
+  "sha": "046618526875cad96d23043bef78b3ffd422b033",
+  "subject": "Update to aioquic 1.9.0 (#8642)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 150.13,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 71.54,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 6,
+   "functions": 18,
+   "compared": 2,
+   "unchanged": 0,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 82,
+     "head": 82,
+     "new": 0,
+     "seconds": 0.22
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 44.87,
+   "carriers": 40,
+   "scope": "all",
+   "head_seconds": 31.99,
+   "balance": {
+    "tests": 2001,
+    "candidates": 97,
+    "leak": 0,
+    "growth": 0,
+    "collections": 44,
+    "cut": 57
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 55,
+    "message": "변경 전 테스트 1개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: test_fail_without_header. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "MockQuic.__init__#tests",
+    "detail": [
+     "test/mitmproxy/proxy/layers/http/test_http3.py::test_fail_without_header"
+    ],
+    "related": [
+     {
+      "file": "test/mitmproxy/proxy/layers/http/test_http3.py",
+      "line": 392,
+      "message": "입력을 운반한 테스트 test_fail_without_header"
+     }
+    ],
+    "at_line": true,
+    "level": "restrict",
+    "files": [
+     "CHANGELOG.md",
+     "mitmproxy/proxy/layers/http/_http3.py",
+     "mitmproxy/proxy/layers/http/_http_h3.py",
+     "pyproject.toml",
+     "test/mitmproxy/proxy/layers/http/test_http3.py",
+     "uv.lock"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "c7b10458",
+    "fingerprint": "6efa1f246f64",
+    "code": "C0001",
+    "rule": "pinned",
+    "help": "의도한 변경이면 사람이 직접 `evc ack c7b10458`. 아니면 코드를 되돌린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 63,
+    "message": "Http3Connection._handle_event: 기록된 호출 313개 중 38개에서 결과가 달라졌다",
+    "symbol": "Http3Connection._handle_event#changed",
+    "detail": [
+     "입력 {'self': 'Http3Server()', 'event': \"QuicStreamDataReceived(client on 0, [end_stream] b'\\\\x01.\\\\x00\\\\x00\\\\xd7P\\\\x90/\\\\x91\\\\xd3]\\\\x05^\\\\x93&\\\\x9a\\\\xec?\\\\x9fK\\\\x9e\\\\xc9\\\\xbf\\\\xd1Q\\\\x84a%B\\\\x7f/\\\\x00\\\\xf2\\\\xb5\\\\x85\\\\xediP\\\\x9f\\\\x88\\\\xe9j\\\\x139G!lG')\"}  기준 raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'  변경 gen-done yields=['Receive(RequestHeaders(stream_id=0, request=Request(GET example.mitmproxy.org:443/test), end_stream=True, replay_flow=None))', 'Receive(RequestEndOfMessage(stream_id=0))', \"SendQuicStreamData(client on 11, b'')\"]",
+     "입력 {'self': 'Http3Server()', 'event': \"QuicStreamDataReceived(client on 0, [end_stream] b'\\\\x01\\\\x0e\\\\x00\\\\x00\\\\xcf\\\\xc1P\\\\x88/\\\\x91\\\\xd3]\\\\x05\\\\\\\\\\\\x87\\\\xa7')\"}  기준 raises AttributeError: 'MockQuic' object has no attribute 'can_send_stream_data'  변경 gen-done yields=[\"SendQuicStreamData(client on 11, b'')\", \"CloseQuicConnection({'connection': Client({'id': '…c7937f', 'address': None, 'peername': ('client', 1234), 'sockname': ('127.0.0.1', 8080), 'state': <ConnectionState.OPEN: 3>, 'transport_protocol': 'u...<429 chars>\"]"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "83205d49",
+    "fingerprint": "8cfff6d92f36",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 347,
+    "message": "Http3Client._handle_event: 기록된 호출 40개 중 5개에서 결과가 달라졌다",
+    "symbol": "Http3Client._handle_event#changed",
+    "detail": [
+     "입력 {'self': 'Http3Client()', 'event': 'RequestHeaders(stream_id=1, request=Request(GET example.com:80/), end_stream=True, replay_flow=None)'}  기준 raises AttributeError: 'MockQuic' object has no attribute 'is_closing'  변경 gen-done yields=[\"SendQuicStreamData(server on 6, b'')\", \"SendQuicStreamData(server on 0, [end_stream] b'\\\\x01\\\\x06\\\\x00\\\\x00\\\\xd1\\\\xd6\\\\xc1\\\\xc4')\"]",
+     "입력 {'self': 'Http3Client()', 'event': 'RequestEndOfMessage(stream_id=1)'}  기준 raises AttributeError: 'MockQuic' object has no attribute 'is_closing'  변경 gen-done yields=[\"Log('Received RequestEndOfMessage(stream_id=0) unexpectedly: Cannot send data before the headers', info)\"]"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "2e109780",
+    "fingerprint": "73eda9b44d06",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 85,
+    "message": "Http3Connection._handle_event: 변경한 줄 85, 86, 91, 92 이(가) 실행되지 않았다",
+    "symbol": "Http3Connection._handle_event#lines",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f18cb44c",
+    "fingerprint": "5300bae31e00",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 256,
+    "message": "Http3Connection.fail_unencodable_stream: 실행은 됐지만 어느 테스트의 호출인지 가릴 수 없어 비교하지 못했다",
+    "symbol": "Http3Connection.fail_unencodable_stream",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "46a76ef6",
+    "fingerprint": "e89730a4e398",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 55,
+    "message": "MockQuic.__init__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 41)",
+    "symbol": "MockQuic.__init__",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f7ed9553",
+    "fingerprint": "b76a12e5b8b9",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 72,
+    "message": "MockQuic.close: 실행은 됐지만 어느 테스트의 호출인지 가릴 수 없어 비교하지 못했다",
+    "symbol": "MockQuic.close",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "74b65950",
+    "fingerprint": "daca3aadf678",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 87,
+    "message": "MockQuic.get_next_available_stream_id: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 128)",
+    "symbol": "MockQuic.get_next_available_stream_id",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fef9d808",
+    "fingerprint": "156fb8db8d5f",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 94,
+    "message": "MockQuic.reset_stream: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+    "symbol": "MockQuic.reset_stream",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "373e4daa",
+    "fingerprint": "4f2a27055cc2",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 98,
+    "message": "MockQuic.send_stream_data: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 205)",
+    "symbol": "MockQuic.send_stream_data",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2fffe398",
+    "fingerprint": "9de2e09a03ac",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 140,
+    "message": "LayeredH3Connection.__init__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 41)",
+    "symbol": "LayeredH3Connection.__init__",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "dab349e9",
+    "fingerprint": "3538782833c7",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 158,
+    "message": "LayeredH3Connection._closed: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 266, 불안정한 호출 0)",
+    "symbol": "LayeredH3Connection._closed",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "78714329",
+    "fingerprint": "9a8c9c8d547f",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 200,
+    "message": "LayeredH3Connection.handle_stream_event: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 266, 불안정한 호출 0)",
+    "symbol": "LayeredH3Connection.handle_stream_event",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d391ea8c",
+    "fingerprint": "08d6989a8e19",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/proxy/layers/http/_http_h3.py",
+    "line": 219,
+    "message": "LayeredH3Connection.handle_stream_event: 변경한 줄 219 이(가) 실행되지 않았다",
+    "symbol": "LayeredH3Connection.handle_stream_event#lines",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "31429ba0",
+    "fingerprint": "22dcb663b075",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "mitmproxy/proxy/layers/http/_http3.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 테스트 1개(test_reverse_quic_datagram)는 끝난 뒤 남는 것이 늘어 보였지만, 단독으로 두 번 돌리니 두 번째에는 더 남지 않았다. 한 번 만들어 두고 쓰는 자원이거나, 앞선 테스트에 달린 경우다. 후보가 많아 57개는 다시 재지 않았다",
+    "symbol": "<balance-unsure>",
+    "detail": [
+     "test/mitmproxy/addons/test_proxyserver.py::test_reverse_quic_datagram"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f5a47be9",
+    "fingerprint": "314a431ef9bb",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "mitmproxy",
+  "sha": "423328435b6a1e300badc17d3ec81837335d5d9e",
+  "subject": "Show the traceback when client replay crashes (#8614)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 76.24,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 3.8,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 82,
+     "head": 82,
+     "new": 0,
+     "seconds": 0.34
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 43.38,
+   "carriers": 9,
+   "scope": "selected",
+   "head_seconds": 2.65,
+   "balance": {
+    "tests": 9,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 1
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "mitmproxy/addons/clientplayback.py",
+    "line": 116,
+    "message": "ReplayHandler.log: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 22)",
+    "symbol": "ReplayHandler.log",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "9d311fbe",
+    "fingerprint": "db1594bdf31f",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   }
+  ]
+ },
+ {
+  "repo": "mitmproxy",
+  "sha": "0c08a9b7035cefbc962ed1f0bb079e465d64cf9f",
+  "subject": "Skip addons that don't implement an event in trigger_event (#8577)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 112.28,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 19.94,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 82,
+     "head": 82,
+     "new": 0,
+     "seconds": 0.3
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 42.42,
+   "carriers": 59,
+   "scope": "selected",
+   "head_seconds": 18.61,
+   "balance": {
+    "tests": 58,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 25
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ }
+]

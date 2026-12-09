@@ -1,0 +1,92 @@
+[
+ {
+  "repo": "attrs",
+  "sha": "5079a77d5e4a6ba394611f54aee3be649ef41837",
+  "subject": "typing: Add `__call__` to the `attrs.Converter` stubs (#1675)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 44.25,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 51.86,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 13.64,
+   "carriers": 0,
+   "scope": "all",
+   "head_seconds": 11.59,
+   "balance": {
+    "tests": 1422,
+    "candidates": 191,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0,
+    "cut": 151
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "typing_tests/converters.py",
+    "line": 104,
+    "message": "check_converter: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "check_converter",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "0dbaa3be",
+    "fingerprint": "08b000eef0bd",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "typing_tests/converters.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 다시 재는 실행이 시간 안에 끝나지 않아 일부는 재지 못했다. 후보가 많아 151개는 다시 재지 않았다",
+    "symbol": "<balance-unsure>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "50c89c28",
+    "fingerprint": "724bdb217644",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ }
+]

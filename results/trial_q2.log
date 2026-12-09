@@ -2,3 +2,46 @@ pluggy ae49d274 [2.92, 1.37] clean | Detect a staticmethod hookspec on an instan
 pluggy 773d8282 [2.29, 1.32] {'changed': 1} | Keep a staticmethod's first parameter when it is n
 click 34e513b4 [17.66, 7.54] clean | Drop `Sentinel.__copy__` and `__deepcopy__`, test 
 click 88477208 [11.33, 1.65] {'unverified': 2} | Use `t.Self` and `catch_warnings()` filter argumen
+click a2b9b2f2 [23.27, 8.83] clean | Drop support for Python 3.10
+click 7996a89c [19.69, 8.34] {'pinned': 1, 'integrity': 2, 'changed': 1, 'unverified': 2} | Help pages no longer break a line within a hyphena
+click 90a2973f [18.86, 5.01] clean | Add `context_settings` parameter to `CliRunner.inv
+click df7fe0b9 [17.54, 8.54] clean | Remove issue and PR references outside the changel
+flask bfc8f983 [9.59, 1.11] clean | add `versionchanged` for ctx signature change
+flask f2ef7a55 [18.13, 8.98] {'integrity': 1, 'changed': 1, 'note': 1} | werkzeug 3.2 compat
+flask 7689f984 [12.87, 3.42] {'integrity': 1} | drop support for Python 3.10
+flask 89992954 [10.87, 3.35] {'unverified': 1} | add app.query route decorator
+flask 7203feab [11.27, 3.0] clean | Fix IPv6 server name parsing
+more-itertools 4348a0ec [14.72, 2.31] {'integrity': 1, 'unverified': 1, 'note': 1} | Issue 1374: Support slicing for more types, take 2
+more-itertools a59ba81b [74.49, 4.06] {'pinned': 1, 'integrity': 1, 'changed': 1, 'note': 2} | Revert "Issue 1374: Support slicing for more types
+more-itertools 9b2f5843 [26.33, 2.5] {'note': 1} | Issue 1374: Support slicing for more types
+more-itertools 50c9b147 [105.06, 87.87] {'pinned': 1, 'integrity': 5, 'changed': 1, 'note': 2} | fix: limit random_product changes to negative repe
+more-itertools 78079025 [41.09, 102.28] {'unverified': 1, 'note': 2} | Validate platform range before random_product cons
+packaging 17517100 [56.31, 1.82] clean | fix: recognize iPadOS in platform_tags() (#1610)
+packaging 1eb66ee0 [114.23, 61.48] {'pinned': 1, 'changed': 1, 'note': 1} | Reject backslashes in marker values (#1403)
+packaging 56402fd8 [106.43, 57.48] clean | perf(specifiers): avoid canonicalize_version in Sp
+packaging efc0071b [139.26, 76.46] {'changed': 7, 'unverified': 1, 'note': 3} | perf(ranges): use binary search for version filter
+marshmallow b4bdecd4 [12.43, 4.02] {'unverified': 2} | Improve TimeDelta error handling (overflow, boolea
+rich 364ce24a [35.2, 17.42] {'changed': 16, 'unverified': 39} | modern typing
+rich b502fbdd [20.91, 8.07] clean | formatting
+rich bde311ee [20.48, 7.46] clean | udpate black
+rich 69536ecb [23.9, 7.94] {'unverified': 1} | Bump Python, switch to uv
+rich 77f0edbd [5.4, 0.48] clean | remove comments
+rich 7ef2d05c [14.51, 1.46] {'unverified': 1} | fix inline code in table cells
+attrs 5079a77d [44.25, 51.86] {'unverified': 1, 'note': 1} | typing: Add `__call__` to the `attrs.Converter` st
+black 1ffeb279 [114.3, 53.7] clean | Remove preview features from the --enable-unstable
+black 232a97f6 [130.18, 41.23] clean | wrap_long_dict_values_in_parens: Don't wrap if it 
+black 5c8f5253 [54.91, 1.18] {'unverified': 2} | Preserve CRLF in blackd-format diffs on Windows (#
+black 5b394956 [70.71, 5.96] {'unverified': 1} | Report non-table project metadata as a configurati
+black aca9caea [145.49, 58.41] {'changed': 1, 'unverified': 1} | Don't normalize parens around splittable long stri
+black 526fb762 [65.45, 6.81] clean | Keep a comment after a `# fmt: skip` line on its o
+mitmproxy b296f60a [105.45, 55.76] {'integrity': 1, 'unverified': 3, 'note': 1} | Validate mitmweb flow filters on the backend (#833
+mitmproxy 04661852 [150.13, 71.54] {'pinned': 1, 'changed': 2, 'unverified': 11, 'note': 1} | Update to aioquic 1.9.0 (#8642)
+mitmproxy 42332843 [76.24, 3.8] {'unverified': 1} | Show the traceback when client replay crashes (#86
+mitmproxy 0c08a9b7 [112.28, 19.94] clean | Skip addons that don't implement an event in trigg
+datasette 3eeecaa9 [194.81, 121.45] {'pinned': 1, 'unverified': 1, 'note': 3} | Database metadata on the homepage (#3190)
+datasette 60476d51 [178.33, 104.84] {'unverified': 4, 'note': 3} | Remember only the 100 most recently finished backg
+datasette a384ab42 [204.96, 90.38] {'changed': 1, 'note': 2} | Forced schema refresh waits for a refresh that is 
+datasette 69d63cdb [167.1, 113.1] {'integrity': 3, 'unverified': 3, 'note': 3} | Recalculate static asset hashes and ETags when fil
+httpie 2ef4a57d [185.11, 83.2] {'note': 2} | Fix/refactor default cert loading
+httpie ff742581 [145.88, 36.56] {'note': 1} | Cleanup default cert loading
+httpie fd30c4ef [155.84, 62.21] {'note': 2} | Explicitly load default certificates when creating

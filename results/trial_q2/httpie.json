@@ -1,0 +1,240 @@
+[
+ {
+  "repo": "httpie",
+  "sha": "2ef4a57d8c2a3defd189e0cc6e365fa8a9aaff2c",
+  "subject": "Fix/refactor default cert loading",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 185.11,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 83.2,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 2,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 61.85,
+   "carriers": 594,
+   "scope": "all",
+   "head_seconds": 61.3,
+   "balance": {
+    "tests": 784,
+    "candidates": 24,
+    "leak": 0,
+    "growth": 0,
+    "collections": 69
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "httpie/compat.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d27023d5",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "httpie/compat.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "9d1f23cd",
+    "fingerprint": "50c0d6a7e4b8",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "httpie",
+  "sha": "ff742581f49dbc370b3288dd53d35f843c564c66",
+  "subject": "Cleanup default cert loading",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 145.88,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 36.56,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 1,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 61.67,
+   "carriers": 594,
+   "scope": "selected",
+   "head_seconds": 36.2,
+   "balance": {
+    "tests": 592,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 54
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "httpie/ssl_.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "13c4ae16",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "httpie",
+  "sha": "fd30c4ef6230a927f9dcfad6301c40e8bf846156",
+  "subject": "Explicitly load default certificates when creating SSL context (#1583) (#1596)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 155.84,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 62.21,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 61.58,
+   "carriers": 594,
+   "scope": "all",
+   "head_seconds": 61.78,
+   "balance": {
+    "tests": 784,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 69
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "httpie/ssl_.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "13c4ae16",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "httpie/ssl_.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "33b7434e",
+    "fingerprint": "50c0d6a7e4b8",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ }
+]

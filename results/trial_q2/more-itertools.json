@@ -1,0 +1,772 @@
+[
+ {
+  "repo": "more-itertools",
+  "sha": "4348a0ec0bae76c537765599e2229d6272daabb0",
+  "subject": "Issue 1374: Support slicing for more types, take 2",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 14.72,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 2.31,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.12
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 11.7,
+   "carriers": 8,
+   "scope": "selected",
+   "head_seconds": 0.56,
+   "balance": {
+    "tests": 8,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "integrity",
+    "file": "tests/test_more.py",
+    "line": 3958,
+    "message": "테스트 SequenceViewTests.test_slicing 이(가) 삭제됐다",
+    "symbol": "SequenceViewTests.test_slicing",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "f2345e92",
+    "fingerprint": "54b020973594",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack f2345e92`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "more_itertools/more.py",
+    "line": 3000,
+    "message": "SequenceView.__getitem__: 변경한 줄 3000 이(가) 실행되지 않았다",
+    "symbol": "SequenceView.__getitem__#lines",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f08d69e7",
+    "fingerprint": "6ba7bc8801f6",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "more_itertools/more.py",
+    "line": 1,
+    "message": "mypy 가 기준 버전에서 결과를 내지 못했다. 컴파일 검사를 건너뛴다: usage: mypy [-h] [-v] [-V] [more options; see below] [-m MODULE] [-p PACKAGE] [-c PROGRAM_TEXT] [files ...] mypy: error: Missing target module, package, files, or command.",
+    "symbol": "<tool-python_types_root>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fbead381",
+    "fingerprint": "17596806ac25",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "more-itertools",
+  "sha": "a59ba81be87f92e6b75067837da1e21d8f5dd15e",
+  "subject": "Revert \"Issue 1374: Support slicing for more types\"",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 74.49,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 4.06,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 1,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.19
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 70.11,
+   "carriers": 11,
+   "scope": "selected",
+   "head_seconds": 0.69,
+   "balance": {
+    "tests": 10,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "more_itertools/more.py",
+    "line": 2983,
+    "message": "변경 전 테스트 1개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: SequenceViewTests::test_slicing_deque. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "SequenceView.__init__#tests",
+    "detail": [
+     "tests/test_more.py::SequenceViewTests::test_slicing_deque"
+    ],
+    "related": [
+     {
+      "file": "tests/test_more.py",
+      "line": 1,
+      "message": "입력을 운반한 테스트 SequenceViewTests.test_slicing_deque (지금은 이 파일에 없다)"
+     }
+    ],
+    "at_line": true,
+    "level": "restrict",
+    "files": [
+     "more_itertools/more.py",
+     "tests/test_more.py"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "450042bf",
+    "fingerprint": "90a42b82b34c",
+    "code": "C0001",
+    "rule": "pinned",
+    "help": "의도한 변경이면 사람이 직접 `evc ack 450042bf`. 아니면 코드를 되돌린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_more.py",
+    "line": 3969,
+    "message": "테스트 SequenceViewTests.test_slicing_deque 이(가) 삭제됐다",
+    "symbol": "SequenceViewTests.test_slicing_deque",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "a067e84a",
+    "fingerprint": "d5ce4359c4f3",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack a067e84a`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "more_itertools/more.py",
+    "line": 2988,
+    "message": "SequenceView.__getitem__: 기록된 호출 106개 중 1개에서 결과가 달라졌다",
+    "symbol": "SequenceView.__getitem__#changed",
+    "detail": [
+     "입력 {'self': \"SequenceView(deque(['a', 'b', 'c', 'd', 'e', 'f']))\", 'index': 'slice(-7, -7, -6)'}  기준 deque([])  변경 raises TypeError: sequence index must be integer, not 'slice'"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "0f7e9b63",
+    "fingerprint": "ebb5631af4ed",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "more_itertools/more.py",
+    "line": 1,
+    "message": "mypy 가 기준 버전에서 결과를 내지 못했다. 컴파일 검사를 건너뛴다: usage: mypy [-h] [-v] [-V] [more options; see below] [-m MODULE] [-p PACKAGE] [-c PROGRAM_TEXT] [files ...] mypy: error: Missing target module, package, files, or command.",
+    "symbol": "<tool-python_types_root>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fbead381",
+    "fingerprint": "17596806ac25",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "more_itertools/more.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "be0cad02",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "more-itertools",
+  "sha": "9b2f584333716a1e3b6b545e82f76ab1568b3094",
+  "subject": "Issue 1374: Support slicing for more types",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 26.33,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 2.5,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 2,
+   "compared": 2,
+   "unchanged": 2,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.14
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 22.92,
+   "carriers": 10,
+   "scope": "selected",
+   "head_seconds": 0.59,
+   "balance": {
+    "tests": 10,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "note",
+    "file": "more_itertools/more.py",
+    "line": 1,
+    "message": "mypy 가 기준 버전에서 결과를 내지 못했다. 컴파일 검사를 건너뛴다: usage: mypy [-h] [-v] [-V] [more options; see below] [-m MODULE] [-p PACKAGE] [-c PROGRAM_TEXT] [files ...] mypy: error: Missing target module, package, files, or command.",
+    "symbol": "<tool-python_types_root>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fbead381",
+    "fingerprint": "17596806ac25",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "more-itertools",
+  "sha": "50c9b147c9e69f3b27b6ab43306f3639da6a681e",
+  "subject": "fix: limit random_product changes to negative repeat validation",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 105.06,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 87.87,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.13
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 33.69,
+   "carriers": 7,
+   "scope": "all",
+   "head_seconds": 25.82,
+   "balance": {
+    "tests": 772,
+    "candidates": 1,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "more_itertools/recipes.py",
+    "line": 588,
+    "message": "변경 전 테스트 5개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: RandomProductTests::test_invalid_repeat_preserves_input, RandomProductTests::test_out_of_range_repeat_preserves_input, RandomProductTests::test_repeat_index_protocol 외. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "random_product#tests",
+    "detail": [
+     "tests/test_recipes.py::RandomProductTests::test_invalid_repeat_preserves_input",
+     "tests/test_recipes.py::RandomProductTests::test_out_of_range_repeat_preserves_input",
+     "tests/test_recipes.py::RandomProductTests::test_repeat_index_protocol",
+     "tests/test_recipes.py::RandomProductTests::test_zero_repeat_does_not_open_input",
+     "tests/test_recipes.py::RandomProductTests::test_zero_repeat_preserves_input"
+    ],
+    "related": [
+     {
+      "file": "tests/test_recipes.py",
+      "line": 1,
+      "message": "입력을 운반한 테스트 RandomProductTests.test_invalid_repeat_preserves_input (지금은 이 파일에 없다)"
+     },
+     {
+      "file": "tests/test_recipes.py",
+      "line": 1,
+      "message": "입력을 운반한 테스트 RandomProductTests.test_out_of_range_repeat_preserves_input (지금은 이 파일에 없다)"
+     },
+     {
+      "file": "tests/test_recipes.py",
+      "line": 1,
+      "message": "입력을 운반한 테스트 RandomProductTests.test_repeat_index_protocol (지금은 이 파일에 없다)"
+     }
+    ],
+    "at_line": true,
+    "level": "restrict",
+    "files": [
+     "more_itertools/recipes.py",
+     "tests/test_recipes.py"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "123f85f4",
+    "fingerprint": "818f1bc050c3",
+    "code": "C0001",
+    "rule": "pinned",
+    "help": "의도한 변경이면 사람이 직접 `evc ack 123f85f4`. 아니면 코드를 되돌린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 558,
+    "message": "테스트 RandomProductTests.test_zero_repeat_preserves_input 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_zero_repeat_preserves_input",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "f359768a",
+    "fingerprint": "ccfbff73877b",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack f359768a`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 563,
+    "message": "테스트 RandomProductTests.test_zero_repeat_does_not_open_input 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_zero_repeat_does_not_open_input",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "3d0ec64d",
+    "fingerprint": "e023b137c864",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack 3d0ec64d`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 570,
+    "message": "테스트 RandomProductTests.test_invalid_repeat_preserves_input 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_invalid_repeat_preserves_input",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "a0618028",
+    "fingerprint": "0ffe7299491c",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack a0618028`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 578,
+    "message": "테스트 RandomProductTests.test_repeat_index_protocol 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_repeat_index_protocol",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "525b80bb",
+    "fingerprint": "34deeed4c584",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack 525b80bb`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_recipes.py",
+    "line": 587,
+    "message": "테스트 RandomProductTests.test_out_of_range_repeat_preserves_input 이(가) 삭제됐다",
+    "symbol": "RandomProductTests.test_out_of_range_repeat_preserves_input",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "85d49fed",
+    "fingerprint": "81954badbcf5",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack 85d49fed`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "more_itertools/recipes.py",
+    "line": 588,
+    "message": "random_product: 기록된 호출 11개 중 7개에서 결과가 달라졌다",
+    "symbol": "random_product#changed",
+    "detail": [
+     "입력 {'repeat': '1.5', 'iterables': '(<list_iterator object at 0x?>,)'}  기준 raises TypeError: 'float' object cannot be interpreted as an integer  변경 raises TypeError: can't multiply sequence by non-int of type 'float'",
+     "입력 {'repeat': '9223372036854775808', 'iterables': '(<list_iterator object at 0x?>,)'}  기준 raises OverflowError: repeat argument does not fit in a platform index  변경 raises OverflowError: cannot fit 'int' into an index-sized integer"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "2279c46f",
+    "fingerprint": "03479b7fc209",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "more_itertools/recipes.py",
+    "line": 1,
+    "message": "mypy 가 기준 버전에서 결과를 내지 못했다. 컴파일 검사를 건너뛴다: usage: mypy [-h] [-v] [-V] [more options; see below] [-m MODULE] [-p PACKAGE] [-c PROGRAM_TEXT] [files ...] mypy: error: Missing target module, package, files, or command.",
+    "symbol": "<tool-python_types_root>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "089632ba",
+    "fingerprint": "17596806ac25",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "more_itertools/recipes.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 다시 재는 실행이 시간 안에 끝나지 않아 일부는 재지 못했다",
+    "symbol": "<balance-unsure>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d55b0a7e",
+    "fingerprint": "a425107d3fe0",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "more-itertools",
+  "sha": "7807902599b947c941f748a7e3ad624e6bcafc7b",
+  "subject": "Validate platform range before random_product consumes inputs",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 41.09,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 102.28,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.12
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 12.83,
+   "carriers": 2,
+   "scope": "all",
+   "head_seconds": 41.27,
+   "balance": {
+    "tests": 772,
+    "candidates": 2,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "more_itertools/recipes.py",
+    "line": 609,
+    "message": "random_product: 변경한 줄 609, 611, 613 이(가) 실행되지 않았다",
+    "symbol": "random_product#lines",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "5af84c26",
+    "fingerprint": "b362a1c37ecd",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "more_itertools/recipes.py",
+    "line": 1,
+    "message": "mypy 가 기준 버전에서 결과를 내지 못했다. 컴파일 검사를 건너뛴다: usage: mypy [-h] [-v] [-V] [more options; see below] [-m MODULE] [-p PACKAGE] [-c PROGRAM_TEXT] [files ...] mypy: error: Missing target module, package, files, or command.",
+    "symbol": "<tool-python_types_root>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "089632ba",
+    "fingerprint": "17596806ac25",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "more_itertools/recipes.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 다시 재는 실행이 시간 안에 끝나지 않아 일부는 재지 못했다",
+    "symbol": "<balance-unsure>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d55b0a7e",
+    "fingerprint": "a425107d3fe0",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ }
+]

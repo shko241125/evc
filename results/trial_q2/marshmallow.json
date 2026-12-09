@@ -1,0 +1,102 @@
+[
+ {
+  "repo": "marshmallow",
+  "sha": "b4bdecd4749ed20cf5cdc70f157dfa781fe27bde",
+  "subject": "Improve TimeDelta error handling (overflow, boolean)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 12.43,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 4.02,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "compilers": {
+    "mypy": {
+     "base": 0,
+     "head": 0,
+     "new": 0,
+     "seconds": 0.2
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 2.29,
+   "carriers": 9,
+   "scope": "all",
+   "head_seconds": 3.06,
+   "balance": {
+    "tests": 1190,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "src/marshmallow/fields.py",
+    "line": 1563,
+    "message": "TimeDelta._deserialize: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 27, 불안정한 호출 0)",
+    "symbol": "TimeDelta._deserialize",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "c9f2fce6",
+    "fingerprint": "0933651bb38b",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "src/marshmallow/fields.py",
+    "line": 1568,
+    "message": "TimeDelta._deserialize: 변경한 줄 1568, 1574 이(가) 실행되지 않았다",
+    "symbol": "TimeDelta._deserialize#lines",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "b3526e89",
+    "fingerprint": "0438cc77573a",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   }
+  ]
+ }
+]

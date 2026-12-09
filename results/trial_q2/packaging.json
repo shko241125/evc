@@ -1,0 +1,537 @@
+[
+ {
+  "repo": "packaging",
+  "sha": "17517100c95af0ffb8ad304c1cca77258c35c29b",
+  "subject": "fix: recognize iPadOS in platform_tags() (#1610)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 56.31,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.82,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 53.22,
+   "carriers": 30,
+   "scope": "selected",
+   "head_seconds": 1.06,
+   "balance": {
+    "tests": 30,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "packaging",
+  "sha": "1eb66ee0a5259a2f6ffb23735bf9a6757abc1e7b",
+  "subject": "Reject backslashes in marker values (#1403)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 114.23,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 61.48,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 3,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 52.9,
+   "carriers": 6447,
+   "scope": "all",
+   "head_seconds": 51.6,
+   "balance": {
+    "tests": 64205,
+    "candidates": 318,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0,
+    "cut": 278
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "src/packaging/_parser.py",
+    "line": 482,
+    "message": "변경 전 테스트 2개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"C:\\\\\\\\Program Files\\\\\\\\Python\"], TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\\\\\\\b\"]. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "process_python_str#tests",
+    "detail": [
+     "tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"C:\\\\\\\\Program Files\\\\\\\\Python\"]",
+     "tests/test_markers.py::TestNode::test_process_python_str_uses_literal_eval_for_complex_string[\"a\\\\\\\\b\"]"
+    ],
+    "related": [
+     {
+      "file": "tests/test_markers.py",
+      "line": 149,
+      "message": "입력을 운반한 테스트 TestNode.test_process_python_str_uses_literal_eval_for_complex_string"
+     },
+     {
+      "file": "tests/test_markers.py",
+      "line": 149,
+      "message": "입력을 운반한 테스트 TestNode.test_process_python_str_uses_literal_eval_for_complex_string"
+     }
+    ],
+    "at_line": true,
+    "level": "restrict",
+    "files": [
+     "src/packaging/_parser.py",
+     "tests/test_markers.py"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "f67de8a0",
+    "fingerprint": "795b268db8d1",
+    "code": "C0001",
+    "rule": "pinned",
+    "help": "의도한 변경이면 사람이 직접 `evc ack f67de8a0`. 아니면 코드를 되돌린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_parser.py",
+    "line": 482,
+    "message": "process_python_str: 기록된 호출 18634개 중 7개에서 결과가 달라졌다",
+    "symbol": "process_python_str#changed",
+    "detail": [
+     "입력 {'python_str': '\\'\"a\\\\\\\\\\\\\\\\b\"\\''}  기준 <Value('decoded')>  변경 raises ValueError: Backslashes are not allowed in marker values",
+     "입력 {'python_str': '\\'\"C:\\\\\\\\\\\\\\\\Program Files\\\\\\\\\\\\\\\\Python\"\\''}  기준 <Value('decoded')>  변경 raises ValueError: Backslashes are not allowed in marker values"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "5b73a386",
+    "fingerprint": "2776f2cbcca2",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "src/packaging/_parser.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 후보가 많아 278개는 다시 재지 않았다",
+    "symbol": "<balance-unsure>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "29a95bef",
+    "fingerprint": "c2fa778bc9ac",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "packaging",
+  "sha": "56402fd893884645375adffedd54a765779f4040",
+  "subject": "perf(specifiers): avoid canonicalize_version in Specifier (#1571)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 106.43,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 57.48,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 1,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 51.12,
+   "carriers": 2900,
+   "scope": "all",
+   "head_seconds": 56.63,
+   "balance": {
+    "tests": 64207,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "packaging",
+  "sha": "efc0071b27d206d1b41f5a490ddaa60ea1c4001f",
+  "subject": "perf(ranges): use binary search for version filtering and membership checks (#1568)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 139.26,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 76.46,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 35,
+   "compared": 25,
+   "unchanged": 18,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 62.48,
+   "carriers": 8748,
+   "scope": "all",
+   "head_seconds": 63.14,
+   "balance": {
+    "tests": 62535,
+    "candidates": 193,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0,
+    "cut": 153
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 136,
+    "message": "BoundaryVersion.__hash__: 기록된 호출 59개 중 59개에서 결과가 달라졌다",
+    "symbol": "BoundaryVersion.__hash__#changed",
+    "detail": [
+     "입력 {'self': \"BoundaryVersion(<Version('1.0a1')>, AFTER_POSTS)\"}  기준 8600945710299817160  변경 2176533935786813723",
+     "입력 {'self': \"BoundaryVersion(<Version('1.0a1')>, AFTER_POSTS)\"}  기준 8600945710299817160  변경 2176533935786813723"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "6cd01b76",
+    "fingerprint": "3e16209433e0",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 658,
+    "message": "wildcard_ranges: 기록된 호출 494개 중 494개에서 결과가 달라졌다",
+    "symbol": "wildcard_ranges#changed",
+    "detail": [
+     "입력 {'op': \"'=='\", 'base': \"<Version('3.12')>\"}  기준 [(<LowerBound [<Version('3.12.dev0')>>, <UpperBound <Version('3.13.dev0')>)>)]  변경 ((<LowerBound [<Version('3.12.dev0')>>, <UpperBound <Version('3.13.dev0')>)>),)",
+     "입력 {'op': \"'=='\", 'base': \"<Version('3.14')>\"}  기준 [(<LowerBound [<Version('3.14.dev0')>>, <UpperBound <Version('3.15.dev0')>)>)]  변경 ((<LowerBound [<Version('3.14.dev0')>>, <UpperBound <Version('3.15.dev0')>)>),)"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "a2407b85",
+    "fingerprint": "39bd96340513",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 674,
+    "message": "standard_ranges: 기록된 호출 2929개 중 2929개에서 결과가 달라졌다",
+    "symbol": "standard_ranges#changed",
+    "detail": [
+     "입력 {'op': \"'~='\", 'version': \"<Version('2.7.0')>\", 'has_local': 'False'}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)",
+     "입력 {'op': \"'~='\", 'version': \"<Version('2.7.0')>\", 'has_local': 'False'}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "e550aa50",
+    "fingerprint": "4b29e1e68713",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 744,
+    "message": "bounds_for_spec: 기록된 호출 3358개 중 3358개에서 결과가 달라졌다",
+    "symbol": "bounds_for_spec#changed",
+    "detail": [
+     "입력 {'op': \"'~='\", 'version_str': \"'2.7.0'\", 'version': \"<Version('2.7.0')>\"}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)",
+     "입력 {'op': \"'~='\", 'version_str': \"'2.7.0'\", 'version': \"<Version('2.7.0')>\"}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "781311e0",
+    "fingerprint": "e37df87040bc",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/_ranges.py",
+    "line": 759,
+    "message": "intersect_specifier_bounds: 기록된 호출 956개 중 956개에서 결과가 달라졌다",
+    "symbol": "intersect_specifier_bounds#changed",
+    "detail": [
+     "입력 {'per_specifier_ranges': '<generator object SpecifierSet._get_ranges.<locals>.<genexpr> at 0x?>'}  기준 []  변경 <repr failed: TypeError>",
+     "입력 {'per_specifier_ranges': '<generator object SpecifierSet._get_ranges.<locals>.<genexpr> at 0x?>'}  기준 [(<LowerBound [<Version('1.0')>>, <UpperBound None)>)]  변경 ((<LowerBound [<Version('1.0')>>, <UpperBound <Version('2.0.dev0')>)>),)"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "e9592da8",
+    "fingerprint": "8a91e438cda6",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/specifiers.py",
+    "line": 487,
+    "message": "Specifier._to_ranges: 기록된 호출 1608개 중 1598개에서 결과가 달라졌다",
+    "symbol": "Specifier._to_ranges#changed",
+    "detail": [
+     "입력 {'self': \"<Specifier('~=2.7.0')>\"}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)",
+     "입력 {'self': \"<Specifier('~=2.7.0')>\"}  기준 [(<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>)]  변경 ((<LowerBound [<Version('2.7.0')>>, <UpperBound <Version('2.8.dev0')>)>),)"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "6de7face",
+    "fingerprint": "c548a74c9760",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "changed",
+    "file": "src/packaging/specifiers.py",
+    "line": 1157,
+    "message": "SpecifierSet._get_ranges: 기록된 호출 2474개 중 2463개에서 결과가 달라졌다",
+    "symbol": "SpecifierSet._get_ranges#changed",
+    "detail": [
+     "입력 {'self': \"<SpecifierSet('==3.12.*')>\"}  기준 [(<LowerBound [<Version('3.12.dev0')>>, <UpperBound <Version('3.13.dev0')>)>)]  변경 ((<LowerBound [<Version('3.12.dev0')>>, <UpperBound <Version('3.13.dev0')>)>),)",
+     "입력 {'self': \"<SpecifierSet('==3.14.*')>\"}  기준 [(<LowerBound [<Version('3.14.dev0')>>, <UpperBound <Version('3.15.dev0')>)>)]  변경 ((<LowerBound [<Version('3.14.dev0')>>, <UpperBound <Version('3.15.dev0')>)>),)"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "b28155f7",
+    "fingerprint": "5f1cd8b6871c",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "src/packaging/ranges.py",
+    "line": 1944,
+    "message": "VersionRange._filter_with_admission: 변경한 줄 1944 이(가) 실행되지 않았다",
+    "symbol": "VersionRange._filter_with_admission#lines",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "dc8cf1d7",
+    "fingerprint": "cb8c6cafe29a",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "src/packaging/_ranges.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "eb6e3048",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "src/packaging/_ranges.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "c389736b",
+    "fingerprint": "50c0d6a7e4b8",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "src/packaging/_ranges.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 후보가 많아 153개는 다시 재지 않았다",
+    "symbol": "<balance-unsure>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "f1c35cbc",
+    "fingerprint": "54e91df0a254",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ }
+]

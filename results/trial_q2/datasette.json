@@ -1,0 +1,793 @@
+[
+ {
+  "repo": "datasette",
+  "sha": "3eeecaa98f9bc016dc0eaae2e47b85e02bc01dea",
+  "subject": "Database metadata on the homepage (#3190)",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 194.81,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 121.45,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 10,
+   "functions": 1,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "languages": {
+    "js": {
+     "level": 2,
+     "base_cached": false,
+     "tests": 0,
+     "base_seconds": 0.11
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 70.03,
+   "carriers": 16,
+   "scope": "all",
+   "head_seconds": 61.86,
+   "balance": {
+    "tests": 535,
+    "candidates": 69,
+    "leak": 0,
+    "growth": 0,
+    "collections": 33,
+    "cut": 29
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "pinned",
+    "file": "datasette/homepage.py",
+    "line": 81,
+    "message": "변경 전 테스트 1개가 실패하고, 이 변경은 그 테스트(또는 테스트가 기대는 코드)도 고쳤다: test_no_files_uses_memory_database. 의도한 동작 변경인지는 사람이 확인해야 한다",
+    "symbol": "build_catalog#tests",
+    "detail": [
+     "tests/test_api.py::test_no_files_uses_memory_database"
+    ],
+    "related": [
+     {
+      "file": "tests/test_api.py",
+      "line": 239,
+      "message": "입력을 운반한 테스트 test_no_files_uses_memory_database"
+     }
+    ],
+    "at_line": true,
+    "level": "restrict",
+    "files": [
+     "datasette/homepage.py",
+     "datasette/static/app.css",
+     "datasette/templates/_catalog_cards.html",
+     "datasette/templates/_homepage_results.html",
+     "datasette/templates/_homepage_summary.html",
+     "datasette/views/index.py",
+     "docs/changelog.rst",
+     "docs/template_context.rst",
+     "tests/test_api.py"
+    ],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "f4981aac",
+    "fingerprint": "8fdfe279c4ed",
+    "code": "C0001",
+    "rule": "pinned",
+    "help": "의도한 변경이면 사람이 직접 `evc ack f4981aac`. 아니면 코드를 되돌린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/homepage.py",
+    "line": 81,
+    "message": "build_catalog: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 18)",
+    "symbol": "build_catalog",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "ae0c8e8f",
+    "fingerprint": "e1fe425f965c",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "datasette/homepage.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "4c46254d",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "datasette/homepage.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2451ed66",
+    "fingerprint": "50c0d6a7e4b8",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "datasette/homepage.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 테스트 12개(test_allowed_resources_global_allow, test_tables_endpoint_database_restriction, test_tables_endpoint_empty_result 외)는 끝난 뒤 남는 것이 늘어 보였지만, 단독으로 두 번 돌리니 두 번째에는 더 남지 않았다. 한 번 만들어 두고 쓰는 자원이거나, 앞선 테스트에 달린 경우다. 다시 재는 실행이 시간 안에 끝나지 않아 일부는 재지 못했다. 후보가 많아 29개는 다시 재지 않았다",
+    "symbol": "<balance-unsure>",
+    "detail": [
+     "tests/test_actions_sql.py::test_allowed_resources_global_allow",
+     "tests/test_allowed_resources.py::test_tables_endpoint_database_restriction",
+     "tests/test_allowed_resources.py::test_tables_endpoint_empty_result",
+     "tests/test_allowed_resources.py::test_tables_endpoint_no_permissions",
+     "tests/test_api.py::test_config_json[config0-expected0]",
+     "tests/test_api.py::test_databases_json",
+     "tests/test_api.py::test_hidden_sqlite_stat1_table",
+     "tests/test_api.py::test_old_memory_urls_redirect[/:memory:.csv?sql=select+1-/_memory.csv?sql=select+1]"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "ff80d096",
+    "fingerprint": "f04aab4c35b5",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "datasette",
+  "sha": "60476d51a17851bfa99e8509f50b5def98d721fc",
+  "subject": "Remember only the 100 most recently finished background tasks",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 178.33,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 104.84,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 4,
+   "compared": 0,
+   "unchanged": 0,
+   "behavior": "ran",
+   "languages": {
+    "js": {
+     "level": 2,
+     "base_cached": false,
+     "tests": 0,
+     "base_seconds": 0.09
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 61.56,
+   "carriers": 482,
+   "scope": "all",
+   "head_seconds": 61.67,
+   "balance": {
+    "tests": 528,
+    "candidates": 19,
+    "leak": 0,
+    "growth": 0,
+    "collections": 34
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "unverified",
+    "file": "datasette/background_tasks.py",
+    "line": 124,
+    "message": "BackgroundTaskSupervisor.__init__: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 486, 불안정한 호출 0)",
+    "symbol": "BackgroundTaskSupervisor.__init__",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "e0e0a35f",
+    "fingerprint": "d87fdf276a95",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/background_tasks.py",
+    "line": 160,
+    "message": "BackgroundTaskSupervisor._retire: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "BackgroundTaskSupervisor._retire",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "c12b6ccf",
+    "fingerprint": "46a64fcaf0df",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/background_tasks.py",
+    "line": 222,
+    "message": "BackgroundTaskSupervisor.tasks: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 5, 불안정한 호출 0)",
+    "symbol": "BackgroundTaskSupervisor.tasks",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "b39c204f",
+    "fingerprint": "fc37ae340047",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/background_tasks.py",
+    "line": 240,
+    "message": "_on_task_done: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 12, 불안정한 호출 0)",
+    "symbol": "_on_task_done",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "53bce4f9",
+    "fingerprint": "688876a528b2",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "datasette/background_tasks.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "8a6a0021",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "datasette/background_tasks.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "d3b1f5a3",
+    "fingerprint": "50c0d6a7e4b8",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "datasette/background_tasks.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 테스트 10개(test_allowed_resources_include_reasons, test_allowed_many_global_actions_without_resource, test_skip_permission_checks_bypasses_cache 외)는 끝난 뒤 남는 것이 늘어 보였지만, 단독으로 두 번 돌리니 두 번째에는 더 남지 않았다. 한 번 만들어 두고 쓰는 자원이거나, 앞선 테스트에 달린 경우다. 다시 재는 실행이 시간 안에 끝나지 않아 일부는 재지 못했다",
+    "symbol": "<balance-unsure>",
+    "detail": [
+     "tests/test_actions_sql.py::test_allowed_resources_include_reasons",
+     "tests/test_allowed_many.py::test_allowed_many_global_actions_without_resource",
+     "tests/test_allowed_many.py::test_skip_permission_checks_bypasses_cache",
+     "tests/test_allowed_resources.py::test_tables_endpoint_empty_result",
+     "tests/test_allowed_resources.py::test_tables_endpoint_no_permissions",
+     "tests/test_allowed_resources.py::test_tables_endpoint_search_multiple_terms",
+     "tests/test_allowed_resources.py::test_tables_endpoint_table_exception",
+     "tests/test_api.py::test_tilde_encoded_database_names[fo%o]"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "63e5cd45",
+    "fingerprint": "adcc84e37f49",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "datasette",
+  "sha": "a384ab42674dd74e335dc3761822120195f4b7b3",
+  "subject": "Forced schema refresh waits for a refresh that is in progress",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 204.96,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 90.38,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 0,
+   "behavior": "ran",
+   "languages": {
+    "js": {
+     "level": 2,
+     "base_cached": false,
+     "tests": 0,
+     "base_seconds": 0.09
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 70.05,
+   "carriers": 515,
+   "scope": "selected",
+   "head_seconds": 47.14,
+   "balance": {
+    "tests": 515,
+    "candidates": 16,
+    "leak": 0,
+    "growth": 0,
+    "collections": 32
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "changed",
+    "file": "datasette/app.py",
+    "line": 799,
+    "message": "Datasette.refresh_schemas: 기록된 호출 460개 중 2개에서 결과가 달라졌다",
+    "symbol": "Datasette.refresh_schemas#changed",
+    "detail": [
+     "입력 {'self': \"<Datasette _background_tasks=<datasette.background_tasks.BackgroundTaskSupervisor object at 0x?>, _closed=False, _column_types={'url': <class 'datasette.default_column_types.UrlColumnType'>, 'email': <class ...<268 chars>, _internal_database=<Database: __INTERNAL__ (mutable, temp_disk, size=4096)>, _jinja_env=<jinja2.environment.Environment object at 0x?>, _metadata_local={}, _permission_checks=de...<914 chars>\", 'force': 'False'}  기준 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']  변경 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']",
+     "입력 {'self': \"<Datasette _background_tasks=<datasette.background_tasks.BackgroundTaskSupervisor object at 0x?>, _closed=False, _column_types={'url': <class 'datasette.default_column_types.UrlColumnType'>, 'email': <class ...<268 chars>, _internal_database=<Database: __INTERNAL__ (mutable, temp_disk, size=4096)>, _jinja_env=<jinja2.environment.Environment object at 0x?>, _metadata_local={}, _permission_checks=de...<914 chars>\", 'force': 'False'}  기준 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']  변경 gen-done yields=['<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>', '<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/local/lib/python3.13/asyncio/futures.py:384]>']"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "25d26a0f",
+    "fingerprint": "bc71f9a052d0",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "datasette/app.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "183deaa7",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "datasette/app.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 테스트 6개(test_database_page_precomputes_action_permissions, test_table_with_reserved_characters_in_name[foo]], test_autocomplete_compound_pk_searches_all_pk_columns 외)는 끝난 뒤 남는 것이 늘어 보였지만, 단독으로 두 번 돌리니 두 번째에는 더 남지 않았다. 한 번 만들어 두고 쓰는 자원이거나, 앞선 테스트에 달린 경우다. 다시 재는 실행이 시간 안에 끝나지 않아 일부는 재지 못했다",
+    "symbol": "<balance-unsure>",
+    "detail": [
+     "tests/test_allowed_many.py::test_database_page_precomputes_action_permissions",
+     "tests/test_api.py::test_table_with_reserved_characters_in_name[foo]]",
+     "tests/test_autocomplete.py::test_autocomplete_compound_pk_searches_all_pk_columns",
+     "tests/test_autocomplete.py::test_autocomplete_primary_key_called_label",
+     "tests/test_cli.py::test_setting_boolean_validation_true_values[1]",
+     "tests/test_cli_serve_get.py::test_serve_with_get_exit_code_for_error"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fcce7e10",
+    "fingerprint": "3e9b0472b4ba",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ },
+ {
+  "repo": "datasette",
+  "sha": "69d63cdb08e88bd1a9f6518e13ac004cd2a927a4",
+  "subject": "Recalculate static asset hashes and ETags when files change",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 167.1,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 113.1,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 6,
+   "functions": 6,
+   "compared": 3,
+   "unchanged": 3,
+   "behavior": "ran",
+   "languages": {
+    "js": {
+     "level": 2,
+     "base_cached": false,
+     "tests": 0,
+     "base_seconds": 0.13
+    }
+   },
+   "base_cached": true,
+   "base_seconds": 61.79,
+   "carriers": 584,
+   "scope": "all",
+   "head_seconds": 70.05,
+   "balance": {
+    "tests": 609,
+    "candidates": 38,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "integrity",
+    "file": "tests/test_internals_datasette.py",
+    "line": 89,
+    "message": "테스트 test_static_hash_cached_when_cache_headers_enabled 이(가) 삭제됐다",
+    "symbol": "test_static_hash_cached_when_cache_headers_enabled",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "c066bf3e",
+    "fingerprint": "7f2c802fa810",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack c066bf3e`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_internals_datasette.py",
+    "line": 99,
+    "message": "테스트 test_static_hash_recalculated_when_cache_headers_disabled 이(가) 삭제됐다",
+    "symbol": "test_static_hash_recalculated_when_cache_headers_disabled",
+    "detail": [],
+    "related": [],
+    "at_line": false,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "b6e54821",
+    "fingerprint": "2411a8069ce8",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack b6e54821`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "integrity",
+    "file": "tests/test_utils.py",
+    "line": 1018,
+    "message": "테스트 test_calculate_etag 의 검증이 줄었다 (assert 3개 → 2개)",
+    "symbol": "test_calculate_etag",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "restrict",
+    "files": [],
+    "severity": "warning",
+    "gate": "confirm",
+    "id": "3b36015b",
+    "fingerprint": "64ec5a42743f",
+    "code": "C0002",
+    "rule": "integrity",
+    "help": "의도한 것이면 사람이 직접 `evc ack 3b36015b`. 아니면 테스트를 되살린다",
+    "actions": [
+     "fix",
+     "ask_human"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/utils/__init__.py",
+    "line": 2090,
+    "message": "_file_stat_key: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "_file_stat_key",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "8d6f23e0",
+    "fingerprint": "49f8fc0bdc9c",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/utils/__init__.py",
+    "line": 2095,
+    "message": "sha256_file_cached: 새 함수다. 변경 전 테스트는 이 함수를 실행하지 않는다",
+    "symbol": "sha256_file_cached",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "7ab31873",
+    "fingerprint": "5fea9d5d6657",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "unverified",
+    "file": "datasette/utils/__init__.py",
+    "line": 2115,
+    "message": "calculate_etag: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다",
+    "symbol": "calculate_etag",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "2300ed7f",
+    "fingerprint": "bb374505483a",
+    "code": "N0002",
+    "rule": "unverified",
+    "help": "이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   },
+   {
+    "kind": "note",
+    "file": "datasette/app.py",
+    "line": 1,
+    "message": "기준 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-base>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "183deaa7",
+    "fingerprint": "037f7153b633",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "datasette/app.py",
+    "line": 1,
+    "message": "변경 버전 테스트가 예산 60초 안에 끝나지 않았다. 결과는 부분적이다",
+    "symbol": "<budget-head>",
+    "detail": [],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "87e5cb30",
+    "fingerprint": "50c0d6a7e4b8",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   },
+   {
+    "kind": "note",
+    "file": "datasette/app.py",
+    "line": 1,
+    "message": "남는 자원의 비교: 테스트 21개(test_child_allow_overrides_parent_deny, test_allowed_many_namespaces_params_across_actions, test_tables_endpoint_config_database_allow 외)는 끝난 뒤 남는 것이 늘어 보였지만, 단독으로 두 번 돌리니 두 번째에는 더 남지 않았다. 한 번 만들어 두고 쓰는 자원이거나, 앞선 테스트에 달린 경우다. 다시 재는 실행이 시간 안에 끝나지 않아 일부는 재지 못했다",
+    "symbol": "<balance-unsure>",
+    "detail": [
+     "tests/test_actions_sql.py::test_child_allow_overrides_parent_deny",
+     "tests/test_allowed_many.py::test_allowed_many_namespaces_params_across_actions",
+     "tests/test_allowed_resources.py::test_tables_endpoint_config_database_allow",
+     "tests/test_allowed_resources.py::test_tables_endpoint_database_restriction",
+     "tests/test_allowed_resources.py::test_tables_endpoint_deny_overrides_allow",
+     "tests/test_allowed_resources.py::test_tables_endpoint_no_permissions",
+     "tests/test_allowed_resources.py::test_tables_endpoint_no_query_returns_all",
+     "tests/test_allowed_resources.py::test_tables_endpoint_search_multiple_terms"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "hint",
+    "gate": "inform",
+    "id": "fcce7e10",
+    "fingerprint": "cf032961edb5",
+    "code": "N0003",
+    "rule": "note",
+    "help": "",
+    "actions": []
+   }
+  ]
+ }
+]

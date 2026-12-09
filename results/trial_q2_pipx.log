@@ -1,0 +1,6 @@
+pipx 6e9c27e5 [67.3, 61.88] {'note': 2} | 🐛 fix(venv): report files in place of environments
+pipx 04ee7754 [61.68, 61.75] {'note': 2} | 🐛 fix(inspect): count only other active packages a
+pipx 79c33b1b [61.88, 61.92] {'note': 2} | 🐛 fix(list): identify standalone Python by its res
+pipx f05f89e3 [66.5, 65.92] {'integrity': 20, 'note': 2} | 🐛 fix(pipx): preserve managed app state (#2705)
+pipx b638520f [63.22, 62.68] {'note': 2} | 🐛 fix(pip): reject conflicting upload cutoffs (#26
+pipx d3ccd9f1 [61.76, 61.73] {'note': 2} | 🐛 fix(venv): check interpreters during maintenance

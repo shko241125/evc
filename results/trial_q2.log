@@ -1,0 +1,4 @@
+pluggy ae49d274 [2.92, 1.37] clean | Detect a staticmethod hookspec on an instance name
+pluggy 773d8282 [2.29, 1.32] {'changed': 1} | Keep a staticmethod's first parameter when it is n
+click 34e513b4 [17.66, 7.54] clean | Drop `Sentinel.__copy__` and `__deepcopy__`, test 
+click 88477208 [11.33, 1.65] {'unverified': 2} | Use `t.Self` and `catch_warnings()` filter argumen

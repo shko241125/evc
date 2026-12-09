@@ -21,7 +21,7 @@ const fs = require('fs');
 const path = require('path');
 
 const SEVERITY = { error: 0, warning: 1, info: 2, hint: 3 };   // vscode.DiagnosticSeverity
-const FAST_KINDS = new Set(['syntax', 'integrity']);           // what `--fast` can decide on its own
+const FAST_KINDS = new Set(['syntax', 'integrity', 'policy']);           // what `--fast` can decide on its own
 const DEBOUNCE_MS = 400;
 
 function cfg(key) {

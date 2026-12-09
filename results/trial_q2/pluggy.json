@@ -1,0 +1,119 @@
+[
+ {
+  "repo": "pluggy",
+  "sha": "ae49d2741b6920ee5ffc8b60df6fb83b99a2a98a",
+  "subject": "Detect a staticmethod hookspec on an instance namespace too",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 2.92,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.37,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 2,
+   "functions": 1,
+   "compared": 1,
+   "unchanged": 1,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 0.83,
+   "carriers": 114,
+   "scope": "selected",
+   "head_seconds": 0.85,
+   "balance": {
+    "tests": 114,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": []
+ },
+ {
+  "repo": "pluggy",
+  "sha": "773d82826ac7ede277ef410447a9c0dc28bde1d5",
+  "subject": "Keep a staticmethod's first parameter when it is named cls",
+  "generated_files": [],
+  "runs": [
+   {
+    "label": "cold",
+    "wall_s": 2.29,
+    "rc": 0
+   },
+   {
+    "label": "warm",
+    "wall_s": 1.32,
+    "rc": 0
+   }
+  ],
+  "stats": {
+   "changed_files": 5,
+   "functions": 4,
+   "compared": 4,
+   "unchanged": 3,
+   "behavior": "ran",
+   "base_cached": true,
+   "base_seconds": 0.86,
+   "carriers": 179,
+   "scope": "all",
+   "head_seconds": 0.87,
+   "balance": {
+    "tests": 226,
+    "candidates": 0,
+    "leak": 0,
+    "growth": 0,
+    "collections": 0
+   },
+   "policy": {
+    "profile": "agent",
+    "source": "기본값 (HEAD에 evc.toml 없음)",
+    "suppressed": 0,
+    "off": 0
+   },
+   "acknowledged": 0
+  },
+  "diagnostics": [
+   {
+    "kind": "changed",
+    "file": "src/pluggy/_manager.py",
+    "line": 183,
+    "message": "PluginManager.register: 기록된 호출 133개 중 105개에서 결과가 달라졌다",
+    "symbol": "PluginManager.register#changed",
+    "detail": [
+     "입력 {'self': \"<test_parse_hookimpl_override.<locals>.MyPluginManager _inner_hookexec=<function _multicall at 0x?>, _name2dist={}, _name2plugin={}, hook=<pluggy._caller.HookRelay object at 0x?>, project_name='example', trace=<pluggy._tracing.TagTracerSub object at 0x?>>\", 'plugin': '<test_parse_hookimpl_override.<locals>.Plugin >', 'name': 'None'}  기준 '139836905356464'  변경 '140273487772848'",
+     "입력 {'self': \"<PluginManager _inner_hookexec=<function _multicall at 0x?>, _name2dist={}, _name2plugin={}, hook=<pluggy._caller.HookRelay object at 0x?>, project_name='example', trace=<pluggy._tracing.TagTracerSub object at 0x?>>\", 'plugin': '<test_warn_when_deprecated_specified.<locals>.Plugin >', 'name': 'None'}  기준 '139836911141952'  변경 '140273492788288'"
+    ],
+    "related": [],
+    "at_line": true,
+    "level": "advise",
+    "files": [],
+    "severity": "info",
+    "gate": "inform",
+    "id": "6578b45b",
+    "fingerprint": "8e011fd3a884",
+    "code": "N0001",
+    "rule": "changed",
+    "help": "의도한 변화인지 위 입력으로 확인한다. 차단하지 않는다",
+    "actions": [
+     "fix",
+     "ignore"
+    ]
+   }
+  ]
+ }
+]

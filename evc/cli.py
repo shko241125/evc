@@ -1,6 +1,7 @@
 """Command line.
 
     evc check              evidence about the uncommitted change (exit 1 if something blocks)
+    evc rules [--stats]    the level of each rule for people, agents and CI (from HEAD's evc.toml)
     evc explain <code>     what a finding means, how it was decided, why it blocks or does not
     evc ack <id>           a human confirms an intended change (confirm[...] findings only)
     evc watch              re-check on save; output feeds an editor problem matcher
@@ -30,7 +31,7 @@ def _need_root(start="."):
 
 def cmd_check(a):
     root = _need_root(a.root)
-    report = engine.check(root, budget=a.budget, with_behavior=not a.no_behavior)
+    report = engine.check(root, budget=a.budget, with_behavior=not a.no_behavior, profile=a.profile)
     if a.json:
         print(json.dumps({k: v for k, v in report.items() if k != "_diags"}, indent=1, ensure_ascii=False))
     elif a.short:
@@ -38,6 +39,49 @@ def cmd_check(a):
     else:
         print(render.rich(report, color=sys.stdout.isatty()))
     return 1 if any(d.gate == "block" for d in report["_diags"]) else 0
+
+
+def cmd_rules(a):
+    """Which level each rule has for whom, and where that comes from."""
+    from . import policy
+    from .gitio import changed_paths
+    root = _need_root()
+    pol = policy.at_head(root)
+    try:
+        hist = json.loads((root / ".evc" / "history.json").read_text()) if a.stats else {}
+    except (OSError, ValueError):
+        hist = {}
+
+    def count(bucket, kind):
+        got = hist.get(bucket) if isinstance(hist, dict) else None
+        got = got.get(kind) if isinstance(got, dict) else None
+        return len(got) if isinstance(got, list) else 0
+    print(f"정책: {pol.source}")
+    head = f"{'규칙':<16}{'코드':<8}{'사람':<10}{'agent':<10}{'CI':<10}"
+    print(head + ("발견  사람이 푼 것" if a.stats else "출처"))
+    for kind, rule in policy.RULES.items():
+        name = kind + (f" ({rule['alias']})" if "alias" in rule else "")
+        levels = [pol.level(kind, "", p) for p in policy.PROFILES]
+        row = f"{name:<18}{explain_mod.CODES[kind][0]:<10}" + "".join(f"{lv:<10}" for lv in levels)
+        if a.stats:
+            seen, acked = count("seen", kind), count("acked", kind)
+            row += f"{seen:>4}  {acked:>4}" + (f" ({100 * acked // seen}%)" if seen else "")
+        else:
+            row += "기본값" if levels == [rule[p] for p in policy.PROFILES] else "evc.toml"
+        print(row)
+    for ov in pol.overrides:
+        who = f" ({ov['profile']})" if ov["profile"] else ""
+        print(f"경로 {', '.join(ov['paths'])}{who}: " + ", ".join(f"{k}={v}" for k, v in ov["levels"].items()))
+    mg = pol.resources["memory_growth"]
+    print(f"남는 메모리의 한도: {mg['ratio']}배 그리고 {mg['bytes']}바이트 이상 늘 때 보고")
+    for p in pol.problems:
+        print(f"주의: {p}")
+    lax = [k for k in policy.RULES if policy.rank(pol.level(k, "", "agent")) < policy.rank(pol.level(k, "", "human"))]
+    if lax:
+        print(f"주의: agent의 단계가 사람보다 낮은 규칙이 있다: {', '.join(lax)}")
+    if any(path == policy.FILE for _, path in changed_paths(root)):
+        print(f"작업 트리의 {policy.FILE} 이 HEAD와 다르다. commit한 뒤부터 적용된다")
+    return 0
 
 
 def cmd_explain(a):
@@ -52,7 +96,12 @@ def cmd_explain(a):
 def cmd_ack(a):
     root = _need_root()
     last_file = root / ".evc" / "last.json"
-    last = json.loads(last_file.read_text()) if last_file.exists() else {}
+    try:
+        last = json.loads(last_file.read_text()) if last_file.exists() else {}
+    except (OSError, ValueError):
+        last = {}
+    if not isinstance(last, dict):
+        last = {}
     sha = last.get("head") or engine.head_sha(root)
     acks = engine.load_acks(root, sha)
     if a.clear:
@@ -62,10 +111,13 @@ def cmd_ack(a):
         d = known.get(i)
         if d is None:
             print(f"evc: {i}: 마지막 검사에 없는 id다. 먼저 evc check 를 실행한다")
+        elif d["gate"] == "block":
+            print(f"evc: {i}: {d['kind']} 은(는) 지금 강제 단계다. 확인으로 넘길 수 없다. 코드를 고쳐야 한다")
         elif d["gate"] != "confirm":
-            print(f"evc: {i}: {d['kind']} 은(는) 확인으로 넘길 수 없다. 코드를 고쳐야 한다")
+            print(f"evc: {i}: {d['kind']} 은(는) 알림이다. 확인할 것이 없다")
         else:
             acks[i] = d["fingerprint"]          # this finding, with this content, on this HEAD
+            engine.remember(root, sha, [], acked=[(d["kind"], i)])
             print(f"evc: 확인함 {i}  {d['message']}")
     engine.save_acks(root, sha, acks)
     if not a.ids:
@@ -111,6 +163,10 @@ def main(argv=None):
                    help="only the checks that run no tests (under a second)")
     p.add_argument("--json", action="store_true")
     p.add_argument("--short", action="store_true", help="one line per finding")
+    p.add_argument("--profile", choices=["human", "agent", "ci"],
+                   help="apply this profile's levels as well (stricter of the two wins)")
+    p = sub.add_parser("rules")
+    p.add_argument("--stats", action="store_true", help="how often each rule fired here and was lifted by a person")
     p = sub.add_parser("explain")
     p.add_argument("code", help="a code (E0003) or a kind (regress)")
     p = sub.add_parser("ack")
@@ -139,6 +195,8 @@ def main(argv=None):
         return cmd_check(a)
     if a.cmd == "explain":
         return cmd_explain(a)
+    if a.cmd == "rules":
+        return cmd_rules(a)
     if a.cmd == "ack":
         return cmd_ack(a)
     if a.cmd == "init":

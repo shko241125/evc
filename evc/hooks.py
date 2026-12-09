@@ -44,7 +44,7 @@ def post_edit() -> int:
         rel = str(Path(path).resolve().relative_to(root.resolve()))
     except ValueError:
         return 0
-    diags = engine.check_file_fast(root, rel)
+    diags = engine.check_file_fast(root, rel, entry="agent")
     if not diags:
         return 0
     lines = ["evc (방금 편집한 파일):", render.for_agent(diags)]
@@ -67,7 +67,14 @@ def stop(budget: float = 60.0) -> int:
     root = _root(data)
     if root is None:
         return 0
-    report = engine.check(root, budget=budget)
+    try:
+        report = engine.check(root, budget=budget, entry="agent")
+    except Exception as e:
+        # A check that cannot run must not look like a check that found nothing.
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "Stop", "additionalContext":
+              f"evc 검사가 오류로 끝나 이 변경을 확인하지 못했다: {e!r}. 사용자에게 이 사실을 알려야 한다."[:900]}},
+              ensure_ascii=False))
+        return 0
     diags = report["_diags"]
     sfile = engine.state_dir(root) / "hook-state.json"
     try:
@@ -102,8 +109,8 @@ def stop(budget: float = 60.0) -> int:
             facts = ["evc 가 커밋되지 않은 변경에 대해 확인한 사실 (사용자에게 아직 보고되지 않았다):",
                      render.for_agent(news)]
             if any(d.gate == "confirm" for d in news):
-                facts.append("confirm 항목은 변경 전 테스트가 고정하던 동작이 바뀐 경우다. "
-                             "의도한 변경인지는 사용자만 확정할 수 있다 (evc ack <id>).")
+                facts.append("confirm 항목은 제한 단계다. 사람이 풀어야 지나간다: 고치거나, 의도한 것인지 "
+                             "사용자에게 확인을 받는다 (사용자가 직접 evc ack <id>). 스스로 풀 수 없다.")
             if gave_up:
                 facts.append("error 항목은 여러 번 알렸지만 남아 있다. 해결되지 않았다는 사실을 사용자에게 알려야 한다.")
             out = {"hookSpecificOutput": {"hookEventName": "Stop", "additionalContext": "\n".join(facts)}}

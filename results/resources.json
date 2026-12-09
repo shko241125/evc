@@ -1,0 +1,200 @@
+{
+ "faults": [
+  [
+   "RF1",
+   "오류 경로에서 파일을 닫지 않는다"
+  ],
+  [
+   "RF2",
+   "예외 경로에서 잠금을 풀지 않는다"
+  ],
+  [
+   "RF3",
+   "닫은 뒤에 쓴다"
+  ],
+  [
+   "RF4",
+   "띄운 도우미 프로세스를 끝내지 않는다"
+  ],
+  [
+   "RF5",
+   "스레드가 범위보다 오래 산다"
+  ],
+  [
+   "RF6",
+   "캐시가 한도 없이 자란다"
+  ],
+  [
+   "RF7",
+   "입력을 크기 한도 없이 읽는다"
+  ],
+  [
+   "RF8",
+   "공유 값을 잠금 없이 고친다"
+  ]
+ ],
+ "results": {
+  "rust": {
+   "RF1": {
+    "verdict": "unwritable",
+    "note": "Drop",
+    "seconds": 0
+   },
+   "RF2": {
+    "verdict": "unwritable",
+    "note": "Drop",
+    "seconds": 0
+   },
+   "RF3": {
+    "verdict": "compile",
+    "note": "E0382",
+    "seconds": 0.11
+   },
+   "RF4": {
+    "verdict": "silent",
+    "note": "",
+    "seconds": 30.41
+   },
+   "RF5": {
+    "verdict": "silent",
+    "note": "",
+    "seconds": 0.45
+   },
+   "RF6": {
+    "verdict": "silent",
+    "note": "",
+    "seconds": 0.5
+   },
+   "RF7": {
+    "verdict": "silent",
+    "note": "",
+    "seconds": 0.46
+   },
+   "RF8": {
+    "verdict": "compile",
+    "note": "E0133",
+    "seconds": 0.09
+   }
+  },
+  "python (사람)": {
+   "RF1": {
+    "verdict": "inform",
+    "kinds": [
+     "unverified"
+    ],
+    "seconds": 0.87,
+    "plain_tests": "pass"
+   },
+   "RF2": {
+    "verdict": "silent",
+    "kinds": [],
+    "seconds": 0.83,
+    "plain_tests": "pass"
+   },
+   "RF3": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 1.27,
+    "plain_tests": "fail"
+   },
+   "RF4": {
+    "verdict": "confirm",
+    "kinds": [
+     "leak"
+    ],
+    "seconds": 1.88,
+    "plain_tests": "pass"
+   },
+   "RF5": {
+    "verdict": "confirm",
+    "kinds": [
+     "leak"
+    ],
+    "seconds": 1.92,
+    "plain_tests": "pass"
+   },
+   "RF6": {
+    "verdict": "inform",
+    "kinds": [
+     "growth"
+    ],
+    "seconds": 0.88,
+    "plain_tests": "pass"
+   },
+   "RF7": {
+    "verdict": "silent",
+    "kinds": [],
+    "seconds": 0.87,
+    "plain_tests": "pass"
+   },
+   "RF8": {
+    "verdict": "silent",
+    "kinds": [],
+    "seconds": 0.92,
+    "plain_tests": "pass"
+   }
+  },
+  "python (agent)": {
+   "RF1": {
+    "verdict": "inform",
+    "kinds": [
+     "unverified"
+    ],
+    "seconds": 0.84,
+    "plain_tests": "pass"
+   },
+   "RF2": {
+    "verdict": "silent",
+    "kinds": [],
+    "seconds": 0.84,
+    "plain_tests": "pass"
+   },
+   "RF3": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 1.41,
+    "plain_tests": "fail"
+   },
+   "RF4": {
+    "verdict": "block",
+    "kinds": [
+     "leak"
+    ],
+    "seconds": 1.86,
+    "plain_tests": "pass"
+   },
+   "RF5": {
+    "verdict": "block",
+    "kinds": [
+     "leak"
+    ],
+    "seconds": 1.92,
+    "plain_tests": "pass"
+   },
+   "RF6": {
+    "verdict": "inform",
+    "kinds": [
+     "growth"
+    ],
+    "seconds": 0.9,
+    "plain_tests": "pass"
+   },
+   "RF7": {
+    "verdict": "silent",
+    "kinds": [],
+    "seconds": 0.85,
+    "plain_tests": "pass"
+   },
+   "RF8": {
+    "verdict": "silent",
+    "kinds": [],
+    "seconds": 0.9,
+    "plain_tests": "pass"
+   }
+  }
+ }
+}

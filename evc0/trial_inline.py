@@ -16,6 +16,7 @@ The repositories' code runs in the sandbox of common.py.
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import sys
 import time
@@ -61,6 +62,8 @@ def trial(name, pkg):
             rec["generated_files"] = gen[:200]
             env = {"PYTHONPATH": str(pkg), "EVC_PYTHON": str(venv_py(name))}
             cmd = [str(venv_py(name)), "-m", "evc", "check", "--root", str(t), "--json", "--budget", "60"]
+            if os.environ.get("EVC0_TRIAL_PROFILE"):                 # e.g. agent: leaks block
+                cmd += ["--profile", os.environ["EVC0_TRIAL_PROFILE"]]
             runs = []
             for label in ("cold", "warm"):
                 t0 = time.time()
@@ -89,7 +92,7 @@ def main():
     pkg = evc_pkg()
     for name in sys.argv[1:]:
         try:
-            dump(RESULTS / "trial_inline" / f"{name}.json", trial(name, pkg))
+            dump(RESULTS / os.environ.get("EVC0_TRIAL_OUT", "trial_inline") / f"{name}.json", trial(name, pkg))
         except Exception as e:
             print(name, "FAILED", repr(e)[:300], flush=True)
 

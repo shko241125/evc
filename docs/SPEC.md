@@ -38,7 +38,7 @@
 
 확장은 language server를 거치지 않고 `evc check --json`을 직접 실행한다. 진단 외에 함수별 요약과 줄 증거가 필요하고, npm 의존성을 두지 않기 위해서다.
 
-## 3. 보고 형식 (schema 3)
+## 3. 보고 형식 (schema 4)
 
 `evc check --json`의 출력이다.
 
@@ -50,14 +50,15 @@ seconds      검사에 걸린 시간
 stats        changed_files, functions, compared, unchanged, behavior, acknowledged,
              carriers, scope(all|selected), base_cached, base_seconds, head_seconds
              compilers{도구: {base, head, new, seconds}}, languages{언어: {level, tests, failing, ...}}
-diagnostics  [{kind, gate, severity, file, line, message, detail[], related[], symbol, id, fingerprint,
-               code, help, at_line}]
+             policy{profile, source, suppressed, off}, balance{tests, candidates, leak, growth}
+diagnostics  [{kind, rule, level, gate, severity, actions[], file, line, message, detail[], related[],
+               symbol, id, fingerprint, code, help, at_line}]
 functions    [{file, qualname, line, status, new, compared, changed, carriers,
                failing_tests[], witnesses[], changed_lines{executed[], missed[], unknown[]}}]
 removed      [{file, qualname}]   HEAD에는 있고 지금은 없는 함수. qualname이 null이면 파일 전체
 ```
 
-`code`는 종류마다 고정된 코드다. `E0001` syntax, `E0002` compile, `E0003` regress, `E0004` crash, `C0001` pinned, `C0002` integrity, `N0001` changed, `N0002` unverified, `N0003` note, `N0004` suspect. `evc explain <코드>`가 판정 방법과 관문의 이유를 설명한다. `help`는 그 발견에 대해 할 일 한 줄이다. `at_line`이 거짓이면 `line`은 보여 줄 자리일 뿐 그 줄의 내용이 문제라는 뜻이 아니다(삭제된 테스트).
+`code`는 종류마다 고정된 코드다. `E0001` syntax, `E0002` compile, `E0003` regress, `E0004` crash, `C0001` pinned, `C0002` integrity, `C0003` leak, `C0004` policy, `N0001` changed, `N0002` unverified, `N0003` note, `N0004` suspect, `N0005` growth. 코드의 첫 글자는 그 종류의 기본 단계에서 왔을 뿐이고, 실제 관문은 `level`과 `gate`가 말한다(4.2절). `actions`는 그 발견에 대해 읽는 쪽이 할 수 있는 일이다. 강제는 `["fix"]`, 제한은 `["fix", "ask_human"]`, 조언은 `["fix", "ignore"]`. agent는 문장을 해석하지 않고 이 목록을 따른다. `evc explain <코드>`가 판정 방법과 관문의 이유를 설명한다. `help`는 그 발견에 대해 할 일 한 줄이다. `at_line`이 거짓이면 `line`은 보여 줄 자리일 뿐 그 줄의 내용이 문제라는 뜻이 아니다(삭제된 테스트).
 
 `id`는 `kind`, `file`, `symbol`의 해시 앞 8자리다. 같은 자리의 같은 종류 발견은 실행마다 같은 id를 받는다. `fingerprint`는 메시지와 상세 내용의 해시로, 그 자리에서 **무엇이** 발견됐는지를 가린다. `witnesses`의 원소는 `{test, args, base, head, new_raise}`다.
 
@@ -165,6 +166,73 @@ diff의 줄이 아니라 구문 트리를 비교해 정한다. 주석, 빈 줄, 
 - 테스트 약화(`integrity`)는 패턴으로 센다. 파일에서 테스트 선언이 사라졌다, assertion 수가 줄었다, skip이 늘었다, 테스트 파일이 삭제됐다. 구문 트리를 쓰지 않으므로 Python보다 거칠다.
 - 구문 오류(`syntax`)는 `gofmt -e`와 `node --check`(`.js`·`.mjs`·`.cjs`)로 본다. HEAD의 내용도 같은 검사에 걸리면 내지 않는다. `testdata/` 아래의 Go 파일은 보지 않는다. 의존성에 변환 도구(react, babel, vite 등)가 있는 프로젝트에서는 `node --check`를 쓰지 않는다. JSX는 node가 읽지 못해도 오류가 아니다. TypeScript의 구문 오류는 `tsc`가 `compile`로 낸다.
 - git이 무시하는 의존성 디렉터리(`node_modules`)는 사본에 symlink로 건다.
+
+## 4.2 단계와 정책
+
+구현은 `evc/policy.py`다. 발견의 종류 하나하나가 규칙이고, 규칙마다 단계가 있다.
+
+| 단계 | 관문 | 뜻 |
+| --- | --- | --- |
+| `off` | | 보고하지 않는다 |
+| `advise` | inform | 알리고 고칠 방법을 말한다. 아무것도 막지 않는다 |
+| `restrict` | confirm | 책임질 사람이 풀어야 지나간다. agent는 풀 수 없다 |
+| `enforce` | block | 고치기 전에는 지나가지 못한다. 예외로도 풀 수 없다 |
+
+**기본 단계.** 정책 파일이 없으면 0.4.0과 같다. `syntax`·`compile`·`regress`·`crash`는 `enforce`, `pinned`·`integrity`·`policy`는 `restrict`, `changed`·`growth`·`unverified`·`suspect`는 `advise`다. `leak`만 주체에 따라 다르다. 사람에게는 `restrict`, agent와 CI에는 `enforce`다. `note`는 규칙이 아니고 언제나 알림이다.
+
+**정책 파일.** 저장소 루트의 `evc.toml`이다.
+
+```toml
+[rules]                       # 모두에게
+unverified = "restrict"
+[profile.agent]               # 주체별: human, agent, ci
+leak = "enforce"
+[[override]]                  # 경로별. profile 키로 주체를 한정할 수 있다
+paths = ["legacy/**"]
+unverified = "off"
+[resources]
+memory_growth = { ratio = 1.5, bytes = 100000 }
+```
+
+규칙 이름은 종류의 이름이다. 계획서의 번호(`R2`는 leak, `R3`은 growth, `R11`은 policy)도 받는다. 단계는 기본값, `[rules]`, `[profile.X]`, 맞는 `[[override]]`(뒤의 것이 이긴다) 순서로 정해진다. 모르는 규칙 이름, 모르는 항목, 단계가 아닌 값, 잘못된 타입, 읽을 수 없는 파일은 `note`로 알리고 그 항목은 쓰지 않는다. 정책을 읽거나 적용하다 생긴 어떤 오류도 검사를 멈추지 않는다. 그때는 기본 단계를 쓴다.
+
+**정책은 HEAD의 것을 읽는다.** `git show HEAD:evc.toml`이다. 작업 트리의 `evc.toml`은 그 변경의 검사에 쓰이지 않는다. 변경이 스스로에게 적용될 규칙을 낮출 수 없게 하기 위해서다.
+
+**주체.** hook으로 들어온 검사는 agent, 편집기와 명령줄은 사람이다. `--profile`이나 `EVC_PROFILE`로 다른 프로필을 함께 요청할 수 있고, 그때는 두 프로필의 단계 가운데 **더 엄격한 쪽**을 쓴다. 요청으로 느슨해지지는 않는다.
+
+**예외 주석.** `# evc: allow(종류[, 종류]) 이유` 또는 `// evc: allow(...) 이유`다. 발견이 난 줄에 있거나, 바로 윗줄에 주석만으로 있으면 그 발견을 가린다. 이유가 없으면 적용되지 않는다. `enforce` 단계의 발견과 `policy`는 가리지 못한다. 줄 자체가 문제가 아닌 발견(`at_line`이 거짓: 변경 전체에 대한 발견, 삭제된 테스트)도 가리지 못한다. 실제 주석만 센다. 문자열 안의 같은 글자는 주석이 아니고(Python은 토큰으로, 다른 언어는 문자열을 지운 뒤 본다), 코드 파일이 아닌 파일의 줄도 주석이 아니다.
+
+**예외는 주석과 그것이 가리는 코드의 짝이다.** 가리는 코드는 주석과 같은 줄의 코드이고, 주석만 있는 줄이면 그 아래 첫 코드 줄이다.
+
+**변경 전체에 대한 발견과 경로별 설정.** 실패한 변경 전 테스트(`regress`, `pinned`)와 남는 자원(`leak`, `growth`)은 한 줄에 표시되지만 변경 전체에 대한 것이다. 이런 발견의 단계는 표시되는 파일 하나가 아니라 고친 코드 파일 전부와 그 테스트의 파일에 대해 구한 단계 가운데 가장 엄격한 것이다. 느슨한 경로의 파일 하나를 같이 고쳐서 단계를 내릴 수 없다.
+
+**`policy` (규칙을 건드리는 변경).** 다음이면 낸다. 이 규칙은 `restrict` 아래로 낮출 수 없다.
+
+- `evc.toml`이 HEAD의 것보다 어떤 규칙을 어떤 주체에게 낮춘다. 작업 트리의 것과 index(staged)의 것을 모두 본다. staged만 해 두고 작업 트리를 되돌려도 다음 commit에 실리기 때문이다. `memory_growth`의 값을 올리는 것, 파일을 지우거나 읽을 수 없게 만드는 것을 포함한다.
+- 경로별 설정은 경로를 풀어 보지 않고 보수적으로 판정한다. HEAD에 똑같이 있던 설정이 아닌 새 설정이, HEAD가 그 종류에 줄 수 있던 가장 엄격한 단계보다 낮으면 낮춘 것이다. 기본 단계보다 엄격하던 설정이 없어져도, 설정의 순서만 바뀌어도 낮춘 것으로 본다.
+- 변경이 예외를 새로 만들었다. HEAD에 같은 짝(주석, 가리는 코드)이 없던 예외다. 같은 주석을 다른 코드에 복제한 것, 기존 주석 아래의 코드를 바꾼 것도 새 예외다. 파일 이름만 바꾼 경우는 지워진 파일의 예외와 짝지어 세지 않는다. HEAD의 내용은 `git show`로 읽고 diff에 기대지 않는다.
+- 쓸 수 없는 항목(오타, 잘못된 타입)은 낮춘 것이 없으면 `note`다.
+
+`evc.toml`을 더 엄격하게만 고친 변경은 발견이 아니다. "commit한 뒤부터 적용된다"는 `note`만 낸다.
+
+**`evc rules`.** 규칙마다 세 주체의 단계와 출처를 보여 준다. `--stats`는 이 저장소에서 규칙별로 발견이 몇 번 났고 사람이 몇 번 풀었는지(`evc ack`)를 센다(`.evc/history.json`).
+
+## 4.3 자원 수지: `leak`과 `growth` (Python)
+
+변경 전 테스트가 끝난 뒤에 남는 것을 두 버전에서 재고, 변경 쪽에서 늘어난 것만 보고한다.
+
+1. **싸게 센다.** 기준 실행과 변경 실행 모두에서 테스트마다 한 번씩 열린 파일 기술자(소켓 포함), 스레드, 아직 실행 중인 자식 프로세스, RSS를 센다. 한 테스트의 끝이 다음 테스트의 시작이다. 파일·스레드·자식이 남은 것으로 보일 때만 쓰레기 수집을 하고 다시 센다. 메모리 블록 수(`sys.getallocatedblocks`)는 힙이 크면 느려지므로, 첫 호출의 비용을 재서 1개, 8개, 64개 테스트마다 한 번만 잰다.
+2. **후보를 고른다.** 두 버전 모두에서 통과한 테스트 가운데, 변경 쪽에서 파일·스레드·자식이 더 남았거나 메모리가 눈에 띄게 더 남은 것이다. 같은 모양의 실행끼리 비교한다. 0에서 자르지 않는다. 앞선 테스트가 연 것을 닫던 테스트(−1)가 더는 닫지 않으면(0) 후보다. 많으면 차이가 큰 40개까지만 본다.
+3. **다시, 자세히 잰다.** 후보만 골라 두 버전에서 돌리되, **테스트 하나를 같은 프로세스에서 두 번** 실행하고 두 번째 실행이 남긴 것을 잰다. 처음 쓸 때 만들어 두고 계속 쓰는 것(로그 파일, 풀, 한 번 채우는 캐시)은 두 번째에는 다시 남지 않는다. 호출할 때마다 열고 잊는 것은 다시 남는다. 앞뒤로 쓰레기 수집을 강제하고, 새로 생긴 스레드와 자식 프로세스가 스스로 끝나기를 2초까지 기다리고, `tracemalloc`으로 남는 바이트와 할당한 줄을 잰다.
+4. **`leak`은 한 번 더 잰다.** 3번에서 남는 것이 늘어난 테스트만 같은 방법으로 다시 잰다. 두 번 모두 늘어난 항목만 남긴다. 차단으로 이어질 수 있는 판정이기 때문이다.
+5. **보고한다.** 두 번 재도 변경 쪽이 더 많은 파일·스레드·자식은 `leak`이다. 두 번째 실행이 남긴 메모리가 `memory_growth`의 비율과 크기를 모두 넘으면 `growth`다. 위치는 그 테스트가 실행한 고친 함수이고, 없으면 변경의 첫 코드 파일이다. 상세에 무엇이 남았는지(파일 이름, 스레드 이름, 자식의 명령줄, 메모리를 할당한 줄)를 적는다. 이름에서 실행마다 달라지는 부분(pytest의 번호 붙은 디렉터리, 스레드 번호)은 지운다. 사람이 확인한 발견이 다음 실행에서도 같은 발견이어야 하기 때문이다.
+6. **가려내지 못한 것은 말한다.** 싼 계수에서는 파일·스레드·자식이 더 남아 보였는데 3번에서 확인되지 않은 테스트, 시간 안에 끝나지 않은 재측정, 40개를 넘어 잘린 후보는 `note` 하나로 알린다.
+
+**세지 않는 것.** 풀이 관리하는 작업자다. executor의 작업자 스레드, `multiprocessing`이 만든 자식과 그 resource tracker. 풀은 쉬는 작업자가 없을 때 새로 만들어 남겨 두므로 언제 생기는지가 타이밍에 달려 있다. 끝났고 회수만 기다리는 자식도 세지 않는다. `subprocess`가 다음에 쓰일 때 회수한다.
+
+**보지 못하는 것.** 테스트가 지나지 않는 경로. 참조가 사라져 곧 닫힌 파일(CPython은 참조가 없어진 파일을 바로 닫는다). 잠금처럼 운영체제 자원이 아닌 것. 한 번만 남는 것(전역에 처음 한 번 열어 두는 파일은 의도한 것과 구별할 수 없다). 여러 테스트가 함께 쓰는 fixture의 정리 과정에서 남는 것은 `note`까지만 간다. Python 할당자 밖의 메모리(`mmap`, C 확장의 버퍼). import 시점에 열린 것. `/proc`이 없는 운영체제에서는 자식 프로세스를 세지 못한다.
+
+`evc`가 돌린 테스트가 남긴 프로세스는 실행이 끝날 때 프로세스 그룹째 정리한다.
 
 ## 5. 함수 상태
 
@@ -298,6 +366,10 @@ diff의 줄이 아니라 구문 트리를 비교해 정한다. 주석, 빈 줄, 
 | 4.1절: 하위 디렉터리의 프로젝트, 작업 트리에 흩어진 무시 파일, 줄 번호를 인용한 메시지, 파일 이름 변경, 실패한 기준 실행의 캐시, 테스트 이름이 붙은 디렉터리의 코드, 같은 이름의 테스트, 실행기의 파일 이름 규칙, 포함되는 데이터 파일, 프로젝트 전체 오류, 문서만 고친 테스트 디렉터리 | `tests/test_langs.py`의 `test_review_*` (독립 검토가 찾은 결함 17건의 재현) |
 | Rust와의 비교: 같은 결함 8종을 네 언어에 심는다 | `bench/parity.py`. `results/parity.md` |
 | vitest와 jest의 실제 실행 | **미확인**. 결과 형식 견본으로만 확인했다 |
+| 4.2절: 정책 파일이 없을 때의 동작, HEAD의 정책, 주체별 단계, 요청으로는 엄격해지기만 함, 규칙을 낮추는 변경, 경로별 설정, 예외 주석과 새 예외, 낮출 수 없는 규칙, 잘못 쓴 정책, `evc rules`, Stop hook | `tests/test_policy.py` |
+| 4.3절: 테스트는 모두 통과하는데 남는 파일·자식·스레드·메모리, 주체별 관문, 아무것도 더 남기지 않는 변경, 원래부터 남던 것, 곧 끝나는 스레드, 정책의 한도와 단계, 전체 실행에서의 비교, 예외 주석, 풀의 작업자, 회수만 기다리는 자식, 테스트마다 수집하지 않음 | `tests/test_resources.py` |
+| 4.2절과 4.3절: 두 번째 독립 검토가 찾은 결함 17건의 재현 | `tests/test_policy.py`와 `tests/test_resources.py`의 `test_review_*` |
+| 자원 결함 8종: Rust와 Python | `bench/resources.py`. `results/resources.md` |
 | 남의 코드에서의 소요 시간과 오탐 (Python) | `evc0/trial_inline.py` (실제 커밋 재생). `results/trial_inline/` |
 | 남의 코드에서의 Go, TypeScript | **미확인**. 직접 만든 예제에서만 확인했다 |
 | 실제 Claude Code 세션 안에서의 hook | **미확인** |

@@ -9,4 +9,4 @@ Code hooks, an editor problem matcher and a small LSP server.
 No LLM is involved anywhere in this package.
 """
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"

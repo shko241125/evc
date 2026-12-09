@@ -37,13 +37,23 @@ error[E0004]: average_unit_price: 기준 버전에서 정상이던 입력이 예
 | Go | `go vet` | `go test` | 예 | 아직 |
 | TypeScript, JavaScript | `tsc` | `node --test`, vitest, jest | `node --test`에서 | 아직 |
 
+Python에서는 테스트가 끝난 뒤 **남는 자원**도 잰다. 테스트는 모두 통과하는데 파일, 스레드, 프로세스, 메모리가 변경 전보다 더 남으면 알린다(`leak`, `growth`).
+
+발견의 무게는 저장소의 `evc.toml`로 정한다. 종류마다 끔, 조언, 제한(사람이 풀어야 함), 강제(고쳐야 함) 가운데 하나를 고르고, 사람과 AI agent와 CI에 다르게 줄 수 있다. 정책은 마지막 commit의 것을 읽으므로 변경이 스스로의 규칙을 낮추지 못한다. 지금 적용되는 단계는 `evc rules`로 본다.
+
+```toml
+[profile.agent]        # agent가 일할 때는 더 엄격하게
+leak = "enforce"
+unverified = "restrict"
+```
+
 목표는 주요 언어에서 Rust 컴파일러와 같거나 더 나은 검사 능력과 도움이다. 지금 어디까지 왔는지는 [docs/RESULTS.md](docs/RESULTS.md) 5절의 비교표에, 남은 일은 [docs/plan-v3-rust-parity.md](docs/plan-v3-rust-parity.md)에 있다.
 
 ![VS Code에서 본 evc](docs/img/vscode-inline.png)
 
 ## 상태
 
-PoC다. 다섯 번 개정했다([CHANGELOG.md](CHANGELOG.md)). Python 쪽은 자동 테스트, 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. Go와 TypeScript 쪽은 직접 만든 예제와 자동 테스트로만 확인했다. vitest와 jest는 실제로 실행해 보지 못했다. 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서도 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
+PoC다. 여섯 번 개정했다([CHANGELOG.md](CHANGELOG.md)). Python 쪽은 자동 테스트, 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. Go와 TypeScript 쪽은 직접 만든 예제와 자동 테스트로만 확인했다. vitest와 jest는 실제로 실행해 보지 못했다. 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서도 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
 
 ## 빨리 써 보기
 
@@ -68,7 +78,7 @@ evc init --claude
 편집기에는 확장을 설치한다.
 
 ```bash
-python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.4.0.vsix
+python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.5.0.vsix
 ```
 
 ## 구성

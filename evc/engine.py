@@ -1,6 +1,6 @@
 """The one check every surface calls: evidence about the uncommitted change in a git repository.
 
-check() returns a report (schema 3):
+check() returns a report (schema 4):
   root, head, seconds, stats
   diagnostics[]   what to show at a line: kind, gate, file, line, message, detail, related, id, fingerprint
   functions[]     one record per changed function: status, counts, witnesses, executed/missed changed lines
@@ -19,12 +19,12 @@ from collections import defaultdict
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import behavior, integrity, outcomes
-from .gitio import (changed_paths, git, head_hunks, head_sha, in_test_dir, is_conftest, named_like_test, show_head)
+from . import behavior, integrity, outcomes, policy
+from .gitio import (changed_paths, git, is_test_path, head_hunks, head_sha, in_test_dir, is_conftest, named_like_test, show_head)
 from .model import Diag, sort_key
 from .units import Unit, diff_file
 
-SCHEMA = 3
+SCHEMA = 4
 
 # Function status, strongest first. A function gets the strongest one that applies.
 #   regress       an untouched pre-change test that reaches it fails
@@ -150,8 +150,18 @@ def test_side(path: str, base_src: str | None, head_src: str | None) -> bool:
     return False
 
 
-def check_file_fast(root: Path, path: str) -> list[Diag]:
+def check_file_fast(root: Path, path: str, entry: str = "human") -> list[Diag]:
     """Sub-second checks on one file: does it parse, and if it is a test file, was it weakened."""
+    try:
+        diags = _file_fast(root, path)
+        status = "D" if not (root / path).is_file() else ("M" if show_head(root, path) is not None else "A")
+        kept = policy.apply(root, [(status, path)], diags, entry, os.environ.get("EVC_PROFILE"))[0]
+        return [d for d in kept if d.kind != "note"]
+    except (RuntimeError, OSError, subprocess.SubprocessError):
+        return []                      # no commit yet, a tool that hangs: the edit hook must stay quiet
+
+
+def _file_fast(root: Path, path: str) -> list[Diag]:
     full = root / path
     if not path.endswith(".py"):
         try:
@@ -177,16 +187,51 @@ def check_file_fast(root: Path, path: str) -> list[Diag]:
 
 
 # --- the check ------------------------------------------------------------------------------------
-def check(root: Path, budget: float = 60.0, with_behavior: bool = True) -> dict:
+def check(root: Path, budget: float = 60.0, with_behavior: bool = True, entry: str = "human",
+          profile: str | None = None) -> dict:
+    """entry: who is asking, by the way they came in (a hook: "agent"; editor and command line: "human").
+    profile: a profile asked for on top of that; it can make the check stricter, never laxer."""
     root = Path(root).resolve()
     with repo_lock(root):
-        return _check(root, budget, with_behavior)
+        return _check(root, budget, with_behavior, entry, profile or os.environ.get("EVC_PROFILE"))
 
 
-def _check(root: Path, budget: float, with_behavior: bool) -> dict:
+def remember(root: Path, sha: str, diags, acked=()):
+    """Per kind, which findings were seen and which a person lifted: what `evc rules --stats` counts.
+    Bookkeeping: whatever is wrong with the file, a check goes on."""
+    try:
+        f = state_dir(root) / "history.json"
+        try:
+            hist = json.loads(f.read_text())
+        except (OSError, ValueError):
+            hist = {}
+        if not isinstance(hist, dict):
+            hist = {}
+        for bucket, items in (("seen", [(d.kind, d.id) for d in diags if d.kind != "note"]), ("acked", list(acked))):
+            table = hist.get(bucket)
+            if not isinstance(table, dict):
+                table = hist[bucket] = {}
+            for kind, fid in items:
+                keys = table.get(kind)
+                if not isinstance(keys, list):
+                    keys = table[kind] = []
+                key = f"{sha[:10]}:{fid}"
+                if key not in keys:
+                    keys.append(key)
+                    del keys[:-5000]
+        f.write_text(json.dumps(hist))
+    except Exception:
+        pass
+
+
+def _check(root: Path, budget: float, with_behavior: bool, entry: str = "human", profile: str | None = None) -> dict:
     t0 = time.time()
     sha = head_sha(root)
     changes = changed_paths(root)
+    try:
+        pol = policy.at_head(root)
+    except Exception:
+        pol = policy.Policy()
     stats = dict(changed_files=len(changes), functions=0, compared=0, unchanged=0, behavior="not needed")
 
     sources, base_sources = {}, {}
@@ -266,7 +311,8 @@ def _check(root: Path, budget: float, with_behavior: bool) -> dict:
     src_broken = any(not side.get(p, False) for p in broken)
     if with_behavior and (units or wide) and not src_broken:
         try:
-            diags += _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, functions)
+            diags += _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, functions,
+                               pol.resources, t0)
         except Exception as e:                  # the check must never break the editor or the agent
             diags.append(Diag("note", _anchor(units, changes, side)[0], 1, f"동작 비교 중 오류: {e!r}"[:300],
                               symbol="<behavior>"))
@@ -276,6 +322,12 @@ def _check(root: Path, budget: float, with_behavior: bool) -> dict:
     elif units or wide:
         stats["behavior"] = "skipped (fast)"
 
+    try:
+        diags, stats["policy"] = policy.apply(root, changes, diags, entry, profile, pol)
+    except Exception as e:                  # the kinds keep their built-in gates; nothing is let through
+        diags.append(Diag("note", policy.FILE, 1, f"정책을 적용하지 못했다. 기본 단계를 쓴다: {e!r}"[:300], symbol="<policy-error>"))
+        stats["policy"] = dict(profile=entry, source="기본값 (정책 적용 실패)", suppressed=0, off=0)
+    remember(root, sha, diags)
     diags, acked = drop_acked(diags, load_acks(root, sha))
     diags = sorted(diags, key=sort_key)
     report = dict(schema=SCHEMA, root=str(root), head=sha, seconds=round(time.time() - t0, 2),
@@ -330,7 +382,139 @@ def _test_location(root: Path, nodeid: str):
     return dict(file=file, line=1, message=f"입력을 운반한 테스트 {name} (지금은 이 파일에 없다)")
 
 
-def _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, functions) -> list[Diag]:
+LEFT = {"fds": "열린 파일", "threads": "스레드", "children": "자식 프로세스"}
+GRACE = 2.0      # seconds; the same number the recorder plugin waits (evc_trace.GRACE)
+
+
+def _size(n: int) -> str:
+    return f"{n / 1_000_000:.1f}MB" if n >= 1_000_000 else f"{n / 1000:.1f}KB" if n >= 1000 else f"{n}B"
+
+
+def _left_behind(root, sha, head, py, flags, base, h, ev, called_by, by_unit, anchor, budget, stats, resources, files):
+    """leak and growth: what pre-change tests leave behind after the change that they did not before.
+
+    A cheap count taken around every test picks out candidates; those are run again alone on both
+    versions, twice each, and measured carefully. Only what the second run leaves, more of it on the
+    changed code than on HEAD, is reported; a leak has to show in two such measurements."""
+    mg = resources["memory_growth"]
+    worth = max(50, min(300, mg["bytes"] // 300))
+    order = list(h["balance"])
+    ok = [t for t in order if t in base and ev["outcomes"].get(t) == "passed" and h["outcomes"].get(t) == "passed"]
+    okset = set(ok)
+    cands, signalled = {}, set()                 # signalled: more files, threads or processes in the cheap count
+    for i, t in enumerate(order):
+        if t not in okset:
+            continue
+        hb, bb = h["balance"][t], base[t]
+        # not clamped at zero: a test that used to close what an earlier one opened (-1) and no longer does (0)
+        more = sum(hb[m] - bb[m] for m in LEFT if m in hb and m in bb and hb[m] > bb[m])
+        if more:
+            signalled.add(t)
+            cands[t] = (more, 0)
+        pages = hb.get("rss", 0) - max(bb.get("rss", 0), 0)
+        blocks = hb["blocks"] - max(bb["blocks"], 0) if "blocks" in hb and "blocks" in bb and hb.get("span") == bb.get("span") else 0
+        if (blocks >= worth and hb["blocks"] >= 1.5 * max(bb["blocks"], 1)) or pages * 4096 >= max(mg["bytes"], 1_000_000):
+            # with a large heap memory is measured per group of tests: any test of the group may be the one
+            for g in order[max(0, i - hb.get("span", 1) + 1): i + 1]:
+                if g in okset:
+                    cands[g] = max(cands.get(g, (0, 0)), (cands.get(g, (0, 0))[0], max(blocks, pages)))
+    stats["balance"] = dict(tests=len(ok), candidates=len(cands), leak=0, growth=0, collections=h.get("forced_gc", 0))
+    if not cands:
+        return []
+    picked = sorted(cands, key=lambda t: cands[t], reverse=True)[:40]
+    if len(cands) > len(picked):
+        stats["balance"]["cut"] = len(cands) - len(picked)
+    small = max(10.0, budget / 3)
+    hd, what, bd, cut_off = behavior.confirm_balance(root, sha, head, py, flags, picked, small)
+
+    def more_left(a, b):
+        return {m: (max(b[m], 0), a[m]) for m in LEFT if m in a and m in b and a[m] > max(b[m], 0)} if a and b else {}
+
+    leaking = {t: more_left(hd.get(t), bd.get(t)) for t in picked}
+    leaking = {t: res for t, res in leaking.items() if res}
+    if leaking:
+        # A leak can stop an agent. It has to show the same way a second time: what a pool or a timer
+        # happens to do in one run is not evidence.
+        hd2, _, bd2, cut2 = behavior.confirm_balance(root, sha, head, py, flags, sorted(leaking), small)
+        cut_off = cut_off or cut2
+        for t in list(leaking):
+            again = more_left(hd2.get(t), bd2.get(t))
+            leaking[t] = {m: v for m, v in leaking[t].items() if m in again}
+            if not leaking[t]:
+                del leaking[t]
+    leaks, growths = defaultdict(list), defaultdict(list)
+    for t in picked:
+        a, b = hd.get(t), bd.get(t)
+        fkeys = called_by.get(t) or [None]
+        if t in leaking:
+            leaks[fkeys[0]].append((t, leaking[t]))
+        if a is None or b is None:
+            continue                         # it did not run twice and pass on both sides: nothing to compare
+        before, after = max(b.get("mem", 0), 0), a.get("mem", 0)
+        if after - before >= mg["bytes"] and after >= mg["ratio"] * max(before, 1):
+            growths[fkeys[0]].append((t, before, after))
+    diags = []
+
+    def place(fkey):
+        u = by_unit.get(fkey)
+        return (u.file, u.lineno, u.qualname + ": ", True) if u else (anchor[0], anchor[1], "", False)
+
+    def about(tests):                         # every file the finding concerns, for path rules
+        return sorted(set(files) | {t.split("::")[0] for t in tests})
+
+    def related(tests):
+        return [loc for loc in (_test_location(root, t) for t in tests[:3]) if loc]
+
+    for fkey, items in leaks.items():
+        file, line, who, at = place(fkey)
+        most = {}
+        for _, res in items:
+            for m, (b, a) in res.items():
+                most[m] = max(most.get(m, 0), a - b)
+        summary = ", ".join(f"{LEFT[m]} +{n}" for m, n in most.items())
+        detail = []
+        for t, res in items[:6]:
+            parts = []
+            for m, (b, a) in res.items():
+                names = ", ".join((what.get(t) or {}).get(m, [])[:3])
+                parts.append(f"{LEFT[m]} {b} → {a}" + (f" ({names})" if names else ""))
+            detail.append(f"{t}: " + "; ".join(parts))
+        detail.append(f"테스트를 한 번 더 돌릴 때마다 남는 양이다. 스레드와 프로세스는 {GRACE:.0f}초를 기다린 뒤에 센 것이다")
+        tests = [t for t, _ in items]
+        diags.append(Diag("leak", file, line, f"{who}이 변경 뒤에는 변경 전 테스트 {len(items)}개가 끝나도 자원이 남는다: {summary}",
+                          symbol=f"{fkey or '<change>'}#leak", detail=detail, related=related(tests), at_line=at, files=about(tests)))
+    for fkey, items in growths.items():
+        file, line, who, at = place(fkey)
+        t, before, after = max(items, key=lambda x: x[2] - x[1])
+        more = f" 외 {len(items) - 1}개" if len(items) > 1 else ""
+        detail = [f"{t}: {_size(b)} → {_size(a)}" for t, b, a in items[:6]]
+        sites = (what.get(t) or {}).get("top", [])        # the code under test first, then the tests that fed it
+        sites = sorted(sites, key=lambda x: is_test_path(x.replace("<repo>/", "").rsplit(":", 1)[0]))
+        detail += [f"남은 메모리를 할당한 곳: {x}" for x in sites]
+        tests = [t for t, _, _ in items]
+        diags.append(Diag("growth", file, line, f"{who}변경 전 테스트 {t.split('::', 1)[-1]}{more}를 한 번 더 돌릴 때마다 남는 메모리가 "
+                          f"{_size(before)}에서 {_size(after)}로 늘었다",
+                          symbol=f"{fkey or '<change>'}#growth", detail=detail, related=related(tests), at_line=at, files=about(tests)))
+    stats["balance"].update(leak=sum(len(v) for v in leaks.values()), growth=sum(len(v) for v in growths.values()))
+    # What the cheap count pointed at and the careful one did not bear out is said, not dropped: it is
+    # either set up once and kept (a log file, a pool), or it depends on what ran before.
+    unsure = sorted(t for t in signalled if t in picked and t not in leaking)
+    if unsure or cut_off or stats["balance"].get("cut"):
+        why = []
+        if unsure:
+            shown = ", ".join(t.split("::", 1)[-1] for t in unsure[:3]) + (" 외" if len(unsure) > 3 else "")
+            why.append(f"테스트 {len(unsure)}개({shown})는 끝난 뒤 남는 것이 늘어 보였지만, 단독으로 두 번 돌리니 두 번째에는 "
+                       "더 남지 않았다. 한 번 만들어 두고 쓰는 자원이거나, 앞선 테스트에 달린 경우다")
+        if cut_off:
+            why.append("다시 재는 실행이 시간 안에 끝나지 않아 일부는 재지 못했다")
+        if stats["balance"].get("cut"):
+            why.append(f"후보가 많아 {stats['balance']['cut']}개는 다시 재지 않았다")
+        diags.append(Diag("note", anchor[0], 1, "남는 자원의 비교: " + ". ".join(why), symbol="<balance-unsure>", detail=unsure[:8]))
+    return diags
+
+
+def _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, functions, resources=None,
+              started=None) -> list[Diag]:
     side = {p: (p in withhold) for _, p in changes}
     afile, aline = _anchor(units, changes, side)
     py = behavior.python_for(root)
@@ -398,12 +582,28 @@ def _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, 
                               f"{shown}. 실행 순서나 시간에 따라 달라지는 테스트이거나, evc의 기록이 영향을 준 "
                               f"테스트다. 차단하지 않는다",
                               symbol="<unsteady>", detail=sorted(unsteady)[:8]))
+    code_files = sorted(p for s_, p in changes if not side.get(p) and s_ != "D")      # what a whole-change finding concerns
     called_by, carriers = defaultdict(list), defaultdict(set)
     for ck in ev["calls"]:
         t, f = ck.split("\t")
         if f in by_unit:
             called_by[t].append(f)
             carriers[f].add(t)
+    # --- what the pre-change tests leave behind, before and after ---------------------------------
+    if h and not h["aborted"] and h.get("balance"):
+        base_balance = ev.get("balance_full") if wide else ev.get("balance_sel")
+        # The whole check has to fit the Stop hook's time limit (300 s by default, for a budget of 60).
+        # The second measurement is the last thing to run and the first to be given up.
+        left = budget * 4.3 - (time.time() - started) if started else budget
+        if base_balance and left < 12:
+            diags.append(Diag("note", afile, 1, "시간이 모자라 테스트 뒤에 남는 자원을 비교하지 못했다", symbol="<balance-time>"))
+        elif base_balance:
+            try:
+                diags += _left_behind(root, sha, head, py, flags, base_balance, h, ev, called_by, by_unit,
+                                      (afile, aline), min(budget, left * 1.4), stats,
+                                      resources or policy.DEFAULT_RESOURCES, code_files)
+            except Exception as e:
+                diags.append(Diag("note", afile, 1, f"자원 수지 비교 중 오류: {e!r}"[:300], symbol="<balance>"))
     status_of = dict((p, s) for s, p in changes)
     # A changed conftest.py, test helper module or test data file that existed before: any pre-change
     # test may stand on it. Files the change merely adds cannot affect the pre-change tests: they are
@@ -442,7 +642,11 @@ def _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, 
         if h["aborted"]:
             detail = detail + ["변경 버전에서 pytest가 테스트를 실행하지 못했다: " + " ".join(h["tail"].split())[-200:]]
         related = [loc for loc in (_test_location(root, t) for t in tests[:3]) if loc]
-        diags.append(Diag(kind, file, line, msg, symbol=symbol + "#tests", detail=detail, related=related))
+        # Shown at one place, about the change as a whole: path rules look at every file it concerns,
+        # and where no changed function was hit the line shown is not "the line at fault".
+        diags.append(Diag(kind, file, line, msg, symbol=symbol + "#tests", detail=detail, related=related,
+                          at_line=symbol in {u.qualname for u in units},
+                          files=sorted(set(code_files) | {t.split("::")[0] for t in tests})))
 
     # --- call-by-call comparison -------------------------------------------------------------
     per = behavior.compare(ev["calls"], h["calls"], set(ev["unstable"])) if h else {}

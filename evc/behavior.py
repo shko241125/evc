@@ -24,7 +24,7 @@ from pathlib import Path
 
 PLUGIN_DIR = Path(__file__).resolve().parent / "plugin"
 MAX_CARRIERS = 2000         # above this many selected tests, run the whole suite instead
-CACHE_VERSION = 3
+CACHE_VERSION = 4
 _children: set = set()      # process groups of test runs in flight
 
 
@@ -124,6 +124,15 @@ def _fresh_copy(src: Path, dst: Path) -> Path:
     return dst
 
 
+def _sweep(pid: int):
+    """A test run may leave processes behind (that is one of the things evc looks for). They were
+    started in the run's own process group; do not let them outlive the check."""
+    try:
+        os.killpg(pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pass
+
+
 def run_cmd(cmd, cwd: Path, budget: float, env: dict | None = None) -> dict:
     """Run a tool with a time limit, in its own process group so that nothing outlives a cancelled check."""
     t0 = time.time()
@@ -142,6 +151,7 @@ def run_cmd(cmd, cwd: Path, budget: float, env: dict | None = None) -> dict:
                 break
             except (subprocess.TimeoutExpired, ProcessLookupError):
                 out = ""
+    _sweep(p.pid)
     _children.discard(p.pid)
     return dict(out=out or "", rc=p.returncode, truncated=truncated, s=round(time.time() - t0, 2))
 
@@ -161,8 +171,9 @@ def snapshot_head(root: Path, sha: str, changes, withhold, name: str = "head") -
     return d
 
 
-def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: float):
-    """One traced pytest run inside a snapshot. targets: [(relative file, co_qualname)]."""
+def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: float, balance: str = "count"):
+    """One traced pytest run inside a snapshot. targets: [(relative file, co_qualname)].
+    balance: how the run accounts for what each test leaves behind ("count", "detail" or "")."""
     work = snap.parent
     tfile, ofile = work / f"{tag}.targets.json", work / f"{tag}.jsonl"
     tfile.write_text(json.dumps([dict(file=str((snap / f).resolve()), qualname=q, key=f"{f}::{q}")
@@ -171,7 +182,7 @@ def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: floa
     env = dict(os.environ)
     paths = [str(PLUGIN_DIR)] + [str(snap / c) for c in ("src", ".") if (snap / c).is_dir()]
     env.update(PYTHONPATH=os.pathsep.join(paths), PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0",
-               EVC_TRACE_TARGETS=str(tfile), EVC_TRACE_OUT=str(ofile),
+               EVC_TRACE_TARGETS=str(tfile), EVC_TRACE_OUT=str(ofile), EVC_BALANCE=balance,
                EVC_TRACE_ROOTS=os.pathsep.join(sorted({str(snap), str(snap.resolve())})))
     # --rootdir pins what test ids are relative to. Without it pytest derives the root from its
     # arguments, a full run says "tests/test_a.py::t", a run of selected tests says "test_a.py::t",
@@ -195,13 +206,19 @@ def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: floa
                 break
             except (subprocess.TimeoutExpired, ProcessLookupError):
                 out = ""
+    _sweep(p.pid)
     _children.discard(p.pid)
     calls, outcomes, lines, collect_errors, wide = defaultdict(list), {}, {}, [], False
+    left, what, forced = {}, {}, 0
     if ofile.exists():
         for line in ofile.read_text().splitlines():
             r = json.loads(line)
             if "lines" in r:
-                lines = r["lines"]
+                lines, forced = r["lines"], r.get("forced_gc", 0)
+            elif "bal" in r:
+                left[r["t"]] = dict(r["bal"], **({"again": r["again"]} if "again" in r else {}))
+                if r.get("what"):
+                    what[r["t"]] = r["what"]
             elif r.get("when") == "collect":
                 collect_errors.append(r["t"])
             elif "outcome" in r:
@@ -220,6 +237,7 @@ def run_trace(snap: Path, py: str, flags, targets, tests, tag: str, budget: floa
     aborted = (not truncated) and (p.returncode not in (0, 1, 5) or (not outcomes and p.returncode != 5))
     return dict(calls=dict(calls), outcomes=outcomes, lines=lines, collect_errors=collect_errors, wide=wide,
                 rc=p.returncode, aborted=aborted, s=round(time.time() - t0, 2), truncated=truncated,
+                balance=left, what=what, forced_gc=forced,
                 tail=(out or "")[-600:])
 
 
@@ -249,6 +267,21 @@ def confirm_failures(root: Path, sha: str, head: Path, py: str, flags, failing, 
         if not hs["truncated"] and not hs["aborted"]:
             in_suite_only = {t for t in passes_alone if hs["outcomes"].get(t) == "failed"}
     return cleared - in_suite_only, in_suite_only
+
+
+def confirm_balance(root: Path, sha: str, head: Path, py: str, flags, tests, budget: float):
+    """The tests that seemed to leave more behind after the change, alone and measured carefully, on
+    both versions. Returns (what was left on the changed code, what exactly, what was left on HEAD,
+    whether a run was cut off). A test that did not pass in such a run says nothing and is left out."""
+    hb = run_trace(head, py, flags, [], sorted(tests), "hb", budget, balance="detail")
+    run = _fresh_copy(snapshot_base(root, sha), cache_dir(root, sha) / "base-run")
+    bb = run_trace(run, py, flags, [], sorted(tests), "bb", budget, balance="detail")
+    shutil.rmtree(run, ignore_errors=True)
+
+    def passed(r):
+        return {t: v for t, v in r["balance"].items() if r["outcomes"].get(t) == "passed" and v.get("again", True)}
+
+    return passed(hb), hb["what"], passed(bb), hb["truncated"] or bb["truncated"]
 
 
 def _out(r):
@@ -324,10 +357,12 @@ def base_evidence(root: Path, sha: str, py: str, flags, targets, budget: float):
     hitset = set(hit)
     calls = {ck: v for ck, v in b1["calls"].items() if ck.split("\t")[0] in hitset}
     unstable, outcomes, truncated, notes = [], dict(b1["outcomes"]), b1["truncated"], []
+    balance_sel = None
     if hit and not wide:
         run = _fresh_copy(snapshot_base(root, sha), run)     # the first run may have written files
         b2 = run_trace(run, py, flags, targets, hit, "b2", budget)
         truncated = truncated or b2["truncated"]
+        balance_sel = b2["balance"]
         if b2["aborted"]:
             notes.append("기준 버전의 두 번째 실행이 중단됐다. 실행마다 달라지는 호출을 가려내지 못했다")
         else:
@@ -340,6 +375,9 @@ def base_evidence(root: Path, sha: str, py: str, flags, targets, budget: float):
     shutil.rmtree(run, ignore_errors=True)
     ev = dict(calls=calls, outcomes=outcomes, hit=hit, wide=wide, unstable=unstable, truncated=truncated,
               budget=budget, collect_errors=b1["collect_errors"], s=b1["s"], notes=notes,
+              # what each test left behind: in the full run, and in the run of the selected tests alone.
+              # The changed run is compared with the one of the same shape.
+              balance_full=b1["balance"], balance_sel=balance_sel,
               tail=b1["tail"] if not b1["outcomes"] else "")
     if outcomes:
         cfile.write_text(json.dumps(ev))

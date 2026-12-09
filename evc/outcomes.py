@@ -429,7 +429,9 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list[Dia
             loc = ad.locate(p.dir, t)
             if loc:
                 related.append(dict(file=p.out(loc[0]), line=loc[1], message=f"실패한 변경 전 테스트 {t.split('::', 1)[-1]}"))
-        diags.append(Diag(kind, anchor, aline, msg, symbol=f"{p.out(scope)}#tests", detail=detail, related=related))
+        diags.append(Diag(kind, anchor, aline, msg, symbol=f"{p.out(scope)}#tests", detail=detail, related=related,
+                          at_line=False, files=sorted({p.out(rel) for s_, rel in code if s_ != "D"} |
+                                                      {p.out(loc[0]) for loc in (ad.locate(p.dir, t) for t in tests) if loc})))
     info.update(failing=len(failing))
     if vanished:
         shown = ", ".join(t.split("::", 1)[-1] for t in sorted(vanished)[:3]) + (" 외" if len(vanished) > 3 else "")

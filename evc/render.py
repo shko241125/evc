@@ -3,12 +3,20 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .explain import CODES
+from .explain import CODES, advice as advice_for
 from .model import Diag
 
 LABEL = {"syntax": "error[syntax]", "compile": "error[compile]", "regress": "error[regress]", "crash": "error[crash]",
          "pinned": "confirm[pinned]", "integrity": "confirm[integrity]",
-         "changed": "changed", "unverified": "unverified", "suspect": "suspect", "note": "note"}
+         "changed": "changed", "unverified": "unverified", "suspect": "suspect", "note": "note",
+         "leak": "leak", "growth": "growth", "policy": "policy"}
+WORD = {"block": "error", "confirm": "confirm", "inform": ""}
+MAY = {"confirm": "  [제한: 고치거나 사용자에게 넘긴다. 스스로 풀 수 없다]", "block": "  [강제: 고쳐야 한다]", "inform": ""}
+
+
+def label(d: Diag) -> str:
+    """`error[regress]`, `confirm[leak]`, `changed`: the gate a finding has now, then its kind."""
+    return f"{WORD[d.gate]}[{d.kind}]" if WORD[d.gate] else d.kind
 
 
 HEAD_WORD = {"block": "error", "confirm": "confirm", "inform": "info"}
@@ -33,8 +41,9 @@ def rich(report, color=False) -> str:
 
     out = []
     for d in report["_diags"]:
-        code, label, advice = CODES[d.kind]
+        code, label, _ = CODES[d.kind]
         gate = d.gate
+        advice = advice_for(d.kind, gate, d.id)
         out.append(f"{paint(f'{HEAD_WORD[gate]}[{code}]', COLOR[gate])}: {d.message}")
         src = _source_line(report["root"], d) if d.kind != "note" and d.at_line else None
         gutter = " " * len(str(d.line))
@@ -48,7 +57,7 @@ def rich(report, color=False) -> str:
         out += [f"{gutter} = {x}" for x in d.detail]
         out += [f"{gutter} = 참조: {r['file']}:{r['line']}  {r['message']}" for r in d.related]
         if advice:
-            out.append(f"{gutter} = help: {advice.format(id=d.id)}")
+            out.append(f"{gutter} = help: {advice}")
         if d.kind != "note":
             out.append(f"{gutter} = {d.kind} · id {d.id} · 설명: evc explain {code}")
         out.append("")
@@ -83,7 +92,7 @@ def text(report, verbose=True) -> str:
     st = report["stats"]
     lines = []
     for d in diags:
-        lines.append(f"{LABEL[d.kind]} {d.file}:{d.line}  {d.message}  ({d.id})")
+        lines.append(f"{label(d)} {d.file}:{d.line}  {d.message}  ({d.id})")
         if verbose:
             lines += [f"    {x}" for x in d.detail]
     blocks = sum(d.gate == "block" for d in diags)
@@ -113,7 +122,7 @@ def for_agent(diags: list[Diag], limit=6000) -> str:
     parts = []
     weak = [d for d in diags if d.kind == "unverified"]
     for d in [d for d in diags if d.kind != "unverified"] + weak[:8]:
-        parts.append(f"- {LABEL[d.kind]} {d.file}:{d.line} {d.message}")
+        parts.append(f"- {label(d)} {d.file}:{d.line} {d.message}{MAY[d.gate] if d.level else ''}")
         parts += [f"    {x}" for x in d.detail[:6]]
     if len(weak) > 8:
         parts.append(f"- unverified 항목이 {len(weak) - 8}건 더 있다 (.evc/last.json)")

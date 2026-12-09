@@ -36,6 +36,15 @@ error[E0004]: average_unit_price: 기준 버전에서 정상이던 입력이 예
 | Python | mypy (프로젝트가 설정한 경우) | pytest | 예 | 예 |
 | Go | `go vet` | `go test` | 예 | 아직 |
 | TypeScript, JavaScript | `tsc` | `node --test`, vitest, jest | `node --test`에서 | 아직 |
+| Rust (Cargo) | `cargo check` (rustc의 코드, 위치, 제안 포함) | `cargo test` | 아직 | 아직 |
+| C, C++ | `gcc`, `g++` (번역 단위 하나씩, `compile_commands.json`이 있으면 그 플래그) | 계약으로 | 아직 | 아직 |
+| Java | `javac` (고친 파일과 그것을 부르는 파일) | 계약으로 | 아직 | 아직 |
+
+테스트가 없는 단일 파일 프로그램에는 **계약**을 둘 수 있다. `range.c` 옆의 `range.c.contract.json`에 입력과 기대값을 몇 개 적어 commit해 두면, 다음 변경부터 evc가 변경 전 코드와 변경 뒤 코드에 같은 입력을 넣어 본다. 변경 전에는 맞고 변경 뒤에는 어긋나면 차단한다. 계약도 HEAD의 것을 읽는다. 코드와 기대값을 같이 고쳐서는 통과하지 못한다. 파일 형식은 [InlineContracts](https://github.com/shko241125/InlineContracts)와 같다.
+
+컴파일러가 고칠 곳을 제안하면(rustc의 기계 적용 가능한 제안, gcc의 fix-it) `evc fix`가 그 제안을 변경의 사본에 적용해 컴파일러에 다시 묻고, 그 오류가 사라지고 새 오류가 없을 때만 "확인됨"이라 한다. `evc fix --apply`가 확인된 것만 쓴다.
+
+evc가 무엇을 실행해도 되는지도 정할 수 있다. `evc check --static`(또는 `evc.toml`의 `[execution] mode = "static"`)은 프로젝트의 코드를 실행하지 않는다. 테스트, 계약, 빌드 스크립트를 돌리는 컴파일러(cargo)를 보류하고, 무엇을 보류했는지 말한다. 보류한 검사는 통과로 세지 않는다.
 
 Python에서는 테스트가 끝난 뒤 **남는 자원**도 잰다. 테스트는 모두 통과하는데 파일, 스레드, 프로세스, 메모리가 변경 전보다 더 남으면 알린다(`leak`, `growth`).
 
@@ -53,7 +62,7 @@ unverified = "restrict"
 
 ## 상태
 
-PoC다. 여섯 번 개정했다([CHANGELOG.md](CHANGELOG.md)). Python 쪽은 자동 테스트, 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. Go와 TypeScript 쪽은 직접 만든 예제와 자동 테스트로만 확인했다. vitest와 jest는 실제로 실행해 보지 못했다. 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서도 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
+PoC다. 일곱 번 개정했다([CHANGELOG.md](CHANGELOG.md)). Python 쪽은 자동 테스트, 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. Go, TypeScript, Rust, C, C++, Java 쪽은 직접 만든 예제와 자동 테스트로만 확인했다. C, C++, Java는 빌드 도구 없이 파일 단위로만 본다. vitest와 jest는 실제로 실행해 보지 못했다. 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서도 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
 
 ## 데모 영상
 
@@ -82,7 +91,7 @@ evc init --claude
 편집기에는 확장을 설치한다.
 
 ```bash
-python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.5.0.vsix
+python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.6.0.vsix
 ```
 
 ## 구성
@@ -90,14 +99,14 @@ python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.5.0.vsix
 | 경로 | 내용 |
 | --- | --- |
 | `evc/` | 검사 엔진(`engine.py`는 Python, `langs.py`와 `outcomes.py`는 다른 언어)과 표면 넷: `evc check`, Claude Code hook, `evc watch`(VS Code problem matcher), `evc lsp` |
-| `bench/` | Rust를 기준선으로 한 비교 측정 |
+| `bench/` | Rust를 기준선으로 한 비교 측정, 언어별로 컴파일러를 직접 부른 것과의 비교(`languages.py`) |
 | `vscode/` | VS Code 확장. 밑줄, 함수 위 증거 한 줄, 줄 표시, 상태 표시줄, 빠른 수정 |
 | `tests/` | `evc/`의 end-to-end 테스트 |
 | `fixtures/` | 직접 만든 연습용 저장소 |
 | `evc0/` | 0단계 측정 장치. 실제 저장소 20개에서 가설을 잰 스파이크 |
 | `results/` | 측정 결과 원본 |
 | `microvm/` | 남의 코드를 격리 실행하는 microVM 이미지 빌드, 네트워크 스크립트 |
-| `docs/` | 동작 명세(`SPEC.md`), 측정 결과(`RESULTS.md`), 구현 계획서 v1(증거 컴파일러), v2(인라인 MVP), v3(여러 언어, Rust 기준선) |
+| `docs/` | 동작 명세(`SPEC.md`), 측정 결과(`RESULTS.md`), 구현 계획서 v1(증거 컴파일러), v2(인라인 MVP), v3(여러 언어, Rust 기준선), v4(InlineContracts에서 가져온 것) |
 | [GUIDE.md](GUIDE.md) | 사용법, 2주 평가 방법, microVM 학습 안내 |
 
 ## 요구 사항
@@ -107,6 +116,7 @@ python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.5.0.vsix
 - Python 프로젝트: 그 프로젝트의 테스트를 돌리는 Python 3.12 이상과 pytest
 - Go 프로젝트: 저장소 루트의 `go.mod`와 `go`
 - TypeScript, JavaScript 프로젝트: 저장소 루트의 `package.json`과 Node 22 이상
+- Rust 프로젝트: `Cargo.toml`과 `cargo`. C, C++: `gcc`, `g++`. Java: `javac`(계약을 실행하려면 `java`도)
 - microVM을 쓰려면 KVM이 있는 x86_64 Linux와 Firecracker. KVM이 없으면 QEMU로 대체할 수 있다
 
 ## 테스트

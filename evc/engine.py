@@ -19,12 +19,12 @@ from collections import defaultdict
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import behavior, integrity, outcomes, policy
+from . import behavior, contracts, integrity, outcomes, policy
 from .gitio import (changed_paths, git, is_test_path, head_hunks, head_sha, in_test_dir, is_conftest, named_like_test, show_head)
 from .model import Diag, sort_key
 from .units import Unit, diff_file
 
-SCHEMA = 4
+SCHEMA = 5
 
 # Function status, strongest first. A function gets the strongest one that applies.
 #   regress       an untouched pre-change test that reaches it fails
@@ -166,7 +166,7 @@ def _file_fast(root: Path, path: str) -> list[Diag]:
     if not path.endswith(".py"):
         try:
             status = "D" if not full.is_file() else ("M" if show_head(root, path) is not None else "A")
-            diags = outcomes.fast(root, [(status, path)])
+            diags = outcomes.fast(root, [(status, path)]) + contracts.fast(root, [(status, path)])
             if not diags:
                 return []
             kept, _ = drop_acked(diags, load_acks(root, head_sha(root)))
@@ -188,12 +188,13 @@ def _file_fast(root: Path, path: str) -> list[Diag]:
 
 # --- the check ------------------------------------------------------------------------------------
 def check(root: Path, budget: float = 60.0, with_behavior: bool = True, entry: str = "human",
-          profile: str | None = None) -> dict:
+          profile: str | None = None, execution: str | None = None) -> dict:
     """entry: who is asking, by the way they came in (a hook: "agent"; editor and command line: "human").
-    profile: a profile asked for on top of that; it can make the check stricter, never laxer."""
+    profile: a profile asked for on top of that; it can make the check stricter, never laxer.
+    execution: what evc may run of the project (policy.EXECUTION); it can only narrow the project's own."""
     root = Path(root).resolve()
     with repo_lock(root):
-        return _check(root, budget, with_behavior, entry, profile or os.environ.get("EVC_PROFILE"))
+        return _check(root, budget, with_behavior, entry, profile or os.environ.get("EVC_PROFILE"), execution)
 
 
 def remember(root: Path, sha: str, diags, acked=()):
@@ -224,7 +225,8 @@ def remember(root: Path, sha: str, diags, acked=()):
         pass
 
 
-def _check(root: Path, budget: float, with_behavior: bool, entry: str = "human", profile: str | None = None) -> dict:
+def _check(root: Path, budget: float, with_behavior: bool, entry: str = "human", profile: str | None = None,
+           execution: str | None = None) -> dict:
     t0 = time.time()
     sha = head_sha(root)
     changes = changed_paths(root)
@@ -232,6 +234,8 @@ def _check(root: Path, budget: float, with_behavior: bool, entry: str = "human",
         pol = policy.at_head(root)
     except Exception:
         pol = policy.Policy()
+    scope = policy.execution(pol, execution)
+    held = None if scope == "run" else []       # a list: nothing of the project is executed; what was left out
     stats = dict(changed_files=len(changes), functions=0, compared=0, unchanged=0, behavior="not needed")
 
     sources, base_sources = {}, {}
@@ -300,16 +304,31 @@ def _check(root: Path, budget: float, with_behavior: bool, entry: str = "human",
 
     # Other languages, and Python's type checker where the project uses one (evc/outcomes.py).
     try:
-        diags += outcomes.check(root, sha, changes, budget, stats, full=with_behavior)
+        diags += outcomes.check(root, sha, changes, budget, stats, full=with_behavior, held=held)
     except Exception as e:
         diags.append(Diag("note", changes[0][1] if changes else "", 1, f"검사 중 오류: {e!r}"[:300], symbol="<outcomes>"))
+    # Contracts next to single-file programs (evc/contracts.py): HEAD's, on the code before and after.
+    try:
+        diags += contracts.fast(root, changes)
+        if with_behavior:
+            why = "" if held is None else f"실행 범위가 {scope} 다"
+            found = contracts.check(root, sha, changes, stats, hold=why,
+                                    broken={d.file for d in diags if d.kind in ("syntax", "compile")})
+            if held is not None and found:
+                held.append(f"계약 {sum(1 for d in found if d.symbol == '<contract>')}개")
+            diags += found
+    except Exception as e:
+        diags.append(Diag("note", changes[0][1] if changes else "", 1, f"계약 검사 중 오류: {e!r}"[:300], symbol="<contracts>"))
     has_python = any(p.endswith(".py") for _, p in changes) or bool(
         git(root, "ls-files", "--", "*.py", check=False).strip())
     if not has_python:
         units, wide = [], False            # no Python here: nothing for the Python engine to run
 
     src_broken = any(not side.get(p, False) for p in broken)
-    if with_behavior and (units or wide) and not src_broken:
+    if with_behavior and (units or wide) and held is not None:
+        held.append("Python 테스트와 동작 비교")
+        stats["behavior"] = f"held ({scope})"
+    elif with_behavior and (units or wide) and not src_broken:
         try:
             diags += _behavior(root, sha, changes, units, wide, withhold, edited, budget, stats, functions,
                                pol.resources, t0)
@@ -322,6 +341,12 @@ def _check(root: Path, budget: float, with_behavior: bool, entry: str = "human",
     elif units or wide:
         stats["behavior"] = "skipped (fast)"
 
+    stats["execution"] = dict(mode=scope, held=held or [])
+    if held:
+        why = ("격리 제공자가 아직 없어 프로젝트의 코드를 실행하지 않았다" if scope == "isolated"
+               else "프로젝트의 코드를 실행하지 않았다")
+        diags.append(Diag("note", changes[0][1] if changes else "", 1, f"실행 범위 {scope}: {why}. 보류한 것: "
+                          f"{', '.join(held)}. 보류한 검사는 통과한 것이 아니다", symbol="<held>"))
     try:
         diags, stats["policy"] = policy.apply(root, changes, diags, entry, profile, pol)
     except Exception as e:                  # the kinds keep their built-in gates; nothing is let through
@@ -356,9 +381,10 @@ def _anchor(units, changes, side):
     """Where to put a finding that belongs to the change as a whole."""
     if units:
         return units[0].file, units[0].lineno
-    for status, path in changes:
-        if not side.get(path) and status != "D":
-            return path, 1
+    for want_py in (True, False):         # this engine's findings are about Python files, if any changed
+        for status, path in changes:
+            if not side.get(path) and status != "D" and (path.endswith(".py") or not want_py):
+                return path, 1
     return changes[0][1], 1
 
 

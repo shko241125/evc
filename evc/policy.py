@@ -25,9 +25,11 @@ person confirms. Nothing lifts `enforce`.
 """
 from __future__ import annotations
 
+import datetime
 import fnmatch
 import hashlib
 import io
+import os
 import re
 import subprocess
 import tokenize
@@ -62,7 +64,17 @@ PLANNED = {"R1", "R4", "R5", "R6", "R7", "R8", "R9", "R10"}        # named in th
 DEFAULT_RESOURCES = dict(memory_growth=dict(ratio=1.5, bytes=100_000))
 ALLOW = re.compile(r"(?:#|//)\s*evc:\s*allow\(([^)]*)\)\s*(.*?)\s*$")
 COMMENT_ONLY = re.compile(r"^\s*(?:#|//)")
-TEXT_SUFFIXES = (".py", ".pyi", ".go", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")
+TEXT_SUFFIXES = (".py", ".pyi", ".go", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs",
+                 ".rs", ".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".hh", ".hxx", ".java")
+UNTIL = re.compile(r"^until=(\S+)\s*")
+
+# What evc itself may run of the project while checking it, from least to most restrained.
+#   run       the pre-change tests, the contracts, the compilers
+#   static    nothing of the project is executed: no tests, no contracts, and no compiler that
+#             runs the project's own build code (cargo). What was not run is said, never passed.
+#   isolated  like run, but only inside an isolation provider. There is none yet, so everything
+#             that would execute project code is held.
+EXECUTION = ["run", "static", "isolated"]
 
 
 def rank(level: str) -> int:
@@ -85,6 +97,7 @@ class Policy:
     resources: dict = field(default_factory=lambda: {k: dict(v) for k, v in DEFAULT_RESOURCES.items()})
     problems: list = field(default_factory=list)       # what in the file could not be used
     source: str = "기본값 (HEAD에 evc.toml 없음)"
+    execution: str = "run"                             # see EXECUTION
 
     def level(self, kind: str, path: str, profile: str) -> str:
         rule = RULES.get(kind)
@@ -138,8 +151,18 @@ def parse(text: str | None, source: str = FILE) -> Policy:
 
 def _fill(pol: Policy, data: dict):
     for key in data:
-        if key not in ("rules", "profile", "override", "resources"):
-            pol.problems.append(f"[{key}]: 모르는 항목이다. rules, profile, override, resources 가운데 하나여야 한다")
+        if key not in ("rules", "profile", "override", "resources", "execution"):
+            pol.problems.append(f"[{key}]: 모르는 항목이다. rules, profile, override, resources, execution 가운데 하나여야 한다")
+    ex = data.get("execution")
+    if ex is not None:
+        mode = ex.get("mode") if isinstance(ex, dict) else None
+        if mode in EXECUTION:
+            pol.execution = mode
+        else:
+            # A scope that cannot be read is not permission to run: the most restrained one holds.
+            pol.execution = EXECUTION[-1]
+            pol.problems.append(f"[execution] mode = {mode!r} 는 쓸 수 없다 ({', '.join(EXECUTION)} 가운데 하나). "
+                                "읽지 못한 실행 범위는 가장 좁게 본다")
     if "rules" in data:
         pol.rules = _levels(data["rules"], "[rules]", pol.problems)
     profiles = data.get("profile", {})
@@ -232,6 +255,8 @@ def loosened(head: Policy, now: Policy) -> list[str]:
                     out.append(f"없어진 경로 규칙 {', '.join(ov['paths'])}: {kind} ({p}) 는 {lv} 였다")
     if sorted(had) == sorted(has) and had != has:
         out.append("경로 규칙의 순서가 바뀌었다 (뒤의 것이 이긴다)")
+    if EXECUTION.index(now.execution) < EXECUTION.index(head.execution):
+        out.append(f"execution.mode: {head.execution} → {now.execution}")
     hm, nm = head.resources["memory_growth"], now.resources["memory_growth"]
     for k in ("ratio", "bytes"):
         if nm[k] > hm[k]:
@@ -265,13 +290,35 @@ def comment_lines(path: str, text: str) -> dict:
     return out
 
 
+def today() -> str:
+    return os.environ.get("EVC_TODAY") or datetime.date.today().isoformat()
+
+
 def _allows(comment: str):
-    """(kinds, reason) of an exception comment, or None."""
+    """(kinds, reason, until) of an exception comment, or None. `until` is "" for an exception
+    without an end, an ISO date, or "?" for an end date that cannot be read."""
     m = ALLOW.search(comment or "")
     if not m:
         return None
     kinds = {k for k in (_kind(x.strip()) for x in m.group(1).split(",")) if k}
-    return kinds, m.group(2).strip()
+    reason, until = m.group(2).strip(), ""
+    u = UNTIL.match(reason)
+    if u:
+        reason = reason[u.end():].strip()
+        try:
+            until = datetime.date.fromisoformat(u.group(1)).isoformat()
+        except ValueError:
+            until = "?"
+    return kinds, reason, until
+
+
+def execution(pol: Policy, asked: str | None = None) -> str:
+    """The scope in force: the more restrained of the project's and the caller's. What the caller
+    asks for and cannot be read is the most restrained."""
+    asked = asked or os.environ.get("EVC_EXECUTION") or "run"
+    if asked not in EXECUTION:
+        asked = EXECUTION[-1]
+    return max(pol.execution, asked, key=EXECUTION.index)
 
 
 def _lines(root: Path, cache: dict, path: str):
@@ -311,7 +358,8 @@ def exceptions_in(path: str, text: str) -> list:
 
 
 def _exception_for(root: Path, cache: dict, d: Diag):
-    """The exception comment that covers this finding: on its line, or alone on the line above."""
+    """The exception comment that covers this finding: on its line, or alone on the line above.
+    (line, "") if it holds; (line, why) if there is one that no longer does; None if there is none."""
     if not d.file.endswith(TEXT_SUFFIXES):
         return None                      # a heading in a README is not an exception comment
     lines, comments = _lines(root, cache, d.file)
@@ -319,7 +367,11 @@ def _exception_for(root: Path, cache: dict, d: Diag):
         if n in comments and (n == d.line or COMMENT_ONLY.match(lines[n - 1])):
             got = _allows(comments[n])
             if got and d.kind in got[0] and got[1]:
-                return n
+                if got[2] == "?":
+                    return n, "이 줄의 예외는 until= 날짜를 읽을 수 없어 쓰지 않는다 (YYYY-MM-DD)"
+                if got[2] and got[2] < today():
+                    return n, f"이 줄의 예외는 {got[2]}에 만료됐다. 더는 가리지 못한다"
+                return n, ""
     return None
 
 
@@ -424,9 +476,14 @@ def apply(root: Path, changes, diags: list[Diag], entry: str, asked: str | None,
         if lv == "off":
             info["off"] += 1
             continue
-        if d.kind != "policy" and lv != "enforce" and d.at_line and _exception_for(root, cache, d):
-            info["suppressed"] += 1
-            continue
+        if d.kind != "policy" and lv != "enforce" and d.at_line:
+            exc = _exception_for(root, cache, d)
+            if exc and not exc[1]:
+                info["suppressed"] += 1
+                continue
+            if exc:                                         # an exception that ran out: say why this is back
+                d.detail = [*d.detail, exc[1]]
+                info["expired"] = info.get("expired", 0) + 1
         d.level = lv
         out.append(d)
     return out, info

@@ -77,6 +77,10 @@ def projects(root: Path, changes) -> list[Proj]:
             parts = Path(path).parts
             if not parts or parts[0] in SKIP_TOP or path.endswith(DOC_SUFFIXES):
                 continue
+            if ad.marker is None:         # a language checked file by file: the repository is the project
+                if ad.owns(path):
+                    found.setdefault((ad.name, ""), Proj(ad, root, ""))
+                continue
             d = Path(path).parent
             while True:
                 if (root / d / ad.marker).is_file():
@@ -137,7 +141,7 @@ def _new_syntax_errors(p: Proj, mine) -> list:
             with tempfile.TemporaryDirectory() as tmp:
                 name = Path(f.file).name
                 (Path(tmp) / name).write_text(base)
-                if (p.dir / p.ad.marker).is_file():
+                if p.ad.marker and (p.dir / p.ad.marker).is_file():
                     shutil.copy(p.dir / p.ad.marker, Path(tmp) / p.ad.marker)
                 try:
                     if p.ad.syntax(Path(tmp), [name]):
@@ -193,15 +197,26 @@ def _check_once(p: Proj, snap: Path, cache: Path, files, budget: float):
     if cmd is None:
         return None
     cache.mkdir(parents=True, exist_ok=True)
-    r = behavior.run_cmd(cmd, p.at(snap), budget)
+    p.ad.prepare(p.at(snap))
+    cmds = cmd if isinstance(cmd[0], list) else [cmd]
+    out, rc, truncated, seconds, left = "", 0, False, 0.0, budget
+    for one in cmds:                      # a language checked file by file asks one question per file
+        r = behavior.run_cmd(one, p.at(snap), max(2.0, left))
+        out += r["out"] + "\n"
+        seconds += r["s"]
+        left -= r["s"]
+        rc = rc or (r["rc"] or 0)
+        if r["truncated"]:
+            truncated = True
+            break
     # the copy's own path and name must not tell the two sides apart, nor show up in a message
-    out = r["out"].replace(str(p.at(snap)) + os.sep, "").replace(str(snap) + os.sep, "").replace(snap.name, "<copy>")
+    out = out.replace(str(p.at(snap)) + os.sep, "").replace(str(snap) + os.sep, "").replace(snap.name, "<copy>")
     found = p.ad.parse_check(out, p.at(snap))
     # Exit status without a single message we can read: the tool did not do its job (a bad flag, a
     # crash). That is not "no findings".
-    failed = r["rc"] not in (0, None) and not found and not r["truncated"]
-    return dict(findings=[[f.file, f.line, f.code, f.message] for f in found], truncated=r["truncated"],
-                failed=failed, tail=" ".join(out.split())[-200:], s=r["s"])
+    failed = rc != 0 and not found and not truncated
+    return dict(findings=[f.record() for f in found], truncated=truncated,
+                failed=failed, tail=" ".join(out.split())[-200:], s=round(seconds, 2))
 
 
 def compiler_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list[Diag]:
@@ -244,10 +259,15 @@ def compiler_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list
             return [Diag("note", anchor, 1, f"{ad.tool} 가 {word}에서 결과를 내지 못했다. 컴파일 검사를 건너뛴다: "
                          f"{side['tail']}", symbol=f"<tool-{p.slug}>")]
 
-    before = Counter(Finding(*f).key for f in base["findings"])
+    (cdir / f"head_check_{p.slug}.json").write_text(json.dumps(head))      # what `evc fix` compares against
+    # A file the tool could not read to the end (a header or library it did not find) has no
+    # result. Its messages are neither old nor new errors.
+    unread = sorted({f.file for f in map(Finding.of, head["findings"]) if f.unsure})
+    before = Counter(f.key for f in map(Finding.of, base["findings"]) if not f.unsure)
     by_key = defaultdict(list)
-    for f in (Finding(*f) for f in head["findings"]):
-        by_key[f.key].append(f)
+    for f in map(Finding.of, head["findings"]):
+        if not f.unsure and f.file not in unread:
+            by_key[f.key].append(f)
     new = []
     for key, items in by_key.items():
         extra = len(items) - before.get(key, 0)
@@ -267,19 +287,36 @@ def compiler_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list
             left[f.key[1:]] -= 1
             continue
         kept.append(f)
+    kept.sort(key=lambda f: (f.level != "error", f.file, f.line))            # errors before warnings
     info["new"] = len(kept)
-    kind = "compile" if ad.blocking_check else "suspect"
+    if unread:
+        info["unread"] = len(unread)
     diags = []
     for f in kept[:MAX_COMPILE_DIAGS]:
-        detail = [f"검사 도구: {ad.tool}" + (f" ({f.code})" if f.code not in ("go", "mypy") else "")]
+        # What the tool itself does not reject the code for (a warning) informs; so does a checker
+        # the project never asked for.
+        kind = "compile" if ad.blocking_check and f.level == "error" else "suspect"
+        detail = [f"검사 도구: {ad.tool}" + (f" ({f.code})" if f.code not in ("go", "mypy", "error") else "")]
+        detail += list(f.notes[:4])
         if f.file not in status:
             detail.append("이 파일은 고치지 않았다. 다른 파일의 변경이 이 오류를 만들었다")
         if before:
             detail.append(f"변경 전부터 있던 {ad.tool} 오류 {sum(before.values())}건은 빼고 보고한다")
         if not ad.blocking_check:
             detail.append(f"프로젝트가 {ad.tool} 를 설정하지 않았다. 그래서 차단하지 않는다")
+        elif f.level != "error":
+            detail.append(f"{ad.tool} 의 경고다. 도구가 코드를 거부한 것은 아니어서 차단하지 않는다")
+        fix = [dict(file=p.out(x[0]), start=x[1], end=x[2], replacement=x[3]) for x in f.fixes]
+        if fix:
+            detail.append("도구가 고칠 곳을 제안했다. 확인하고 적용하려면 `evc fix`")
         diags.append(Diag(kind, p.out(f.file), f.line, f.message, detail=detail,
-                          symbol=f"{f.code}:{hashlib.sha1(f.key[2].encode()).hexdigest()[:8]}"))
+                          symbol=f"{f.code}:{hashlib.sha1(f.key[2].encode()).hexdigest()[:8]}",
+                          tool_code=f.code if f.code not in ("go", "mypy", "error", "warning") else "",
+                          col=f.col, end_col=f.end_col, fix=fix))
+    for rel in unread[:5]:
+        diags.append(Diag("note", p.out(rel), 1, f"{ad.tool} 가 이 파일을 끝까지 읽지 못했다 (찾지 못한 헤더나 "
+                          "라이브러리가 있다). 이 파일에는 컴파일 검사 결과가 없다", symbol=f"<unread-{p.slug}>",
+                          detail=[m.message for m in map(Finding.of, head["findings"]) if m.file == rel and m.unsure][:3]))
     if len(kept) > MAX_COMPILE_DIAGS:
         diags.append(Diag("note", anchor, 1, f"{ad.tool} 의 새 오류가 {len(kept) - MAX_COMPILE_DIAGS}건 더 있다",
                           symbol=f"<more-{p.slug}>"))
@@ -294,13 +331,14 @@ def _run_tests(p: Proj, snap: Path, tag: str, budget: float, select=None, cover=
     made = p.ad.test_cmd(p.dir, p.at(snap), outfile, select=select, cover=cover)
     if made is None:
         return None
+    p.ad.prepare(p.at(snap))
     r = behavior.run_cmd(made[0], p.at(snap), budget, env=made[1])
     outcomes, broken = p.ad.parse_tests(r["out"], outfile, p.at(snap))
     return dict(outcomes=outcomes, broken=sorted(broken), truncated=r["truncated"], s=r["s"],
                 tail=r["out"][-400:] if not outcomes else "")
 
 
-def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list[Diag]:
+def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict, compile_broken: bool = False) -> list[Diag]:
     ad, root = p.ad, p.root
     cdir = behavior.cache_dir(root, sha)
     mine = p.changes(changes)
@@ -314,6 +352,9 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list[Dia
     arel = next((rel for s, rel in owned + code if s != "D"), code[0][1])
     hunks = sorted(_changed_lines(p, arel, status[arel])) if status[arel] != "D" else []
     anchor, aline = p.out(arel), (hunks[0] if hunks else 1)
+    if ad.test_cmd(p.dir, p.dir, cdir / "probe.out") is None:
+        stats.setdefault("languages", {}).setdefault(p.label(ad.name), dict(level=0))
+        return []                       # the compiler leg is all this language has here
     info = stats.setdefault("languages", {}).setdefault(p.label(ad.name), dict(level=2 if ad.covers(p.dir) else 1))
     diags: list[Diag] = []
 
@@ -366,8 +407,24 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list[Dia
     cover = cdir / f"{p.slug}.cover" if ad.covers(p.dir) else None
     if cover is not None:
         shutil.rmtree(cover, ignore_errors=True) if cover.is_dir() else cover.unlink(missing_ok=True)
+    # Tests inside code files (Rust): the copy gets HEAD's test modules back, so that what runs is
+    # the tests as they were. If those no longer build against the changed code, the change's own
+    # tests run instead, and that they had to is a question for a person.
+    swapped = ad.keep_old_tests(p.at(head), {rel: show_head(root, p.out(rel)) for s, rel in mine
+                                             if s == "M" and rel.endswith(ad.suffixes) and rel not in withheld}) \
+        if ad.inline_tests else []
     h = _run_tests(p, head, "h", budget, cover=cover)
+    if swapped and not h["truncated"] and not h["outcomes"]:
+        head = behavior.snapshot_head(root, sha, changes, {p.out(rel) for rel in withheld}, name=f"head_{p.slug}")
+        h = _run_tests(p, head, "h", budget, cover=cover)
+        diags.append(Diag("pinned", p.out(swapped[0]), 1, "변경 전의 단위 테스트가 변경 뒤 코드로는 빌드되지 않고, 이 변경은 "
+                          "그 테스트도 고쳤다. 변경이 고친 테스트로 실행했다. 의도한 동작 변경인지는 사람이 확인해야 한다",
+                          symbol=f"<inline-tests-{p.slug}>", at_line=False, detail=[p.out(rel) for rel in swapped[:8]],
+                          files=[p.out(rel) for rel in swapped]))
+        swapped = []
     info["head_seconds"] = h["s"]
+    if swapped:
+        info["old_inline_tests"] = len(swapped)
     if h["truncated"]:
         diags.append(Diag("note", anchor, 1, f"변경 버전 테스트가 예산 {budget:.0f}초 안에 끝나지 않았다. 결과는 부분적이다",
                           symbol=f"<budget-head-{p.slug}>"))
@@ -382,6 +439,16 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list[Dia
             failing.add(t)
         elif ho is None and not h["truncated"]:
             vanished.add(t)
+
+    # The compiler leg already reported that the changed code does not build. Tests that could not
+    # run for that reason are its consequence, not a second finding.
+    if compile_broken and failing:
+        unbuilt = {t for t in failing if h["outcomes"].get(t) is None}
+        if unbuilt:
+            failing -= unbuilt
+            info["unbuilt_tests"] = len(unbuilt)
+            diags.append(Diag("note", anchor, 1, f"컴파일 오류 때문에 변경 전 테스트 {len(unbuilt)}개를 변경 버전에서 "
+                              "실행하지 못했다. 이 테스트들에는 결과가 없다", symbol=f"<unbuilt-{p.slug}>"))
 
     # A failure counts only if it reproduces (see SPEC, "재현되는 실패만 센다").
     in_suite_only = set()
@@ -406,7 +473,7 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list[Dia
     shutil.rmtree(cdir / f"base_run_{p.slug}", ignore_errors=True)
 
     test_changes = {rel: (s, show_head(root, p.out(rel)) if s != "A" else None, _read(p.dir, rel) if s != "D" else None)
-                    for s, rel in mine if is_test(rel)}
+                    for s, rel in mine if is_test(rel) or (ad.inline_tests and rel.endswith(ad.suffixes))}
     groups = defaultdict(list)
     for t in sorted(failing):
         groups[("pinned" if ad.touched(t, test_changes) else "regress", ad.scope(t))].append(t)
@@ -453,7 +520,8 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list[Dia
     return diags
 
 
-def check(root: Path, sha: str, changes, budget: float, stats: dict, full: bool) -> list[Diag]:
+def check(root: Path, sha: str, changes, budget: float, stats: dict, full: bool, held: list | None = None) -> list[Diag]:
+    """held: a list means nothing of the project may be executed; what was left out is appended to it."""
     projs = projects(root, changes)
     diags = fast(root, changes, projs)
     if not full:
@@ -466,9 +534,18 @@ def check(root: Path, sha: str, changes, budget: float, stats: dict, full: bool)
         if any((rel := p.inside(f)) is not None and p.ad.owns(rel) for f in broken):
             continue                    # it does not parse: the compiler and the tests have nothing to add
         try:
-            diags += compiler_leg(p, sha, changes, budget, stats)
-            if with_tests:
-                diags += test_leg(p, sha, changes, budget, stats)
+            if held is not None and p.ad.runs_code(p.dir):
+                held.append(p.label(p.ad.tool))             # a compiler that runs the project's build code
+                found = []
+            else:
+                found = compiler_leg(p, sha, changes, budget, stats)
+            diags += found
+            if with_tests and held is not None:
+                if p.ad.test_cmd(p.dir, p.dir, behavior.cache_dir(root, sha) / "probe.out") is not None:
+                    held.append(p.label(f"{p.ad.name} 테스트"))
+            elif with_tests:
+                diags += test_leg(p, sha, changes, budget, stats,
+                                  compile_broken=any(d.kind == "compile" for d in found))
         except Exception as e:          # the check must never break the editor or the agent
             diags.append(Diag("note", changes[0][1], 1, f"{p.label(p.ad.name)} 검사 중 오류: {e!r}"[:300],
                               symbol=f"<error-{p.slug}>"))

@@ -31,7 +31,8 @@ def _need_root(start="."):
 
 def cmd_check(a):
     root = _need_root(a.root)
-    report = engine.check(root, budget=a.budget, with_behavior=not a.no_behavior, profile=a.profile)
+    report = engine.check(root, budget=a.budget, with_behavior=not a.no_behavior, profile=a.profile,
+                          execution="static" if a.static else a.execution)
     if a.json:
         print(json.dumps({k: v for k, v in report.items() if k != "_diags"}, indent=1, ensure_ascii=False))
     elif a.short:
@@ -39,6 +40,15 @@ def cmd_check(a):
     else:
         print(render.rich(report, color=sys.stdout.isatty()))
     return 1 if any(d.gate == "block" for d in report["_diags"]) else 0
+
+
+def cmd_fix(a):
+    from . import fixes
+    root = _need_root(a.root)
+    with engine.repo_lock(root):
+        report = fixes.run(root, budget=a.budget, apply=a.apply)
+    print(json.dumps(report, indent=1, ensure_ascii=False) if a.json else fixes.render(report))
+    return 0
 
 
 def cmd_rules(a):
@@ -57,7 +67,8 @@ def cmd_rules(a):
         got = got.get(kind) if isinstance(got, dict) else None
         return len(got) if isinstance(got, list) else 0
     print(f"정책: {pol.source}")
-    head = f"{'규칙':<16}{'코드':<8}{'사람':<10}{'agent':<10}{'CI':<10}"
+    # a Hangul letter is two columns wide: each Korean heading is padded two short of its column
+    head = f"{'규칙':<16}{'코드':<8}{'사람':<8}{'agent':<10}{'CI':<10}"
     print(head + ("발견  사람이 푼 것" if a.stats else "출처"))
     for kind, rule in policy.RULES.items():
         name = kind + (f" ({rule['alias']})" if "alias" in rule else "")
@@ -74,6 +85,10 @@ def cmd_rules(a):
         print(f"경로 {', '.join(ov['paths'])}{who}: " + ", ".join(f"{k}={v}" for k, v in ov["levels"].items()))
     mg = pol.resources["memory_growth"]
     print(f"남는 메모리의 한도: {mg['ratio']}배 그리고 {mg['bytes']}바이트 이상 늘 때 보고")
+    scope = policy.execution(pol)
+    print(f"실행 범위: {scope} (" + {"run": "변경 전 테스트와 계약, 컴파일러를 실행한다",
+                                  "static": "프로젝트의 코드를 실행하지 않는다. 보류한 검사는 보류했다고 말한다",
+                                  "isolated": "격리 제공자가 아직 없어 프로젝트의 코드를 실행하지 않는다"}[scope] + ")")
     for p in pol.problems:
         print(f"주의: {p}")
     lax = [k for k in policy.RULES if policy.rank(pol.level(k, "", "agent")) < policy.rank(pol.level(k, "", "human"))]
@@ -165,6 +180,15 @@ def main(argv=None):
     p.add_argument("--short", action="store_true", help="one line per finding")
     p.add_argument("--profile", choices=["human", "agent", "ci"],
                    help="apply this profile's levels as well (stricter of the two wins)")
+    p.add_argument("--static", action="store_true",
+                   help="execute nothing of the project: no tests, no contracts; what was left out is said")
+    p.add_argument("--execution", choices=["run", "static", "isolated"],
+                   help="what evc may run of the project (narrower of this and evc.toml's [execution] wins)")
+    p = sub.add_parser("fix", help="try the edits a compiler proposes on a copy; write them with --apply")
+    p.add_argument("--root", default=".")
+    p.add_argument("--budget", type=float, default=60.0)
+    p.add_argument("--apply", action="store_true", help="write the confirmed proposals into the working tree")
+    p.add_argument("--json", action="store_true")
     p = sub.add_parser("rules")
     p.add_argument("--stats", action="store_true", help="how often each rule fired here and was lifted by a person")
     p = sub.add_parser("explain")
@@ -193,6 +217,8 @@ def main(argv=None):
 
     if a.cmd == "check":
         return cmd_check(a)
+    if a.cmd == "fix":
+        return cmd_fix(a)
     if a.cmd == "explain":
         return cmd_explain(a)
     if a.cmd == "rules":

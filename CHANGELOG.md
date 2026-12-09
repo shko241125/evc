@@ -2,6 +2,26 @@
 
 개정마다 무엇을 만들었고, 무엇으로 확인했고, 그 확인에서 무엇이 드러나 다음 개정으로 넘어갔는지를 적는다.
 
+## 0.6.0 (7차 개정)
+
+같은 목표로 만든 다른 구현 [InlineContracts 0.3.0](https://github.com/shko241125/InlineContracts)을 읽고 거기서 가져올 것을 정해 구현했다([계획서 v4](docs/plan-v4-inline-contracts.md)). 그 저장소의 자체 시험도 이 환경에서 돌려 확인했다(35건 통과, 7개 프로필의 대조 실험 일치).
+
+- **Rust, C, C++, Java** (`evc/langs.py`). Rust는 Cargo 프로젝트로 `cargo check`와 `cargo test`를 양쪽 사본에서 돌린다. C와 C++은 번역 단위 하나씩 `gcc`/`g++ -fsyntax-only`(고친 헤더를 include하는 파일 포함, `compile_commands.json`이 있으면 그 플래그), Java는 고친 파일과 그 클래스를 쓰는 파일을 `javac`로 본다. 헤더나 라이브러리를 찾지 못해 끝까지 읽지 못한 파일은 "결과 없음"으로 말하고 오류로도 통과로도 세지 않는다.
+- **도구가 한 말을 싣는다.** 발견에 컴파일러의 코드(`E0382`), 문자 단위 열, 컴파일러의 덧말, 기계 적용 가능한 제안(`fix`)이 실린다. 컴파일러의 경고는 `suspect`(알림)다.
+- **`evc fix`** (`evc/fixes.py`). 컴파일러의 제안을 변경의 사본에 적용해 같은 검사를 다시 돌리고, 그 발견이 사라지고 새 발견이 없을 때만 "확인됨"이라 한다. `--apply`가 확인된 것만 쓴다.
+- **계약** (`evc/contracts.py`). 단일 파일 프로그램 옆의 `파일.contract.json`(InlineContracts와 같은 형식)을 HEAD에서 읽어 변경 전후 코드에 같은 입력을 넣는다. 변경 전에는 맞고 지금은 어긋나면 `regress`, 기대값도 같이 고쳤으면 `pinned`, 사례를 지우거나 기대값을 바꾸면 `integrity`다. 내장 프로필 8종(python, node, awk, c, cpp, rust, go, java).
+- **실행 범위.** `evc check --static`, `EVC_EXECUTION`, `evc.toml`의 `[execution] mode`. `static`은 프로젝트의 코드를 실행하지 않고 무엇을 보류했는지 말한다. 읽을 수 없는 값은 가장 좁게 본다. 범위를 넓히는 수정은 `policy`다.
+- **증거의 종류.** 발견마다 `evidence`(tool, observed, measured, structural, absent). 보고 형식 schema 5.
+- **예외의 만료.** `# evc: allow(leak) until=2027-03-31 이유`. 지난 예외는 가리지 못하고 그 사실을 말한다.
+- **Rust의 단위 테스트.** 코드 파일 안의 `#[cfg(test)]` 모듈은 변경 쪽 사본에서 HEAD의 것으로 되돌려 실행한다. 처음 구현에서는 코드와 그 안의 테스트를 같이 고치면 아무 말 없이 통과했다. 테스트를 쓰다가 발견해 고쳤다.
+- **컴파일 오류의 결과를 두 번 세지 않는다.** 컴파일 다리가 새 오류를 보고했으면, 그 때문에 실행하지 못한 변경 전 테스트는 `regress`가 아니라 `note` 하나다(Go, TypeScript에도 적용).
+- **고친 결함 (0.5.0의 것).** 메모리 표본 간격을 첫 측정에 걸린 시간으로 정해서, 부하가 있는 기계에서는 작은 테스트 묶음의 메모리를 한 번도 재지 않았다(`growth` 테스트가 8번 중 3번 실패). 힙의 크기로 정하게 고쳤다. `evc rules` 표의 "사람" 열이 두 칸 밀려 있던 것도 고쳤다(데모 영상을 만들다 봤다).
+- **데모 영상.** `demo/evc-0.5.0-demo.mp4`(30초, 실제 CLI 출력 기반)와 그것을 만드는 Remotion 프로젝트 `demo/video/`.
+
+확인: Python 테스트 144개(이번에 31개 추가), 확장 테스트 13개. `bench/languages.py`의 6개 언어 18칸이 모두 기대와 같았다([RESULTS 5.3절](docs/RESULTS.md)).
+
+확인하지 못한 것: 남의 Rust·C·C++·Java 프로젝트, clang, Maven·Gradle·CMake 프로젝트, 실제 편집기 화면에서의 새 언어. 저장 전 버퍼 검사는 미뤘다(계획서 v4의 S6).
+
 ## 0.5.0 (6차 개정)
 
 계획서 v3의 Q1과 Q2를 구현했다.

@@ -27,10 +27,11 @@ def _source_line(root, d: Diag):
     if d.line < 1:
         return None
     try:
-        line = (Path(root) / d.file).read_text(errors="replace").splitlines()[d.line - 1].rstrip().expandtabs(4)
+        raw = (Path(root) / d.file).read_text(errors="replace").splitlines()[d.line - 1].rstrip()
     except (OSError, IndexError):
         return None
-    return line if len(line) <= 160 else line[:157] + "..."
+    line = raw.expandtabs(4)
+    return (line if len(line) <= 160 else line[:157] + "..."), "\t" in raw
 
 
 def rich(report, color=False) -> str:
@@ -44,14 +45,18 @@ def rich(report, color=False) -> str:
         code, label, _ = CODES[d.kind]
         gate = d.gate
         advice = advice_for(d.kind, gate, d.id)
-        out.append(f"{paint(f'{HEAD_WORD[gate]}[{code}]', COLOR[gate])}: {d.message}")
-        src = _source_line(report["root"], d) if d.kind != "note" and d.at_line else None
+        theirs = f" ({d.tool_code})" if d.tool_code else ""      # the compiler's own code, next to ours
+        out.append(f"{paint(f'{HEAD_WORD[gate]}[{code}]', COLOR[gate])}: {d.message}{theirs}")
+        src, tabs = (_source_line(report["root"], d) if d.kind != "note" and d.at_line else None) or (None, False)
         gutter = " " * len(str(d.line))
-        out.append(f"{gutter}--> {d.file}:{d.line}")
+        out.append(f"{gutter}--> {d.file}:{d.line}" + (f":{d.col}" if d.col else ""))
         if src is not None and src.strip():
-            lead = len(src) - len(src.lstrip())
+            lead, width = len(src) - len(src.lstrip()), max(1, len(src.strip()))
+            if d.col and not tabs and d.col <= len(src):          # the tool said where on the line (in characters)
+                lead = d.col - 1
+                width = max(1, d.end_col - d.col) if d.end_col > d.col else 1
             out += [f"{gutter} |", f"{d.line} | {src}",
-                    f"{gutter} | {' ' * lead}{paint('^' * max(1, len(src.strip())), COLOR[gate])} {label}".rstrip()]
+                    f"{gutter} | {' ' * lead}{paint('^' * width, COLOR[gate])} {label}".rstrip()]
         if d.detail or d.related:
             out.append(f"{gutter} |")
         out += [f"{gutter} = {x}" for x in d.detail]
@@ -80,6 +85,13 @@ def _summary(report) -> str:
     for name, l in (st.get("languages") or {}).items():
         if "tests" in l:
             parts.append(f"{name}: 변경 전 테스트 {l['tests']}개 중 실패 {l.get('failing', 0)}개.")
+    c = st.get("contracts")
+    if c:
+        parts.append(f"계약 사례: 새로 어긋남 {c['regression']}, 전부터 어긋남 {c['existing']}, 고쳐짐 {c['fixed']}, "
+                     f"그대로 {c['unchanged']}, 증거 없음 {c['unverified']}.")
+    ex = st.get("execution") or {}
+    if ex.get("held"):
+        parts.append(f"실행 보류({ex['mode']}): {len(ex['held'])}종.")
     parts.append(f"{report['seconds']}초")
     s = " ".join(parts)
     if confirms:
@@ -89,21 +101,12 @@ def _summary(report) -> str:
 
 def text(report, verbose=True) -> str:
     diags: list[Diag] = report["_diags"]
-    st = report["stats"]
     lines = []
     for d in diags:
         lines.append(f"{label(d)} {d.file}:{d.line}  {d.message}  ({d.id})")
         if verbose:
             lines += [f"    {x}" for x in d.detail]
-    blocks = sum(d.gate == "block" for d in diags)
-    confirms = sum(d.gate == "confirm" for d in diags)
-    informs = sum(d.gate == "inform" for d in diags)
-    head = "FAIL" if blocks else ("CONFIRM" if confirms else "ok")
-    lines.append(f"evc: {head}. 차단 {blocks}, 확인 필요 {confirms}, 참고 {informs}. "
-                 f"변경 함수 {st['functions']}개 중 동작 비교 {st['compared']}개 (결과 같음 {st['unchanged']}개). "
-                 f"{report['seconds']}초")
-    if confirms:
-        lines.append("     의도한 변경이면 사람이 직접: evc ack <id>")
+    lines.append(_summary(report))
     return "\n".join(lines)
 
 

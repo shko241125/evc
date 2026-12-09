@@ -51,7 +51,7 @@ _buf = []
 _fh = None
 _active = False
 _last_counts = None
-_every = None     # memory is measured every this many tests (1, 8 or 64, by what a measurement costs)
+_every = None     # memory is measured every this many tests (1, 8 or 64, by the size of the heap)
 _seen = 0
 _forced = 0       # garbage collections this plugin asked for in the cheap pass
 _shared = 0       # depth of fixtures with a scope wider than one test that are being set up right now
@@ -274,17 +274,19 @@ def _rss_pages():
 def _blocks():
     """Memory blocks in use, or None when it is not this test's turn to be measured.
 
-    sys.getallocatedblocks walks the whole heap: 0.2 µs in a small process, 220 µs in one that holds
-    64,000 collected tests (measured on `packaging`, where calling it for every test doubled the run).
-    So its cost is timed on the first call, and with a large heap it is called once per 8 or 64 tests.
-    The delta then belongs to that group of tests."""
+    sys.getallocatedblocks walks the whole heap: 0.3 µs with 100,000 blocks in use, 9 µs with a
+    million, 50 µs with three million (calling it for every one of `packaging`'s 64,000 collected
+    tests doubled the run). So with a large heap it is called once per 8 or 64 tests, and the delta
+    then belongs to that group of tests.
+
+    How often is decided by the size of the heap at the first call, not by timing that call: a
+    verdict must not depend on how busy the machine was (a timed call on a loaded machine took a
+    small suite for a large one and never measured its memory at all)."""
     global _every, _seen
     _seen += 1
     if _every is None:
-        t0 = time.perf_counter()
         n = sys.getallocatedblocks()
-        cost = time.perf_counter() - t0
-        _every = 1 if cost <= 20e-6 else 8 if cost <= 160e-6 else 64
+        _every = 1 if n <= 1_500_000 else 8 if n <= 12_000_000 else 64
         return n
     return sys.getallocatedblocks() if _seen % _every == 0 else None
 

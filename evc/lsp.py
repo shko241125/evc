@@ -151,7 +151,7 @@ class Server:
                 self.set_root(unquote(urlparse(start).path) if start else ".")
                 self.send({"id": mid, "result": {
                     "capabilities": {"textDocumentSync": {"openClose": True, "change": 0, "save": True}},
-                    "serverInfo": {"name": "evc", "version": "0.5.0"}}})
+                    "serverInfo": {"name": "evc", "version": "0.6.0"}}})
             elif method == "initialized":
                 if self.root:
                     self.request_full_check()

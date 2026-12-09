@@ -106,6 +106,31 @@ evc check --no-behavior
 
 `--budget 30`은 테스트 실행 한 번의 시간 한도(초)다. 넘으면 결과가 부분적이라고 표시한다. `--json`은 기계가 읽을 출력이다.
 
+```bash
+evc check --static
+```
+
+프로젝트의 코드를 실행하지 않는다. 남이 보낸 변경처럼 아직 믿지 않는 코드를 볼 때 쓴다. 컴파일 검사(gcc, javac, go vet, tsc)는 돌고, 테스트·계약·cargo는 보류하며 무엇을 보류했는지 말한다. 격리는 아니다.
+
+```bash
+evc fix
+```
+
+컴파일러가 제안한 수정(rustc, gcc)을 변경의 사본에 적용해 다시 컴파일해 보고, 확인된 것을 보여 준다. 작업 트리는 건드리지 않는다. 쓰려면:
+
+```bash
+evc fix --apply
+```
+
+**계약.** 테스트가 없는 단일 파일 프로그램(`range.c`, `Range.java`, `range.py` 등)에는 옆에 `range.c.contract.json`을 두고 commit한다.
+
+```json
+{"anchor": "n <", "description": "0 이상 10 미만인 정수만 허용한다.",
+ "cases": [{"input": "9", "expected": true}, {"input": "10", "expected": false}]}
+```
+
+프로그램은 입력을 인자 하나로 받아 `true`나 `false`를 출력한다(`expected`가 문자열이면 그 글자 그대로). 다음 변경부터 `evc check`가 이 사례들을 변경 전 코드와 변경 뒤 코드에 넣어 본다. 계약은 HEAD의 것이 기준이므로, 기대값을 코드와 같이 고치면 통과가 아니라 사람의 확인을 받게 된다.
+
 ### 2.2 Claude Code에 끼워 넣기
 
 ```bash
@@ -134,7 +159,7 @@ python3 vscode/package_vsix.py
 ```
 
 ```bash
-code --install-extension vscode/evc-0.5.0.vsix
+code --install-extension vscode/evc-0.6.0.vsix
 ```
 
 ![VS Code에서 본 evc](docs/img/vscode-inline.png)
@@ -429,7 +454,7 @@ python3 -m evc0.trial_inline click flask
 
 ## 6. 한계
 
-- Python과 pytest만 지원한다.
+- 호출 하나하나의 비교와 자원 수지는 Python과 pytest에서만 한다. Go와 TypeScript는 컴파일 검사와 테스트, 실행된 줄까지, Rust는 컴파일 검사와 테스트까지, C·C++·Java는 파일 단위 컴파일 검사와 계약까지다.
 - 동작 비교는 인자와 결과의 `repr`을 비교한다. `repr`이 내용을 드러내지 않는 객체, 지연 평가 iterator, 파일·DB에 남는 효과는 보지 못한다.
 - 변경 전 테스트가 실행하지 않는 코드에 대해서는 아무 말도 할 수 없다(`unverified`).
 - subprocess 안에서 실행되는 코드는 추적되지 않는다.

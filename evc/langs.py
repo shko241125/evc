@@ -10,10 +10,16 @@ Three levels of evidence, each needing more from the language:
   Python      level 3 (engine.py, behavior.py); the type checker leg here, if mypy is at hand
   Go          level 2
   JavaScript  level 2 with `node --test`, level 1 with vitest or jest (TypeScript included)
+  Rust        level 1 (a Cargo project: cargo check, cargo test)
+  C, C++      the compiler leg only, one translation unit at a time (gcc, g++)
+  Java        the compiler leg only, the changed files and those that name them (javac)
 
 An adapter only builds commands and reads their output, for one project directory (the directory
-that holds go.mod or package.json; a repository may hold several). Running, caching, comparing
-before with after, and deciding what blocks is the same for every language (evc/outcomes.py).
+that holds go.mod, package.json or Cargo.toml; a repository may hold several). C, C++ and Java
+have no project file evc reads: their adapter looks at files, and the repository is the project.
+Running, caching, comparing before with after, and deciding what blocks is the same for every
+language (evc/outcomes.py). For a file with no tests behind it, a contract next to it can stand in
+(evc/contracts.py).
 """
 from __future__ import annotations
 
@@ -24,7 +30,7 @@ import re
 import shlex
 import shutil
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 NODE_REPORTER = Path(__file__).resolve().parent / "plugin" / "evc_node_reporter.mjs"
@@ -33,11 +39,29 @@ WORST = {"failed": 3, "skipped": 2, "passed": 1}
 
 @dataclass(frozen=True)
 class Finding:
-    """One message of a compiler or type checker."""
+    """One message of a compiler or type checker, with what the tool itself said around it."""
     file: str
     line: int
     code: str
     message: str
+    level: str = "error"      # "warning": the tool does not reject the code for it
+    col: int = 0              # 1-based character column where it starts, 0 if the tool gave none
+    end_col: int = 0          # exclusive; 0 if unknown or on another line
+    notes: tuple = ()         # the tool's own further words (labels, notes, help)
+    fixes: tuple = ()         # one edit the tool proposes, as parts: (file, start byte, end byte, replacement)
+    unsure: bool = False      # the tool could not read on: a header or dependency it did not find
+
+    def record(self):
+        return [self.file, self.line, self.code, self.message, self.level, self.col, self.end_col,
+                list(self.notes), [list(f) for f in self.fixes], self.unsure]
+
+    @classmethod
+    def of(cls, rec):
+        rec = list(rec)
+        if len(rec) > 7:
+            rec[7] = tuple(rec[7])
+            rec[8] = tuple(tuple(f) for f in rec[8])
+        return cls(*rec)
 
     @property
     def key(self):
@@ -74,6 +98,8 @@ class Adapter:
     suffixes: tuple = ()
     dep_dirs: tuple = ()      # git-ignored directories the tools need, linked into snapshots
     blocking_check = True     # False: the project did not ask for this checker; its findings only inform
+    inline_tests = False      # tests live in the code files themselves (Rust's #[cfg(test)])
+    check_runs_code = False   # the compiler leg itself runs code of the project (build scripts, plugins)
 
     def available(self) -> bool:
         """Is the toolchain installed?"""
@@ -94,7 +120,19 @@ class Adapter:
     def syntax(self, root: Path, paths) -> list[Finding]:
         return []
 
+    def prepare(self, snap: Path):
+        """Called on a copy before a tool runs in it."""
+
+    def runs_code(self, root: Path) -> bool:
+        """Does the compiler leg execute code that belongs to the project?"""
+        return self.check_runs_code
+
+    def keep_old_tests(self, snap: Path, base_texts: dict) -> list:
+        """For a language whose tests live in the code files: see Rust."""
+        return []
+
     def check_cmd(self, root: Path, snap: Path, cache: Path, changed=()):
+        """One command (a list of words), several (a list of such lists), or None."""
         return None
 
     def parse_check(self, out: str, snap: Path) -> list[Finding]:
@@ -574,6 +612,16 @@ class PyTypes(Adapter):
                     return text
         return None
 
+    def runs_code(self, root):
+        """mypy runs the plugins its configuration names; those can be the project's own."""
+        for name in ("mypy.ini", ".mypy.ini", "setup.cfg", "pyproject.toml"):
+            try:
+                if re.search(r"^\s*plugins\s*=", (root / name).read_text(errors="replace"), re.M):
+                    return True
+            except OSError:
+                pass
+        return False
+
     def available(self):
         return True
 
@@ -634,5 +682,504 @@ class PyTypes(Adapter):
         return res
 
 
-ADAPTERS = [Go(), JS()]
+def _byte_col_to_char(line_bytes: bytes, col: int) -> int:
+    """A 1-based byte column as a 1-based character column."""
+    return len(line_bytes[:max(0, col - 1)].decode("utf-8", "replace")) + 1
+
+
+_RUST_SKIP = re.compile(r"//[^\n]*|/\*.*?\*/|r(#*)\".*?\"\1|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])'", re.S)
+
+
+def _block_end(src: str, start: int) -> int:
+    """The index just past the brace block that opens at or after `start`, reading past braces in
+    comments, strings and character literals. -1 if it does not close."""
+    i = src.find("{", start)
+    depth = 0
+    while 0 <= i < len(src):
+        m = _RUST_SKIP.match(src, i)
+        if m:
+            i = m.end()
+            continue
+        if src[i] == "{":
+            depth += 1
+        elif src[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return -1
+
+
+def _test_modules(src: str) -> list:
+    """[(start, end)] of every `#[cfg(test)] mod name { ... }` in a Rust file."""
+    out = []
+    for m in re.finditer(r"#\[cfg\(test\)\]\s*(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{", src):
+        end = _block_end(src, m.end() - 1)
+        if end > 0 and not (out and m.start() < out[-1][1]):
+            out.append((m.start(), end))
+    return out
+
+
+def _fn_text(src: str, name: str, opener: str = "fn"):
+    """The text of the function `name`, by matching braces. None if it is not there."""
+    m = re.search(r"\b" + opener + r"\s+" + re.escape(name) + r"\s*(?:<[^>{]*>)?\s*\(", src)
+    if not m:
+        return None
+    start = src.find("{", m.end())
+    if start < 0:
+        return None
+    depth = 0
+    for i in range(start, len(src)):
+        if src[i] == "{":
+            depth += 1
+        elif src[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return src[m.start():i + 1]
+    return None
+
+
+class Rust(Adapter):
+    """A Cargo project. cargo check for the compiler leg, cargo test for the tests.
+
+    Unit tests live inside the code files (#[cfg(test)]), so a changed code file brings its changed
+    tests along; a failing test whose own text the change edited is then a question, not a block.
+    Files under tests/ are test files like in any other language. Doc tests are not run: their names
+    carry line numbers, which move."""
+    name, tool, marker, suffixes = "rust", "cargo check", "Cargo.toml", (".rs",)
+    inline_tests = True
+    check_runs_code = True          # build.rs and procedural macros run inside cargo check
+    _running = re.compile(r"^\s*Running (?:unittests )?(\S+) \((.+)\)\s*$")
+    _result = re.compile(r"^test (.+?) \.\.\. (ok|FAILED|ignored|failed)\b")
+    _test = re.compile(r"#\[(?:\w+::)?test\]\s*(?:#\[[^\]]*\]\s*)*(?:pub\s+)?(?:async\s+)?fn\s+(\w+)")
+
+    def available(self):
+        return shutil.which("cargo") is not None
+
+    def owns(self, path):
+        return path.endswith(".rs") or Path(path).name in ("Cargo.toml", "Cargo.lock")
+
+    def is_test(self, path):
+        return Path(path).parts[:1] in (("tests",), ("benches",))
+
+    def test_named(self, path):
+        parts = Path(path).parts
+        return len(parts) == 2 and parts[0] == "tests" and path.endswith(".rs")
+
+    def prepare(self, snap):
+        """cargo decides what to rebuild by file times, and the two copies share one build
+        directory: a copy whose files are older than the last build would be taken for built.
+        Make every source newer than any build so far; dependencies stay built."""
+        now = None
+        for f in snap.rglob("*"):
+            if f.suffix in (".rs", ".toml") and f.is_file() and "target" not in f.parts:
+                os.utime(f, now)
+
+    def keep_old_tests(self, snap: Path, base_texts: dict) -> list:
+        """Put HEAD's unit tests back into the changed code files of a copy, so that the tests that
+        run are the ones from before the change. Done where a file has one test module before and
+        after; returns the files it was done in."""
+        done = []
+        for rel, base in base_texts.items():
+            f = snap / rel
+            try:
+                now = f.read_text(errors="replace")
+            except OSError:
+                continue
+            was, is_ = _test_modules(base or ""), _test_modules(now)
+            if len(was) == 1 and len(is_) == 1 and base[was[0][0]:was[0][1]] != now[is_[0][0]:is_[0][1]]:
+                f.write_text(now[:is_[0][0]] + base[was[0][0]:was[0][1]] + now[is_[0][1]:])
+                done.append(rel)
+        return done
+
+    @staticmethod
+    def _target(cdir: Path) -> str:
+        """One build directory for both sides and for every HEAD (cdir is .evc/cache/<HEAD>):
+        dependencies compile once."""
+        return str(Path(cdir).parent / "cargo-target")
+
+    def check_cmd(self, root, snap, cache, changed=()):
+        return ["cargo", "check", "--message-format=json", "--all-targets", "--target-dir", self._target(Path(cache).parents[1])]
+
+    def parse_check(self, out, snap):
+        res, seen = [], set()
+        for line in out.splitlines():
+            if not line.startswith("{"):
+                continue
+            try:
+                ev = json.loads(line)
+            except ValueError:
+                continue
+            m = ev.get("message") if ev.get("reason") == "compiler-message" else None
+            if not m or m.get("level") not in ("error", "warning"):
+                continue
+            spans = m.get("spans") or []
+            prim = next((sp for sp in spans if sp.get("is_primary")), None)
+            if prim is None:
+                continue                                    # "aborting due to..." and the like
+            # paths are relative to the workspace root, which is where cargo ran
+            file = _rel(prim["file_name"], snap)
+            if file.startswith(("/", "..")):
+                continue                                    # inside a dependency or the standard library
+            notes = [f"{sp['line_start']}행: {sp['label']}" for sp in spans if sp.get("label")]
+            fixes = ()
+            for child in m.get("children") or []:
+                if child.get("message"):
+                    notes.append(f"{child.get('level', 'note')}: {child['message']}")
+                parts = [sp for sp in child.get("spans") or [] if sp.get("suggested_replacement") is not None]
+                if parts and not fixes and all(sp.get("suggestion_applicability") == "MachineApplicable" and
+                                               not _rel(sp["file_name"], snap).startswith(("/", ".."))
+                                               for sp in parts):
+                    fixes = tuple((_rel(sp["file_name"], snap), sp["byte_start"], sp["byte_end"],
+                                   sp["suggested_replacement"]) for sp in parts)
+            code = (m.get("code") or {}).get("code") or m["level"]
+            same_line = prim.get("line_end") == prim.get("line_start")
+            f = Finding(file, prim["line_start"], code, m["message"], m["level"], prim.get("column_start", 0),
+                        prim.get("column_end", 0) if same_line else 0, tuple(notes), fixes)
+            ident = (f.file, f.line, f.col, f.code, f.message)
+            if ident not in seen:                           # cargo says it once per target (lib, lib test)
+                seen.add(ident)
+                res.append(f)
+        return res
+
+    def env_key(self, root):
+        d, lock = root, b""
+        for d in [root, *root.parents][:6]:                 # a workspace keeps its lock file above the member
+            try:
+                lock = (d / "Cargo.lock").read_bytes()
+                break
+            except OSError:
+                continue
+        return f"{os.environ.get('RUSTFLAGS', '')}|{hashlib.sha1(lock).hexdigest()[:10]}"
+
+    def test_cmd(self, root, snap, outfile, select=None, cover=None):
+        cmd = ["cargo", "test", "--no-fail-fast", "--tests", "--target-dir", self._target(outfile.parent)]
+        if select:
+            cmd += ["--", "--exact", *sorted({t.split("::", 1)[1] for t in select})]
+        return cmd, {"RUST_BACKTRACE": "0"}
+
+    def parse_tests(self, out, outfile, snap):
+        outcomes, scope = {}, None
+        word = {"ok": "passed", "FAILED": "failed", "failed": "failed", "ignored": "skipped"}
+        for line in out.splitlines():
+            m = self._running.match(line)
+            if m:
+                crate = re.sub(r"-[0-9a-f]{8,}$", "", Path(m.group(2)).name)
+                scope = f"{crate}@{m.group(1)}"
+                continue
+            m = self._result.match(line)
+            if m and scope:
+                _worst(outcomes, f"{scope}::{m.group(1).split(' - ')[0]}", word[m.group(2)])
+        # A target that did not compile ran no test: its tests have no outcome, and the caller
+        # treats a run without any outcome as one that did not start.
+        return outcomes, set()
+
+    def _files(self, root, scope):
+        rel = scope.split("@", 1)[-1]
+        if (root / rel).is_file():
+            return [rel]
+        return [str(f.relative_to(root)) for f in sorted(root.glob("*/" + rel))][:3]
+
+    def touched(self, test_id, test_changes):
+        """The change touched a test if it edited the test function's own text, or (for a file
+        under tests/) anything else in that file."""
+        scope, name = test_id.split("::", 1)
+        fn = name.split("::")[-1]
+        target = scope.split("@", 1)[-1]
+        for path, (status, base, now) in test_changes.items():
+            if status == "A" or not path.endswith(".rs"):
+                continue
+            if self.is_test(path):
+                if path.endswith(target) or len(Path(path).parts) > 2:     # the test file, or a module it shares
+                    return True
+                continue
+            if base is None or now is None:
+                if base is not None and _fn_text(base, fn) is not None:
+                    return True
+                continue
+            was = _fn_text(base, fn)
+            if was is not None and "#[test]" in base and was != _fn_text(now, fn):
+                # only if that function is a test in this file (the name may also be a plain function)
+                if re.search(r"#\[(?:\w+::)?test\][^{;]*\bfn\s+" + re.escape(fn) + r"\b", base):
+                    return True
+        return False
+
+    def locate(self, root, test_id):
+        scope, name = test_id.split("::", 1)
+        fn = name.split("::")[-1]
+        pat = re.compile(r"\bfn\s+" + re.escape(fn) + r"\s*\(")
+        first = self._files(root, scope)
+        rest = [] if "::" not in name else [str(f.relative_to(root)) for f in sorted(root.rglob("*.rs"))
+                                            if "target" not in f.parts][:200]
+        for rel in first + rest:
+            try:
+                text = (root / rel).read_text(errors="replace")
+            except OSError:
+                continue
+            m = pat.search(text)
+            if m:
+                return rel, text.count("\n", 0, m.start()) + 1
+        return None
+
+    def tests_and_asserts(self, src):
+        return (set(self._test.findall(src)), len(re.findall(r"\b(?:debug_)?assert(?:_eq|_ne)?!", src)),
+                len(re.findall(r"#\[ignore\b", src)))
+
+
+class CFamily(Adapter):
+    """C and C++, one translation unit at a time: gcc/g++ -fsyntax-only, never a build.
+
+    The flags of a translation unit come from compile_commands.json if the project has one (CMake
+    and Bear write it); otherwise the file's own directory, the project root and include/ are the
+    include path. A file the compiler could not read to the end, because a header was not found,
+    has no result: that is said, and nothing in that file is reported as an error."""
+    name, tool, marker = "c", "gcc", None
+    suffixes = (".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".hh", ".hxx")
+    UNITS = (".c", ".cc", ".cpp", ".cxx")
+    MAX_UNITS = 20
+    _msg = re.compile(r"^(.+?):(\d+):(?:(\d+):)?\s*(fatal error|error|warning|note):\s*(.+)$")
+    _fixit = re.compile(r'^fix-it:"([^"\\]+)":\{(\d+):(\d+)-(\d+):(\d+)\}:"((?:[^"\\]|\\.)*)"$')
+    _missing = re.compile(r"No such file or directory|file not found")
+    _extra: dict = {}
+
+    def available(self):
+        return shutil.which("gcc") is not None or shutil.which("g++") is not None
+
+    def owns(self, path):
+        return path.endswith(self.suffixes)
+
+    def is_test(self, path):
+        return False
+
+    def test_named(self, path):
+        return False
+
+    @classmethod
+    def _tool(cls, path: str) -> str:
+        return "gcc" if path.endswith(".c") else "g++"
+
+    @classmethod
+    def _flags(cls, tool: str) -> list:
+        """The diagnostics flags this compiler understands (clang under the name gcc knows fewer)."""
+        if tool not in cls._extra:
+            want = ["-fdiagnostics-column-unit=byte", "-fdiagnostics-parseable-fixits"]
+            ok = []
+            for flag in want:
+                try:
+                    r = subprocess.run([tool, flag, "-fsyntax-only", "-x", "c", os.devnull],
+                                       capture_output=True, timeout=10)
+                    if r.returncode == 0:
+                        ok.append(flag)
+                except (OSError, subprocess.SubprocessError):
+                    pass
+            cls._extra[tool] = ok
+        return cls._extra[tool]
+
+    def _units(self, snap: Path, changed) -> list:
+        """The translation units to compile: the changed ones, and those that include a changed header."""
+        units = [c for c in changed if c.endswith(self.UNITS) and (snap / c).is_file()]
+        headers = {Path(c).name for c in changed if c.endswith(self.suffixes) and not c.endswith(self.UNITS)}
+        if headers:
+            inc = re.compile(r'#\s*include\s*["<](?:[^">]*/)?(' + "|".join(map(re.escape, sorted(headers))) + r')[">]')
+            seen = 0
+            for f in sorted(snap.rglob("*")):
+                if seen > 4000 or len(units) >= self.MAX_UNITS:
+                    break
+                if f.suffix not in self.UNITS or not f.is_file() or ".git" in f.parts:
+                    continue
+                seen += 1
+                rel = f.relative_to(snap).as_posix()
+                try:
+                    if rel not in units and inc.search(f.read_text(errors="replace")):
+                        units.append(rel)
+                except OSError:
+                    pass
+        return units[:self.MAX_UNITS]
+
+    @staticmethod
+    def _database(root: Path) -> dict:
+        """{source path relative to the project: (directory, arguments)} from compile_commands.json."""
+        for cand in ("compile_commands.json", "build/compile_commands.json"):
+            try:
+                data = json.loads((root / cand).read_text())
+            except (OSError, ValueError):
+                continue
+            out = {}
+            for e in data if isinstance(data, list) else []:
+                try:
+                    d = Path(e["directory"])
+                    f = (d / e["file"]).resolve()
+                    args = e.get("arguments") or shlex.split(e["command"])
+                    out[f.relative_to(root.resolve()).as_posix()] = (d, list(args))
+                except (KeyError, ValueError, TypeError):
+                    continue
+            return out
+        return {}
+
+    def check_cmd(self, root, snap, cache, changed=()):
+        units = self._units(snap, changed)
+        if not units:
+            return None
+        db, cmds = self._database(root), []
+        real = str(root.resolve())
+        for u in units:
+            tool = self._tool(u)
+            if shutil.which(tool) is None:
+                continue
+            flags = ["-fsyntax-only", "-fdiagnostics-color=never", "-fmessage-length=0", *self._flags(tool)]
+            if u in db:
+                d, args = db[u]
+                keep, skip = [], False
+                for a in args[1:]:
+                    if skip:
+                        skip = False
+                    elif a in ("-o", "-MF", "-MT", "-MQ"):
+                        skip = True
+                    elif a in ("-c", "-MD", "-MMD", "-MP") or a.endswith(Path(u).name):
+                        continue
+                    else:                 # paths into the working tree become paths into the copy
+                        keep.append(a.replace(real if real in a else str(root), str(snap), 1))
+                where = Path(str(d.resolve()).replace(real, str(snap), 1))
+                where.mkdir(parents=True, exist_ok=True)
+                cmds.append(["env", "-C", str(where), tool, *keep, *flags, str(snap / u)])
+            else:
+                inc = ["-I.", f"-I{Path(u).parent.as_posix()}"] + (["-Iinclude"] if (snap / "include").is_dir() else [])
+                cmds.append([tool, "-Wall", "-Wextra", *inc, *flags, u])
+        return cmds or None
+
+    def env_key(self, root):
+        try:
+            db = hashlib.sha1((root / "compile_commands.json").read_bytes()).hexdigest()[:10]
+        except OSError:
+            db = ""
+        return f"{os.environ.get('CPATH', '')}|{db}"
+
+    def parse_check(self, out, snap):
+        res, lines_of = [], {}
+
+        def content(rel):
+            if rel not in lines_of:
+                try:
+                    lines_of[rel] = (snap / rel).read_bytes().splitlines(keepends=True)
+                except OSError:
+                    lines_of[rel] = []
+            return lines_of[rel]
+
+        byte_cols = "-fdiagnostics-column-unit=byte" in self._flags("gcc" if shutil.which("gcc") else "g++")
+        for line in out.splitlines():
+            fx = self._fixit.match(line)
+            if fx and res:
+                rel = _rel(fx.group(1), snap)
+                body = content(rel)
+                l1, c1, l2, c2 = (int(fx.group(i)) for i in (2, 3, 4, 5))
+                if 0 < l1 <= len(body) and 0 < l2 <= len(body):
+                    start = sum(len(x) for x in body[:l1 - 1]) + c1 - 1
+                    end = sum(len(x) for x in body[:l2 - 1]) + c2 - 1
+                    repl = fx.group(6).encode().decode("unicode_escape")
+                    last = res[-1]
+                    if not last.fixes and last.line == l1 and last.file == rel:
+                        res[-1] = replace(last, fixes=((rel, start, end, repl),))
+                continue
+            m = self._msg.match(line)
+            if not m:
+                continue
+            rel, n, col, level, text = _rel(m.group(1), snap), int(m.group(2)), int(m.group(3) or 0), m.group(4), m.group(5)
+            if level == "note":
+                if res:
+                    last = res[-1]
+                    res[-1] = replace(last, notes=(*last.notes, f"{n}행: {text}"))
+                continue
+            if rel.startswith(("/", "..")):
+                continue                                    # a system header
+            body = content(rel)
+            if col and byte_cols and 0 < n <= len(body):
+                col = _byte_col_to_char(body[n - 1], col)
+            flag = re.search(r"\s*\[(-W[^\]]+)\]$", text)
+            if flag:
+                text = text[:flag.start()]
+            unsure = level == "fatal error" and bool(self._missing.search(text))
+            res.append(Finding(rel, n, flag.group(1) if flag else "error", text,
+                               "warning" if level == "warning" else "error", col, 0, (), (), unsure))
+        return res
+
+
+class Java(Adapter):
+    """Java, by javac alone: the changed files and the files that name a changed class, with the
+    source roots (found from the package declarations) on the source path. No build tool is run, so
+    a library the project gets from Maven or Gradle is not there; a file that needs one has no
+    result, which is said."""
+    name, tool, marker, suffixes = "java", "javac", None, (".java",)
+    MAX_FILES = 30
+    _msg = re.compile(r"^(.+?\.java):(\d+): (error|warning): (.+)$")
+    _missing = re.compile(r"^package \S+ does not exist$|^cannot access \S+$")
+    _pkg = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.M)
+
+    def available(self):
+        return shutil.which("javac") is not None
+
+    def is_test(self, path):
+        return False
+
+    def test_named(self, path):
+        return False
+
+    def _root_of(self, snap: Path, rel: str) -> str:
+        """The source root of a file: its directory with the package's directories taken off."""
+        try:
+            m = self._pkg.search((snap / rel).read_text(errors="replace"))
+        except OSError:
+            m = None
+        d = Path(rel).parent
+        if m:
+            parts = m.group(1).split(".")
+            if d.parts[-len(parts):] == tuple(parts):
+                d = Path(*d.parts[:-len(parts)]) if len(d.parts) > len(parts) else Path(".")
+        return d.as_posix()
+
+    def check_cmd(self, root, snap, cache, changed=()):
+        files = [c for c in changed if c.endswith(".java") and (snap / c).is_file()]
+        if not files:
+            return None
+        names = {Path(c).stem for c in changed if c.endswith(".java")}
+        roots = sorted({self._root_of(snap, f) for f in files})
+        word = re.compile(r"\b(" + "|".join(map(re.escape, sorted(names))) + r")\b")
+        for r in roots:                                     # who else names a changed class
+            for f in sorted((snap / r).rglob("*.java")):
+                if len(files) >= self.MAX_FILES:
+                    break
+                rel = f.relative_to(snap).as_posix()
+                try:
+                    if rel not in files and word.search(f.read_text(errors="replace")):
+                        files.append(rel)
+                except OSError:
+                    pass
+        out = Path(cache) / "classes"
+        return ["javac", "-proc:none", "-Xlint:all", "-encoding", "UTF-8", "-implicit:none", "-d", str(out),
+                "-sourcepath", os.pathsep.join(roots), *files]
+
+    def parse_check(self, out, snap):
+        res = []
+        lines = out.splitlines()
+        for i, line in enumerate(lines):
+            m = self._msg.match(line)
+            if not m:
+                continue
+            rel, n, level, text = _rel(m.group(1), snap), int(m.group(2)), m.group(3), m.group(4)
+            col, notes = 0, []
+            for later in lines[i + 1:i + 8]:
+                if self._msg.match(later):
+                    break
+                if re.match(r"^\s*\^\s*$", later):
+                    col = later.index("^") + 1
+                elif re.match(r"^\s+(symbol|location|required|found|reason):", later):
+                    notes.append(" ".join(later.split()))
+            lint = re.match(r"^\[(\w[\w-]*)\] ", text)
+            res.append(Finding(rel, n, lint.group(1) if lint else "error", text, level, col, 0, tuple(notes), (),
+                               bool(self._missing.match(text))))
+        # A file missing one of its libraries is not understood at all: nothing in it is a finding.
+        lost = {f.file for f in res if f.unsure}
+        return [replace(f, unsure=f.unsure or f.file in lost) for f in res]
+
+
+ADAPTERS = [Go(), JS(), Rust(), CFamily(), Java()]
 CHECK_ONLY = [PyTypes()]

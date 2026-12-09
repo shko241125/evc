@@ -160,7 +160,10 @@ def test_go_a_new_compile_error_blocks_and_names_the_file_it_breaks(make):
     assert {e.file for e in errs} == {"report/report.go", "cart/cart_test.go"}      # callers nobody edited
     assert all(any("고치지 않았다" in line for line in e.detail) for e in errs)
     assert errs[0].gate == "block"
-    assert "regress" in kinds(r)            # and the pre-change tests no longer build
+    # The pre-change tests no longer build either. That is the compile error's consequence,
+    # said once as a note, not a second block.
+    assert "regress" not in kinds(r)
+    assert any(d.symbol.startswith("<unbuilt") for d in r["_diags"])
 
 
 @needs_go

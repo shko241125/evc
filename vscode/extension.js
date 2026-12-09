@@ -481,7 +481,7 @@ function activate(context) {
   const sub = (d) => context.subscriptions.push(d);
   const python = { language: 'python', scheme: 'file' };
   // Findings appear in every language evc checks; per-function lenses exist where calls are compared (Python).
-  const checked = ['python', 'go', 'typescript', 'typescriptreact', 'javascript', 'javascriptreact']
+  const checked = ['python', 'go', 'typescript', 'typescriptreact', 'javascript', 'javascriptreact', 'rust', 'c', 'cpp', 'java']
     .map((language) => ({ language, scheme: 'file' }));
 
   sub(vscode.languages.registerCodeLensProvider(python, {
@@ -504,7 +504,8 @@ function activate(context) {
   };
   // Disk changes cover saves from this editor and edits made by anything else (an agent, git).
   const watcher = vscode.workspace.createFileSystemWatcher(
-    '**/{*.py,*.pyi,*.go,*.ts,*.tsx,*.mts,*.cts,*.js,*.jsx,*.mjs,*.cjs,go.mod,package.json,tsconfig.json}');
+    '**/{*.py,*.pyi,*.go,*.ts,*.tsx,*.mts,*.cts,*.js,*.jsx,*.mjs,*.cjs,*.rs,*.c,*.h,*.cc,*.cpp,*.cxx,*.hpp,*.java,*.awk,'
+    + '*.contract.json,go.mod,package.json,tsconfig.json,Cargo.toml,compile_commands.json,evc.toml}');
   sub(watcher);
   sub(watcher.onDidChange(changedOnDisk));
   sub(watcher.onDidCreate(changedOnDisk));

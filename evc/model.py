@@ -28,6 +28,18 @@ KINDS = {
 }
 
 
+# What stands behind a finding. The level says what the finding does (inform, ask, block); this
+# says what it is made of. Raising a level does not turn a guess into a proof.
+#   tool        the language's own compiler or checker said so, and did not before the change
+#   observed    a run showed it, and showed it again when the run was repeated
+#   measured    counted after the same test ran twice (what was left behind)
+#   structural  read from the change itself; nothing was run
+#   absent      there is no evidence, and that is the finding
+EVIDENCE = {"syntax": "tool", "compile": "tool", "suspect": "tool", "regress": "observed", "crash": "observed",
+            "pinned": "observed", "changed": "observed", "leak": "measured", "growth": "measured",
+            "integrity": "structural", "policy": "structural", "unverified": "absent", "note": ""}
+
+
 @dataclass
 class Diag:
     kind: str
@@ -40,6 +52,10 @@ class Diag:
     at_line: bool = True                   # False: `line` is only where to show it, not the text at fault
     level: str = ""                        # advise | restrict | enforce, set by the policy; "" = the kind's default
     files: list = field(default_factory=list)     # other files the finding is about (a failing test, the changed code)
+    tool_code: str = ""                    # the checking tool's own code for it (E0382, TS2322, -Wformat)
+    col: int = 0                           # 1-based character columns on `line`, if the tool gave them
+    end_col: int = 0
+    fix: list = field(default_factory=list)       # [{file, start, end, replacement}] byte offsets; the tool's own proposal
 
     @property
     def severity(self):
@@ -65,7 +81,7 @@ class Diag:
         level = self.level or {v: k for k, v in GATE_OF_LEVEL.items()}[self.gate]
         return dict(asdict(self), level=level, severity=self.severity, gate=self.gate, id=self.id,
                     fingerprint=self.fingerprint, code=CODES[self.kind][0], rule=self.kind,
-                    help=advice(self.kind, self.gate, self.id),
+                    help=advice(self.kind, self.gate, self.id), evidence=EVIDENCE.get(self.kind, ""),
                     # what whoever reads this may do about it; an agent follows the list, not the prose
                     actions=ACTIONS[self.gate] if self.kind != "note" else [])
 

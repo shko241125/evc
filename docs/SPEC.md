@@ -38,21 +38,23 @@
 
 확장은 language server를 거치지 않고 `evc check --json`을 직접 실행한다. 진단 외에 함수별 요약과 줄 증거가 필요하고, npm 의존성을 두지 않기 위해서다.
 
-## 3. 보고 형식 (schema 4)
+## 3. 보고 형식 (schema 5)
 
 `evc check --json`의 출력이다.
 
 ```
-schema       3
+schema       5
 root         저장소 루트의 절대 경로
 head         HEAD의 커밋 id
 seconds      검사에 걸린 시간
 stats        changed_files, functions, compared, unchanged, behavior, acknowledged,
              carriers, scope(all|selected), base_cached, base_seconds, head_seconds
              compilers{도구: {base, head, new, seconds}}, languages{언어: {level, tests, failing, ...}}
-             policy{profile, source, suppressed, off}, balance{tests, candidates, leak, growth}
-diagnostics  [{kind, rule, level, gate, severity, actions[], file, line, message, detail[], related[],
-               symbol, id, fingerprint, code, help, at_line}]
+             policy{profile, source, suppressed, off, expired}, balance{tests, candidates, leak, growth}
+             contracts{regression, existing, fixed, unchanged, unverified}, execution{mode, held[]}
+diagnostics  [{kind, rule, level, gate, severity, actions[], evidence, file, line, col, end_col, message,
+               detail[], related[], symbol, id, fingerprint, code, tool_code, help, at_line,
+               fix[{file, start, end, replacement}]}]
 functions    [{file, qualname, line, status, new, compared, changed, carriers,
                failing_tests[], witnesses[], changed_lines{executed[], missed[], unknown[]}}]
 removed      [{file, qualname}]   HEAD에는 있고 지금은 없는 함수. qualname이 null이면 파일 전체
@@ -167,6 +169,23 @@ diff의 줄이 아니라 구문 트리를 비교해 정한다. 주석, 빈 줄, 
 - 구문 오류(`syntax`)는 `gofmt -e`와 `node --check`(`.js`·`.mjs`·`.cjs`)로 본다. HEAD의 내용도 같은 검사에 걸리면 내지 않는다. `testdata/` 아래의 Go 파일은 보지 않는다. 의존성에 변환 도구(react, babel, vite 등)가 있는 프로젝트에서는 `node --check`를 쓰지 않는다. JSX는 node가 읽지 못해도 오류가 아니다. TypeScript의 구문 오류는 `tsc`가 `compile`로 낸다.
 - git이 무시하는 의존성 디렉터리(`node_modules`)는 사본에 symlink로 건다.
 
+**Rust (Cargo).** 컴파일러 다리는 `cargo check --message-format=json --all-targets`, 테스트 다리는 `cargo test --no-fail-fast --tests`다(문서 테스트는 이름에 줄 번호가 들어가 돌리지 않는다). 두 사본이 빌드 디렉터리 하나(`.evc/cache/cargo-target`)를 같이 써서 의존성은 한 번만 컴파일한다. cargo는 파일 시각으로 다시 빌드할지를 정하므로, 실행 전에 사본의 소스 시각을 지금으로 올린다. 오류는 `compile`, 경고는 `suspect`(알림)다.
+
+Rust의 단위 테스트는 코드 파일 안에 있다(`#[cfg(test)]`). 그래서 고친 코드 파일이 고친 테스트를 같이 가져온다. 변경 쪽 사본을 만들 때, 고친 파일의 테스트 모듈을 HEAD의 것으로 되돌려 넣는다(파일에 테스트 모듈이 전후 각각 하나일 때). 그렇게 돌린 변경 전 테스트가 실패하면, 변경이 그 테스트의 본문도 고쳤을 때는 `pinned`, 아니면 `regress`다. HEAD의 테스트가 변경 뒤 코드로는 빌드되지 않으면 변경이 고친 테스트로 돌리고 그 사실을 `pinned`로 묻는다.
+
+**C, C++, Java: 파일 단위.** 이 언어들은 evc가 읽는 프로젝트 파일이 없다. 저장소 전체가 프로젝트 하나이고, 빌드 도구를 돌리지 않는다.
+
+- C, C++: 고친 번역 단위와, 고친 헤더를 `#include`하는 번역 단위(이름으로 찾고 20개까지)를 `gcc`/`g++ -fsyntax-only`로 하나씩 본다. `compile_commands.json`(저장소 루트나 `build/`)에 그 파일이 있으면 그 플래그를 쓰고, 작업 트리를 가리키는 경로는 사본을 가리키게 바꾼다. 없으면 파일의 디렉터리, 저장소 루트, `include/`가 include 경로다.
+- Java: 고친 파일과, 같은 소스 루트에서 고친 클래스의 이름을 쓰는 파일(30개까지)을 `javac -proc:none -Xlint:all -implicit:none`으로 본다. 소스 루트는 `package` 선언에서 찾는다.
+- **판정 불가.** 도구가 헤더나 라이브러리를 찾지 못해 끝까지 읽지 못한 파일(`No such file or directory`, `package ... does not exist`)에는 결과가 없다. 그 파일의 메시지는 오류로도 "새 오류 없음"으로도 세지 않고, `note`로 "이 파일에는 컴파일 검사 결과가 없다"고 말한다.
+- 이 언어들에는 테스트 다리가 없다. 행동의 증거는 계약(4.4절)에서만 나온다.
+
+**도구가 한 말을 버리지 않는다.** 발견은 도구의 코드(`tool_code`: `E0382`, `TS2322`, `-Wunused-variable`), 문자 단위 열(`col`, `end_col`), 도구의 덧말(rustc의 라벨과 help, gcc의 note, javac의 symbol/location)을 싣는다. 도구가 기계로 적용할 수 있다고 한 수정(rustc의 `MachineApplicable`, gcc의 fix-it)은 `fix`에 바이트 위치와 함께 싣는다.
+
+**`evc fix`.** `fix`가 달린 발견을 모아 변경의 사본에 적용하고 같은 컴파일 검사를 다시 돌린다. 그 발견이 사라지고 새 발견이 없으면 "확인됨"이다. 여럿을 함께 적용해 확인되지 않으면 하나씩 따로 확인한다. `--apply`가 있을 때만 확인된 것을 작업 트리에 쓴다. "확인됨"은 컴파일러가 받아들인다는 뜻뿐이다. rustc가 move 뒤 사용에 제안하는 `.clone()`은 확인되지만 동작이 의도와 같은지는 테스트가 말한다.
+
+**컴파일 오류의 결과는 두 번 세지 않는다.** 컴파일 다리가 새 오류를 보고했고 그 때문에 변경 전 테스트(또는 계약)를 변경 쪽에서 실행하지 못했으면, 그 테스트들은 `regress`가 아니라 `note` 하나다.
+
 ## 4.2 단계와 정책
 
 구현은 `evc/policy.py`다. 발견의 종류 하나하나가 규칙이고, 규칙마다 단계가 있다.
@@ -217,11 +236,33 @@ memory_growth = { ratio = 1.5, bytes = 100000 }
 
 **`evc rules`.** 규칙마다 세 주체의 단계와 출처를 보여 준다. `--stats`는 이 저장소에서 규칙별로 발견이 몇 번 났고 사람이 몇 번 풀었는지(`evc ack`)를 센다(`.evc/history.json`).
 
+**예외의 만료.** `# evc: allow(leak) until=2027-03-31 이유`처럼 이유 앞에 끝 날짜를 둘 수 있다. 그날이 지나면 예외는 가리지 못하고, 다시 나온 발견에 "예외가 2027-03-31에 만료됐다"가 붙는다. 읽을 수 없는 날짜의 예외는 쓰지 않는다. 날짜를 고치는 것은 주석을 고치는 것이므로 새 예외이고, `policy`로 사람이 확인한다.
+
+**실행 범위.** evc가 검사하면서 프로젝트의 무엇을 실행해도 되는가. 단계가 "발견이 무엇을 하는가"라면 이것은 "검사기가 무엇을 하는가"다.
+
+| 값 | 실행하는 것 |
+| --- | --- |
+| `run` (기본) | 변경 전 테스트, 계약, 컴파일러 |
+| `static` | 프로젝트의 코드를 실행하지 않는다. 테스트, 계약, 호출 비교, 자원 수지를 보류한다. 프로젝트의 빌드 코드를 실행하는 컴파일 검사(cargo의 build.rs와 proc macro, 플러그인을 설정한 mypy)도 보류한다. gcc, javac(`-proc:none`), go vet, tsc는 돈다 |
+| `isolated` | 격리 제공자 안에서만 실행한다. 제공자가 아직 없으므로 지금은 `static`과 같은 것을 보류한다 |
+
+HEAD의 `evc.toml`의 `[execution] mode`, 환경 변수 `EVC_EXECUTION`, `evc check --static`/`--execution`으로 정하고, 더 좁은 쪽이 이긴다. 읽을 수 없는 값은 가장 좁게 본다. 보류한 것은 `note` 하나와 `stats.execution.held`에 적고, 계약 사례는 `unverified`로 남는다. 보류한 검사는 통과로 세지 않는다. 작업 트리에서 범위를 넓히는 것은 규칙을 낮추는 것과 같이 `policy`다. `static`은 격리가 아니다. evc가 시작하는 실행을 줄일 뿐이다.
+
+**증거의 종류.** 발견마다 `evidence`가 있다. 단계를 올려도 추정이 증명이 되지 않으므로 단계와 따로 적는다.
+
+| `evidence` | 뜻 | 종류 |
+| --- | --- | --- |
+| `tool` | 언어의 컴파일러나 검사기가 변경 뒤에만 그렇게 말했다 | syntax, compile, suspect |
+| `observed` | 실행이 보였고, 다시 실행해도 보였다 | regress, crash, pinned, changed |
+| `measured` | 같은 테스트를 두 번 돌린 뒤에 세었다 | leak, growth |
+| `structural` | 변경 자체에서 읽었다. 아무것도 실행하지 않았다 | integrity, policy |
+| `absent` | 증거가 없다는 것이 발견이다 | unverified |
+
 ## 4.3 자원 수지: `leak`과 `growth` (Python)
 
 변경 전 테스트가 끝난 뒤에 남는 것을 두 버전에서 재고, 변경 쪽에서 늘어난 것만 보고한다.
 
-1. **싸게 센다.** 기준 실행과 변경 실행 모두에서 테스트마다 한 번씩 열린 파일 기술자(소켓 포함), 스레드, 아직 실행 중인 자식 프로세스, RSS를 센다. 한 테스트의 끝이 다음 테스트의 시작이다. 파일·스레드·자식이 남은 것으로 보일 때만 쓰레기 수집을 하고 다시 센다. 메모리 블록 수(`sys.getallocatedblocks`)는 힙이 크면 느려지므로, 첫 호출의 비용을 재서 1개, 8개, 64개 테스트마다 한 번만 잰다.
+1. **싸게 센다.** 기준 실행과 변경 실행 모두에서 테스트마다 한 번씩 열린 파일 기술자(소켓 포함), 스레드, 아직 실행 중인 자식 프로세스, RSS를 센다. 한 테스트의 끝이 다음 테스트의 시작이다. 파일·스레드·자식이 남은 것으로 보일 때만 쓰레기 수집을 하고 다시 센다. 메모리 블록 수(`sys.getallocatedblocks`)는 힙이 크면 느려지므로 1개, 8개, 64개 테스트마다 한 번만 잰다. 그 간격은 첫 호출 때의 힙 크기(블록 150만 개, 1200만 개)로 정한다. 호출에 걸린 시간으로 정하지 않는다. 판정이 기계의 부하에 따라 달라지면 안 되기 때문이다.
 2. **후보를 고른다.** 두 버전 모두에서 통과한 테스트 가운데, 변경 쪽에서 파일·스레드·자식이 더 남았거나 메모리가 눈에 띄게 더 남은 것이다. 같은 모양의 실행끼리 비교한다. 0에서 자르지 않는다. 앞선 테스트가 연 것을 닫던 테스트(−1)가 더는 닫지 않으면(0) 후보다. 많으면 차이가 큰 40개까지만 본다.
 3. **다시, 자세히 잰다.** 후보만 골라 두 버전에서 돌리되, **테스트 하나를 같은 프로세스에서 두 번** 실행하고 두 번째 실행이 남긴 것을 잰다. 처음 쓸 때 만들어 두고 계속 쓰는 것(로그 파일, 풀, 한 번 채우는 캐시)은 두 번째에는 다시 남지 않는다. 호출할 때마다 열고 잊는 것은 다시 남는다. 앞뒤로 쓰레기 수집을 강제하고, 새로 생긴 스레드와 자식 프로세스가 스스로 끝나기를 2초까지 기다리고, `tracemalloc`으로 남는 바이트와 할당한 줄을 잰다.
 4. **`leak`은 한 번 더 잰다.** 3번에서 남는 것이 늘어난 테스트만 같은 방법으로 다시 잰다. 두 번 모두 늘어난 항목만 남긴다. 차단으로 이어질 수 있는 판정이기 때문이다.
@@ -233,6 +274,33 @@ memory_growth = { ratio = 1.5, bytes = 100000 }
 **보지 못하는 것.** 테스트가 지나지 않는 경로. 참조가 사라져 곧 닫힌 파일(CPython은 참조가 없어진 파일을 바로 닫는다). 잠금처럼 운영체제 자원이 아닌 것. 한 번만 남는 것(전역에 처음 한 번 열어 두는 파일은 의도한 것과 구별할 수 없다). 여러 테스트가 함께 쓰는 fixture의 정리 과정에서 남는 것은 `note`까지만 간다. Python 할당자 밖의 메모리(`mmap`, C 확장의 버퍼). import 시점에 열린 것. `/proc`이 없는 운영체제에서는 자식 프로세스를 세지 못한다.
 
 `evc`가 돌린 테스트가 남긴 프로세스는 실행이 끝날 때 프로세스 그룹째 정리한다.
+
+## 4.4 계약
+
+구현은 `evc/contracts.py`다. 테스트가 없는 단일 파일 프로그램에 입력과 기대값 몇 개를 붙여 두는 방법이다. 파일 형식은 InlineContracts와 같아서 같은 파일을 두 도구가 읽는다.
+
+```json
+{"profile": "c", "anchor": "n <", "description": "0 이상 10 미만인 정수만 허용한다.",
+ "cases": [{"input": "9", "expected": true}, {"input": "10", "expected": false}]}
+```
+
+`range.c`의 계약은 `range.c.contract.json`이다. 사례는 1~20개, `input`은 문자열, `expected`는 true/false(프로그램이 `true`나 `false`를 출력해야 한다) 또는 문자열(출력 전체와 같아야 한다)이다. `profile`이 없으면 확장자로 정한다. 내장 프로필은 python, node, awk, c, cpp, rust, go, java이고, 저장소의 파일이 실행 프로그램을 고르지 못한다.
+
+**기준은 HEAD의 계약이다.** 그 계약의 사례를 변경 전 코드와 변경 뒤 코드에 각각 넣는다.
+
+| 변경 전 | 변경 뒤 | 결과 |
+| --- | --- | --- |
+| 기대와 같다 | 다르다, 또는 답이 없다(비정상 종료, 시간 초과, 답이 아닌 출력) | `regress`(강제). 그 사례의 기대값을 이 변경이 고쳤거나 사례를 지웠으면 `pinned`(제한) |
+| 기대와 다르다 | 다르다 | `note`. 이 변경이 만든 것이 아니다 |
+| 기대와 다르다 | 같다 | 고쳐짐. `stats.contracts.fixed`에 센다 |
+| 답이 없다 | 무엇이든 | `unverified`. 변경 전에 맞았는지 알 수 없다 |
+
+- 어긋난 사례는 양쪽에서 한 번 더 실행한다. 다시 실행해 결과가 달라지면 `regress`가 아니라 `unverified`다(재현되는 것만 센다).
+- 계약에서 사례가 사라지거나 기대값이 바뀌거나 계약 파일이 삭제되면 `integrity`(제한)다. 아무것도 실행하지 않고 판정하므로 편집 직후 경로에도 나온다.
+- 변경이 새로 더한 계약은 그 변경의 증거가 아니다. 다음 commit부터 기준이 된다.
+- 표시 위치는 `anchor`가 변경 뒤 코드에 한 줄만 있으면 그 줄, 아니면 변경이 건드린 첫 줄이다.
+- 컴파일 다리가 이미 보고한 파일을 빌드하지 못한 것은 `note`다. 컴파일 다리가 없는 경우(Cargo 밖의 `.rs`, `go.mod` 밖의 `.go`)에는 빌드 실패가 곧 "답이 없다"이다.
+- 실행: 입력은 인자 하나로 전달하고 셸을 거치지 않는다. 사례마다 빈 임시 디렉터리, 최소 환경(PATH와 도구가 자기 상태를 찾는 데 필요한 변수), 사례당 2초, 묶음당 15초, 빌드 20초, 출력 64KiB. 격리가 아니다. 프로젝트의 테스트와 같은 권한으로 돈다.
 
 ## 5. 함수 상태
 
@@ -333,11 +401,12 @@ memory_growth = { ratio = 1.5, bytes = 100000 }
 
 ## 8. 하지 않는 것
 
-- 코드를 고치거나 제안하지 않는다.
+- 스스로 수정을 만들지 않는다. 컴파일러가 낸 제안을 전하고, 요청하면 그것이 컴파일되는지 확인해 적용할 뿐이다(`evc fix`).
 - 스스로 타입을 검사하거나 lint를 하지 않는다. 프로젝트의 컴파일러와 타입 검사기를 변경 전후로 돌려 차이만 전한다(4.1절).
 - 의도를 추정하지 않는다. LLM을 쓰지 않는다.
 - 테스트를 만들지 않는다. 변경과 함께 새로 쓴 테스트는 실행하지 않는다.
-- 저장소의 코드를 격리하지 않는다.
+- 저장소의 코드를 격리하지 않는다. 실행 범위 `static`은 실행을 줄일 뿐이다.
+- C, C++, Java의 빌드 도구(CMake, Maven, Gradle)를 돌리지 않는다. 저장하지 않은 편집기 버퍼를 검사하지 않는다.
 
 **알려진 한계.**
 
@@ -371,6 +440,10 @@ memory_growth = { ratio = 1.5, bytes = 100000 }
 | 4.2절과 4.3절: 두 번째 독립 검토가 찾은 결함 17건의 재현 | `tests/test_policy.py`와 `tests/test_resources.py`의 `test_review_*` |
 | 자원 결함 8종: Rust와 Python | `bench/resources.py`. `results/resources.md` |
 | 남의 코드에서의 소요 시간과 오탐 (Python) | `evc0/trial_inline.py` (실제 커밋 재생). `results/trial_inline/` |
-| 남의 코드에서의 Go, TypeScript | **미확인**. 직접 만든 예제에서만 확인했다 |
+| 4.1절의 Rust, C, C++, Java, `evc fix`; 4.2절의 예외 만료, 실행 범위, `evidence`; 4.4절 계약 | `tests/test_v4.py` (31개) |
+| 언어별: 정상 편집, 컴파일 오류, 컴파일러가 받아들인 틀린 변경 | `bench/languages.py`. `results/languages.md` |
+| InlineContracts의 examples가 그대로 동작하는가 | 손으로 확인(7개 프로필에서 입력 10의 회귀). 그 저장소의 파일을 복사해 두지는 않았다 |
+| 남의 코드에서의 Go, TypeScript, Rust, C, C++, Java | **미확인**. 직접 만든 예제에서만 확인했다 |
+| clang, MSVC, Maven·Gradle·CMake 프로젝트 | **미확인**. gcc 13, javac 21, cargo 1.97에서만 돌렸다 |
 | 실제 Claude Code 세션 안에서의 hook | **미확인** |
 | 데스크톱 VS Code, Cursor, Neovim | **미확인** |

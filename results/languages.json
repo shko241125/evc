@@ -1,0 +1,218 @@
+{
+ "runs": 5,
+ "platform": "linux",
+ "rows": [
+  {
+   "name": "c",
+   "available": true,
+   "evidence": "계약",
+   "cases": {
+    "clean": {
+     "direct_exit": 0,
+     "evc": [],
+     "blocked": false,
+     "as_expected": true,
+     "direct_ms": 14.9,
+     "evc_ms": 121.0
+    },
+    "native_error": {
+     "direct_exit": 1,
+     "evc": [
+      "compile"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 13.3,
+     "evc_ms": 57.9
+    },
+    "wrong": {
+     "direct_exit": 0,
+     "evc": [
+      "regress"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 16.2,
+     "evc_ms": 265.8
+    }
+   }
+  },
+  {
+   "name": "c++",
+   "available": true,
+   "evidence": "계약",
+   "cases": {
+    "clean": {
+     "direct_exit": 0,
+     "evc": [],
+     "blocked": false,
+     "as_expected": true,
+     "direct_ms": 206.6,
+     "evc_ms": 570.3
+    },
+    "native_error": {
+     "direct_exit": 1,
+     "evc": [
+      "compile",
+      "suspect"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 206.3,
+     "evc_ms": 489.8
+    },
+    "wrong": {
+     "direct_exit": 0,
+     "evc": [
+      "regress"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 203.4,
+     "evc_ms": 1224.2
+    }
+   }
+  },
+  {
+   "name": "java",
+   "available": true,
+   "evidence": "계약",
+   "cases": {
+    "clean": {
+     "direct_exit": 0,
+     "evc": [],
+     "blocked": false,
+     "as_expected": true,
+     "direct_ms": 499.4,
+     "evc_ms": 1442.3
+    },
+    "native_error": {
+     "direct_exit": 1,
+     "evc": [
+      "compile"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 578.1,
+     "evc_ms": 1158.0
+    },
+    "wrong": {
+     "direct_exit": 0,
+     "evc": [
+      "regress"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 543.7,
+     "evc_ms": 2600.4
+    }
+   }
+  },
+  {
+   "name": "rust",
+   "available": true,
+   "evidence": "변경 전 테스트",
+   "cases": {
+    "clean": {
+     "direct_exit": 0,
+     "evc": [],
+     "blocked": false,
+     "as_expected": true,
+     "direct_ms": 47.6,
+     "evc_ms": 247.2
+    },
+    "native_error": {
+     "direct_exit": 101,
+     "evc": [
+      "compile"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 94.9,
+     "evc_ms": 237.5
+    },
+    "wrong": {
+     "direct_exit": 0,
+     "evc": [
+      "regress"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 64.2,
+     "evc_ms": 676.4
+    }
+   }
+  },
+  {
+   "name": "go",
+   "available": true,
+   "evidence": "변경 전 테스트",
+   "cases": {
+    "clean": {
+     "direct_exit": 0,
+     "evc": [],
+     "blocked": false,
+     "as_expected": true,
+     "direct_ms": 103.2,
+     "evc_ms": 392.5
+    },
+    "native_error": {
+     "direct_exit": 1,
+     "evc": [
+      "compile"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 131.4,
+     "evc_ms": 264.4
+    },
+    "wrong": {
+     "direct_exit": 0,
+     "evc": [
+      "regress"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 101.2,
+     "evc_ms": 795.6
+    }
+   }
+  },
+  {
+   "name": "typescript",
+   "available": true,
+   "evidence": "변경 전 테스트",
+   "cases": {
+    "clean": {
+     "direct_exit": 0,
+     "evc": [],
+     "blocked": false,
+     "as_expected": true,
+     "direct_ms": 478.2,
+     "evc_ms": 667.8
+    },
+    "native_error": {
+     "direct_exit": 2,
+     "evc": [
+      "compile",
+      "regress"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 505.7,
+     "evc_ms": 993.0
+    },
+    "wrong": {
+     "direct_exit": 0,
+     "evc": [
+      "regress"
+     ],
+     "blocked": true,
+     "as_expected": true,
+     "direct_ms": 489.6,
+     "evc_ms": 949.8
+    }
+   }
+  }
+ ]
+}

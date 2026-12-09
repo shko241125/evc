@@ -1,0 +1,21 @@
+error[C0003]: load: 이 변경 뒤에는 변경 전 테스트 1개가 끝나도 자원이 남는다: 열린 파일 +1
+ --> shop/report.py:4
+  |
+4 | def load(path):
+  | ^^^^^^^^^^^^^^^ 이 변경 뒤에 테스트가 끝나도 자원이 남는다
+  |
+  = tests/test_report.py::test_total: 열린 파일 0 → 1
+  = 테스트를 한 번 더 돌릴 때마다 남는 양이다. 스레드와 프로세스는 2초를 기다린 뒤에 센 것이다
+  = 참조: tests/test_report.py:6  입력을 운반한 테스트 test_total
+  = help: 연 것을 범위 구문(with, try/finally)으로 닫는다. 스레드와 프로세스는 끝날 때까지 기다린다.
+  = leak · id af9c7b52 · 설명: evc explain C0003
+
+info[N0002]: load: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)
+ --> shop/report.py:4
+  |
+4 | def load(path):
+  | ^^^^^^^^^^^^^^^ 실행 증거 없음
+  = help: 이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다
+  = unverified · id e8c8e1ba · 설명: evc explain N0002
+
+evc: FAIL. 차단 1, 확인 필요 0, 참고 1. 변경 함수 1개 중 동작 비교 0개 (결과 같음 0개). 2.13초

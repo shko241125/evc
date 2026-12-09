@@ -1,0 +1,15 @@
+정책: 기본값 (HEAD에 evc.toml 없음)
+규칙              코드      사람        agent     CI        출처
+syntax            E0001     enforce   enforce   enforce   기본값
+compile           E0002     enforce   enforce   enforce   기본값
+regress           E0003     enforce   enforce   enforce   기본값
+crash             E0004     enforce   enforce   enforce   기본값
+leak (R2)         C0003     restrict  enforce   enforce   기본값
+pinned            C0001     restrict  restrict  restrict  기본값
+integrity         C0002     restrict  restrict  restrict  기본값
+policy (R11)      C0004     restrict  restrict  restrict  기본값
+changed           N0001     advise    advise    advise    기본값
+growth (R3)       N0005     advise    advise    advise    기본값
+unverified        N0002     advise    advise    advise    기본값
+suspect           N0004     advise    advise    advise    기본값
+남는 메모리의 한도: 1.5배 그리고 100000바이트 이상 늘 때 보고

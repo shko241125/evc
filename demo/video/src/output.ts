@@ -1,0 +1,117 @@
+// Generated from captured/*.txt: the unedited output of the evc 0.5.0 CLI.
+// Scenes show line ranges of these; nothing here is written by hand.
+
+export const leak_human: string[] = [
+  "confirm[C0003]: load: 이 변경 뒤에는 변경 전 테스트 1개가 끝나도 자원이 남는다: 열린 파일 +1",
+  " --> shop/report.py:4",
+  "  |",
+  "4 | def load(path):",
+  "  | ^^^^^^^^^^^^^^^ 이 변경 뒤에 테스트가 끝나도 자원이 남는다",
+  "  |",
+  "  = tests/test_report.py::test_total: 열린 파일 0 → 1",
+  "  = 테스트를 한 번 더 돌릴 때마다 남는 양이다. 스레드와 프로세스는 2초를 기다린 뒤에 센 것이다",
+  "  = 참조: tests/test_report.py:6  입력을 운반한 테스트 test_total",
+  "  = help: 연 것을 범위 구문(with, try/finally)으로 닫는다. 스레드와 프로세스는 끝날 때까지 기다린다. 의도한 것이면(연결 풀) 사람이 직접 `evc ack af9c7b52`",
+  "  = leak · id af9c7b52 · 설명: evc explain C0003",
+  "",
+  "info[N0002]: load: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+  " --> shop/report.py:4",
+  "  |",
+  "4 | def load(path):",
+  "  | ^^^^^^^^^^^^^^^ 실행 증거 없음",
+  "  = help: 이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+  "  = unverified · id e8c8e1ba · 설명: evc explain N0002",
+  "",
+  "evc: CONFIRM. 차단 0, 확인 필요 1, 참고 1. 변경 함수 1개 중 동작 비교 0개 (결과 같음 0개). 4.69초",
+  "     의도한 변경이면 사람이 직접: evc ack <id>"
+];
+
+export const leak_agent: string[] = [
+  "error[C0003]: load: 이 변경 뒤에는 변경 전 테스트 1개가 끝나도 자원이 남는다: 열린 파일 +1",
+  " --> shop/report.py:4",
+  "  |",
+  "4 | def load(path):",
+  "  | ^^^^^^^^^^^^^^^ 이 변경 뒤에 테스트가 끝나도 자원이 남는다",
+  "  |",
+  "  = tests/test_report.py::test_total: 열린 파일 0 → 1",
+  "  = 테스트를 한 번 더 돌릴 때마다 남는 양이다. 스레드와 프로세스는 2초를 기다린 뒤에 센 것이다",
+  "  = 참조: tests/test_report.py:6  입력을 운반한 테스트 test_total",
+  "  = help: 연 것을 범위 구문(with, try/finally)으로 닫는다. 스레드와 프로세스는 끝날 때까지 기다린다.",
+  "  = leak · id af9c7b52 · 설명: evc explain C0003",
+  "",
+  "info[N0002]: load: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+  " --> shop/report.py:4",
+  "  |",
+  "4 | def load(path):",
+  "  | ^^^^^^^^^^^^^^^ 실행 증거 없음",
+  "  = help: 이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+  "  = unverified · id e8c8e1ba · 설명: evc explain N0002",
+  "",
+  "evc: FAIL. 차단 1, 확인 필요 0, 참고 1. 변경 함수 1개 중 동작 비교 0개 (결과 같음 0개). 2.13초"
+];
+
+export const rules: string[] = [
+  "정책: 기본값 (HEAD에 evc.toml 없음)",
+  "규칙              코드      사람        agent     CI        출처",
+  "syntax            E0001     enforce   enforce   enforce   기본값",
+  "compile           E0002     enforce   enforce   enforce   기본값",
+  "regress           E0003     enforce   enforce   enforce   기본값",
+  "crash             E0004     enforce   enforce   enforce   기본값",
+  "leak (R2)         C0003     restrict  enforce   enforce   기본값",
+  "pinned            C0001     restrict  restrict  restrict  기본값",
+  "integrity         C0002     restrict  restrict  restrict  기본값",
+  "policy (R11)      C0004     restrict  restrict  restrict  기본값",
+  "changed           N0001     advise    advise    advise    기본값",
+  "growth (R3)       N0005     advise    advise    advise    기본값",
+  "unverified        N0002     advise    advise    advise    기본값",
+  "suspect           N0004     advise    advise    advise    기본값",
+  "남는 메모리의 한도: 1.5배 그리고 100000바이트 이상 늘 때 보고"
+];
+
+export const exception: string[] = [
+  "error[C0003]: load: 이 변경 뒤에는 변경 전 테스트 1개가 끝나도 자원이 남는다: 열린 파일 +1",
+  " --> shop/report.py:4",
+  "  |",
+  "4 | def load(path):  # evc: allow(leak) 연결을 재사용한다",
+  "  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 이 변경 뒤에 테스트가 끝나도 자원이 남는다",
+  "  |",
+  "  = tests/test_report.py::test_total: 열린 파일 0 → 1",
+  "  = 테스트를 한 번 더 돌릴 때마다 남는 양이다. 스레드와 프로세스는 2초를 기다린 뒤에 센 것이다",
+  "  = 참조: tests/test_report.py:6  입력을 운반한 테스트 test_total",
+  "  = help: 연 것을 범위 구문(with, try/finally)으로 닫는다. 스레드와 프로세스는 끝날 때까지 기다린다.",
+  "  = leak · id af9c7b52 · 설명: evc explain C0003",
+  "",
+  "confirm[C0004]: 이 변경이 예외를 새로 만든다: allow(leak) 연결을 재사용한다. 가리는 코드: def load(path):",
+  " --> shop/report.py:4",
+  "  |",
+  "4 | def load(path):  # evc: allow(leak) 연결을 재사용한다",
+  "  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 이 변경이 자신에게 적용될 규칙을 건드린다",
+  "  |",
+  "  = 예외는 주석과 그것이 가리는 코드의 짝이다. 같은 주석이라도 가리는 코드가 달라지면 새 예외다",
+  "  = 예외는 그 줄의 조언·제한 단계 발견을 가린다. 강제 단계는 가리지 못한다",
+  "  = help: 규칙을 낮추거나 예외를 두는 것이 의도라면 사람이 직접 `evc ack dfae6640`. 아니면 되돌린다",
+  "  = policy · id dfae6640 · 설명: evc explain C0004",
+  "",
+  "info[N0002]: load: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+  " --> shop/report.py:4",
+  "  |",
+  "4 | def load(path):  # evc: allow(leak) 연결을 재사용한다",
+  "  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 실행 증거 없음",
+  "  = help: 이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+  "  = unverified · id e8c8e1ba · 설명: evc explain N0002",
+  "",
+  "evc: FAIL. 차단 1, 확인 필요 1, 참고 1. 변경 함수 1개 중 동작 비교 0개 (결과 같음 0개). 1.93초",
+  "     의도한 변경이면 사람이 직접: evc ack <id>"
+];
+
+export const fixed: string[] = [
+  "info[N0002]: total: 호출은 있었지만 비교하지 못했다 (입력이 달라진 호출 0, 불안정한 호출 1)",
+  " --> shop/report.py:9",
+  "  |",
+  "9 | def total(path):",
+  "  | ^^^^^^^^^^^^^^^^ 실행 증거 없음",
+  "  = help: 이 코드를 실행하는 테스트를 먼저 커밋해 두면 다음 변경부터 비교된다",
+  "  = unverified · id ac6e95cc · 설명: evc explain N0002",
+  "",
+  "evc: ok. 차단 0, 확인 필요 0, 참고 1. 변경 함수 1개 중 동작 비교 0개 (결과 같음 0개). 1.39초"
+];

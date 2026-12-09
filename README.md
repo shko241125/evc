@@ -55,6 +55,10 @@ unverified = "restrict"
 
 PoC다. 여섯 번 개정했다([CHANGELOG.md](CHANGELOG.md)). Python 쪽은 자동 테스트, 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. Go와 TypeScript 쪽은 직접 만든 예제와 자동 테스트로만 확인했다. vitest와 jest는 실제로 실행해 보지 못했다. 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서도 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
 
+## 데모 영상
+
+[30초 데모 (0.5.0, 한국어 자막)](demo/evc-0.5.0-demo.mp4): 테스트가 끝나도 남는 파일 핸들을 찾고, 같은 발견이 사람에게는 확인, 에이전트에게는 차단이 되며, 예외 주석이 다시 확인 대상이 되는 과정. 화면의 터미널 내용은 실제 CLI 출력이다. 만드는 법은 [demo/video](demo/video/README.md).
+
 ## 빨리 써 보기
 
 ```bash

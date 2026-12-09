@@ -1,6 +1,7 @@
 """Command line.
 
     evc check              evidence about the uncommitted change (exit 1 if something blocks)
+    evc explain <code>     what a finding means, how it was decided, why it blocks or does not
     evc ack <id>           a human confirms an intended change (confirm[...] findings only)
     evc watch              re-check on save; output feeds an editor problem matcher
     evc lsp                language server on stdio
@@ -16,7 +17,7 @@ import signal
 import sys
 from pathlib import Path
 
-from . import behavior, engine, hooks, render, watch as watch_mod
+from . import behavior, engine, explain as explain_mod, hooks, render, watch as watch_mod
 from .gitio import repo_root
 
 
@@ -32,9 +33,20 @@ def cmd_check(a):
     report = engine.check(root, budget=a.budget, with_behavior=not a.no_behavior)
     if a.json:
         print(json.dumps({k: v for k, v in report.items() if k != "_diags"}, indent=1, ensure_ascii=False))
-    else:
+    elif a.short:
         print(render.text(report))
+    else:
+        print(render.rich(report, color=sys.stdout.isatty()))
     return 1 if any(d.gate == "block" for d in report["_diags"]) else 0
+
+
+def cmd_explain(a):
+    text = explain_mod.explain(a.code)
+    if text is None:
+        print(f"evc: {a.code}: 모르는 코드다. 아는 코드: " + ", ".join(f"{c} ({k})" for k, (c, _, _) in explain_mod.CODES.items()))
+        return 2
+    print(text)
+    return 0
 
 
 def cmd_ack(a):
@@ -98,6 +110,9 @@ def main(argv=None):
     p.add_argument("--fast", "--no-behavior", dest="no_behavior", action="store_true",
                    help="only the checks that run no tests (under a second)")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--short", action="store_true", help="one line per finding")
+    p = sub.add_parser("explain")
+    p.add_argument("code", help="a code (E0003) or a kind (regress)")
     p = sub.add_parser("ack")
     p.add_argument("ids", nargs="*")
     p.add_argument("--clear", action="store_true")
@@ -122,6 +137,8 @@ def main(argv=None):
 
     if a.cmd == "check":
         return cmd_check(a)
+    if a.cmd == "explain":
+        return cmd_explain(a)
     if a.cmd == "ack":
         return cmd_ack(a)
     if a.cmd == "init":

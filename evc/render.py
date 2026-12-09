@@ -1,11 +1,81 @@
 """Turn a report into text for people, for editors and for agents."""
 from __future__ import annotations
 
+from pathlib import Path
+
+from .explain import CODES
 from .model import Diag
 
-LABEL = {"syntax": "error[syntax]", "regress": "error[regress]", "crash": "error[crash]",
+LABEL = {"syntax": "error[syntax]", "compile": "error[compile]", "regress": "error[regress]", "crash": "error[crash]",
          "pinned": "confirm[pinned]", "integrity": "confirm[integrity]",
-         "changed": "changed", "unverified": "unverified", "note": "note"}
+         "changed": "changed", "unverified": "unverified", "suspect": "suspect", "note": "note"}
+
+
+HEAD_WORD = {"block": "error", "confirm": "confirm", "inform": "info"}
+COLOR = {"block": "31", "confirm": "33", "inform": "36"}
+
+
+def _source_line(root, d: Diag):
+    if d.line < 1:
+        return None
+    try:
+        line = (Path(root) / d.file).read_text(errors="replace").splitlines()[d.line - 1].rstrip().expandtabs(4)
+    except (OSError, IndexError):
+        return None
+    return line if len(line) <= 160 else line[:157] + "..."
+
+
+def rich(report, color=False) -> str:
+    """One finding the way a compiler prints an error: what, where, the line itself, the evidence,
+    what to do about it."""
+    def paint(s, code):
+        return f"\033[1;{code}m{s}\033[0m" if color else s
+
+    out = []
+    for d in report["_diags"]:
+        code, label, advice = CODES[d.kind]
+        gate = d.gate
+        out.append(f"{paint(f'{HEAD_WORD[gate]}[{code}]', COLOR[gate])}: {d.message}")
+        src = _source_line(report["root"], d) if d.kind != "note" and d.at_line else None
+        gutter = " " * len(str(d.line))
+        out.append(f"{gutter}--> {d.file}:{d.line}")
+        if src is not None and src.strip():
+            lead = len(src) - len(src.lstrip())
+            out += [f"{gutter} |", f"{d.line} | {src}",
+                    f"{gutter} | {' ' * lead}{paint('^' * max(1, len(src.strip())), COLOR[gate])} {label}".rstrip()]
+        if d.detail or d.related:
+            out.append(f"{gutter} |")
+        out += [f"{gutter} = {x}" for x in d.detail]
+        out += [f"{gutter} = 참조: {r['file']}:{r['line']}  {r['message']}" for r in d.related]
+        if advice:
+            out.append(f"{gutter} = help: {advice.format(id=d.id)}")
+        if d.kind != "note":
+            out.append(f"{gutter} = {d.kind} · id {d.id} · 설명: evc explain {code}")
+        out.append("")
+    out.append(_summary(report))
+    return "\n".join(out)
+
+
+def _summary(report) -> str:
+    diags: list[Diag] = report["_diags"]
+    st = report["stats"]
+    blocks = sum(d.gate == "block" for d in diags)
+    confirms = sum(d.gate == "confirm" for d in diags)
+    informs = sum(d.gate == "inform" for d in diags)
+    head = "FAIL" if blocks else ("CONFIRM" if confirms else "ok")
+    parts = [f"evc: {head}. 차단 {blocks}, 확인 필요 {confirms}, 참고 {informs}."]
+    if st["functions"]:
+        parts.append(f"변경 함수 {st['functions']}개 중 동작 비교 {st['compared']}개 (결과 같음 {st['unchanged']}개).")
+    for tool, c in (st.get("compilers") or {}).items():
+        parts.append(f"{tool}: 새 오류 {c['new']}건 (변경 전부터 {c['base']}건).")
+    for name, l in (st.get("languages") or {}).items():
+        if "tests" in l:
+            parts.append(f"{name}: 변경 전 테스트 {l['tests']}개 중 실패 {l.get('failing', 0)}개.")
+    parts.append(f"{report['seconds']}초")
+    s = " ".join(parts)
+    if confirms:
+        s += "\n     의도한 변경이면 사람이 직접: evc ack <id>"
+    return s
 
 
 def text(report, verbose=True) -> str:

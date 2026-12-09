@@ -76,7 +76,7 @@ def cache_dir(root: Path, sha: str) -> Path:
     return root / ".evc" / "cache" / sha[:12]
 
 
-GENERATED_SUFFIXES = (".py", ".pyi", ".so", ".pyd")
+GENERATED_SUFFIXES = (".py", ".pyi", ".so", ".pyd", ".go", ".ts", ".tsx", ".js", ".mjs", ".cjs")
 
 
 def generated_files(root: Path, limit: int = 200) -> list[str]:
@@ -124,9 +124,31 @@ def _fresh_copy(src: Path, dst: Path) -> Path:
     return dst
 
 
-def snapshot_head(root: Path, sha: str, changes, withhold) -> Path:
+def run_cmd(cmd, cwd: Path, budget: float, env: dict | None = None) -> dict:
+    """Run a tool with a time limit, in its own process group so that nothing outlives a cancelled check."""
+    t0 = time.time()
+    p = subprocess.Popen(cmd, cwd=cwd, env={**os.environ, **(env or {})}, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, errors="replace", start_new_session=True)
+    _children.add(p.pid)
+    truncated, out = False, ""
+    try:
+        out, _ = p.communicate(timeout=max(2.0, budget))
+    except subprocess.TimeoutExpired:
+        truncated = True
+        for sig, wait in ((signal.SIGINT, 5), (signal.SIGKILL, None)):
+            try:
+                os.killpg(p.pid, sig)
+                out, _ = p.communicate(timeout=wait)
+                break
+            except (subprocess.TimeoutExpired, ProcessLookupError):
+                out = ""
+    _children.discard(p.pid)
+    return dict(out=out or "", rc=p.returncode, truncated=truncated, s=round(time.time() - t0, 2))
+
+
+def snapshot_head(root: Path, sha: str, changes, withhold, name: str = "head") -> Path:
     """HEAD plus the uncommitted changes, except the paths in `withhold` (the test side of the change)."""
-    d = _fresh_copy(snapshot_base(root, sha), cache_dir(root, sha) / "head")
+    d = _fresh_copy(snapshot_base(root, sha), cache_dir(root, sha) / name)
     for status, path in changes:
         if path in withhold:
             continue

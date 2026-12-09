@@ -177,7 +177,7 @@ class Repo {
       }
     }
     this.realRoot = realRoot;
-    // A commit, checkout or reset changes what "the uncommitted change" is without touching a .py file.
+    // A commit, checkout or reset changes what "the uncommitted change" is without touching a source file.
     // The reflog is appended on commit, checkout, reset and merge, and on nothing evc itself does.
     // (The index is no use as a signal: even `git status` may rewrite it.)
     try {
@@ -373,7 +373,8 @@ class UI {
         const uri = repo.uri(d.file);
         const line = Math.max(0, d.line - 1);
         const diag = new vscode.Diagnostic(new vscode.Range(line, 0, line, 400),
-          d.message + ((d.detail || []).length ? '\n' + d.detail.join('\n') : ''), SEVERITY[d.severity]);
+          d.message + ((d.detail || []).length ? '\n' + d.detail.join('\n') : '') + (d.help ? '\nhelp: ' + d.help : ''),
+          SEVERITY[d.severity]);
         diag.source = 'evc';
         diag.code = `${d.kind}:${d.id}`;
         if ((d.related || []).length) {
@@ -479,12 +480,15 @@ function activate(context) {
   const ui = new UI(context);
   const sub = (d) => context.subscriptions.push(d);
   const python = { language: 'python', scheme: 'file' };
+  // Findings appear in every language evc checks; per-function lenses exist where calls are compared (Python).
+  const checked = ['python', 'go', 'typescript', 'typescriptreact', 'javascript', 'javascriptreact']
+    .map((language) => ({ language, scheme: 'file' }));
 
   sub(vscode.languages.registerCodeLensProvider(python, {
     onDidChangeCodeLenses: ui.lensChanged.event,
     provideCodeLenses: (doc) => ui.provideCodeLenses(doc),
   }));
-  sub(vscode.languages.registerCodeActionsProvider(python, {
+  sub(vscode.languages.registerCodeActionsProvider(checked, {
     provideCodeActions: (doc, range, ctx) => ui.provideCodeActions(doc, range, ctx),
   }, { providedCodeActionKinds: [vscode.CodeActionKind.QuickFix] }));
   sub(vscode.workspace.registerTextDocumentContentProvider('evc-report', {
@@ -499,7 +503,8 @@ function activate(context) {
     if (repo) repo.schedule();
   };
   // Disk changes cover saves from this editor and edits made by anything else (an agent, git).
-  const watcher = vscode.workspace.createFileSystemWatcher('**/*.py');
+  const watcher = vscode.workspace.createFileSystemWatcher(
+    '**/{*.py,*.pyi,*.go,*.ts,*.tsx,*.mts,*.cts,*.js,*.jsx,*.mjs,*.cjs,go.mod,package.json,tsconfig.json}');
   sub(watcher);
   sub(watcher.onDidChange(changedOnDisk));
   sub(watcher.onDidCreate(changedOnDisk));

@@ -19,7 +19,7 @@ python3 vscode/package_vsix.py
 ```
 
 ```bash
-code --install-extension vscode/evc-0.3.0.vsix
+code --install-extension vscode/evc-0.4.0.vsix
 ```
 
 VS Code, Cursor, VSCodium, code-server처럼 VS Code 확장을 받는 편집기에서 쓸 수 있다.

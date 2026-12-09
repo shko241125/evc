@@ -116,7 +116,7 @@ def check_test_file(path: str, base_src: str | None, head_src: str | None, moved
         if name not in head:
             if name not in moved_to:
                 out.append(Diag("integrity", path, min(b.node.lineno, last), f"테스트 {name} 이(가) 삭제됐다",
-                                symbol=name))
+                                symbol=name, at_line=False))
             continue
         h = head[name]
         if h.asserts < b.asserts:

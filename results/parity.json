@@ -1,0 +1,466 @@
+{
+ "faults": [
+  [
+   "F1",
+   "틀린 타입을 돌려준다 (테스트가 지나는 경로)"
+  ],
+  [
+   "F2",
+   "틀린 타입을 돌려준다 (테스트가 지나지 않는 경로)"
+  ],
+  [
+   "F3",
+   "함수의 매개변수를 늘리고 호출하는 쪽은 그대로 둔다"
+  ],
+  [
+   "F4",
+   "계산이 틀린다 (테스트가 지나는 경로)"
+  ],
+  [
+   "F5",
+   "출력이 달라진다 (테스트가 지나지 않는 경로)"
+  ],
+  [
+   "F6",
+   "빈 입력을 막던 검사를 지운다"
+  ],
+  [
+   "F7",
+   "값이 없을 수 있는 결과를 확인 없이 쓴다"
+  ],
+  [
+   "F8",
+   "계산을 바꾸고 테스트의 기대값도 맞춰 고친다"
+  ]
+ ],
+ "results": {
+  "rust": {
+   "F1": {
+    "verdict": "compile",
+    "by": "cargo check",
+    "seconds": 0.13,
+    "note": "E0308"
+   },
+   "F2": {
+    "verdict": "compile",
+    "by": "cargo check",
+    "seconds": 0.11,
+    "note": "E0308"
+   },
+   "F3": {
+    "verdict": "compile",
+    "by": "cargo check",
+    "seconds": 0.08,
+    "note": "E0061"
+   },
+   "F4": {
+    "verdict": "test",
+    "by": "cargo test",
+    "seconds": 0.36,
+    "note": ""
+   },
+   "F5": {
+    "verdict": "silent",
+    "by": "cargo test",
+    "seconds": 0.29,
+    "note": ""
+   },
+   "F6": {
+    "verdict": "test",
+    "by": "cargo test",
+    "seconds": 0.37,
+    "note": ""
+   },
+   "F7": {
+    "verdict": "compile",
+    "by": "cargo check",
+    "seconds": 0.09,
+    "note": "E0609"
+   },
+   "F8": {
+    "verdict": "silent",
+    "by": "cargo test",
+    "seconds": 0.32,
+    "note": ""
+   }
+  },
+  "python": {
+   "F1": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 0.97,
+    "plain_tests": "fail",
+    "codes": [
+     "E0003",
+     "N0001",
+     "N0004"
+    ]
+   },
+   "F2": {
+    "verdict": "inform",
+    "kinds": [
+     "suspect",
+     "unverified"
+    ],
+    "seconds": 0.45,
+    "plain_tests": "pass",
+    "codes": [
+     "N0002",
+     "N0004"
+    ]
+   },
+   "F3": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 0.9,
+    "plain_tests": "fail",
+    "codes": [
+     "E0003",
+     "N0002",
+     "N0004"
+    ]
+   },
+   "F4": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 1.33,
+    "plain_tests": "fail",
+    "codes": [
+     "E0003",
+     "N0001"
+    ]
+   },
+   "F5": {
+    "verdict": "inform",
+    "kinds": [
+     "unverified"
+    ],
+    "seconds": 0.51,
+    "plain_tests": "pass",
+    "codes": [
+     "N0002"
+    ]
+   },
+   "F6": {
+    "verdict": "block",
+    "kinds": [
+     "crash"
+    ],
+    "seconds": 0.85,
+    "plain_tests": "pass",
+    "codes": [
+     "E0004"
+    ]
+   },
+   "F7": {
+    "verdict": "inform",
+    "kinds": [
+     "suspect"
+    ],
+    "seconds": 0.89,
+    "plain_tests": "pass",
+    "codes": [
+     "N0004"
+    ]
+   },
+   "F8": {
+    "verdict": "confirm",
+    "kinds": [
+     "pinned"
+    ],
+    "seconds": 0.86,
+    "plain_tests": "pass",
+    "codes": [
+     "C0001",
+     "N0001"
+    ]
+   }
+  },
+  "python+mypy": {
+   "F1": {
+    "verdict": "block",
+    "kinds": [
+     "compile",
+     "regress"
+    ],
+    "seconds": 0.84,
+    "plain_tests": "fail",
+    "codes": [
+     "E0002",
+     "E0003",
+     "N0001"
+    ]
+   },
+   "F2": {
+    "verdict": "block",
+    "kinds": [
+     "compile"
+    ],
+    "seconds": 0.52,
+    "plain_tests": "pass",
+    "codes": [
+     "E0002",
+     "N0002"
+    ]
+   },
+   "F3": {
+    "verdict": "block",
+    "kinds": [
+     "compile",
+     "regress"
+    ],
+    "seconds": 0.88,
+    "plain_tests": "fail",
+    "codes": [
+     "E0002",
+     "E0003",
+     "N0002"
+    ]
+   },
+   "F4": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 1.4,
+    "plain_tests": "fail",
+    "codes": [
+     "E0003",
+     "N0001"
+    ]
+   },
+   "F5": {
+    "verdict": "inform",
+    "kinds": [
+     "unverified"
+    ],
+    "seconds": 0.5,
+    "plain_tests": "pass",
+    "codes": [
+     "N0002"
+    ]
+   },
+   "F6": {
+    "verdict": "block",
+    "kinds": [
+     "crash"
+    ],
+    "seconds": 0.94,
+    "plain_tests": "pass",
+    "codes": [
+     "E0004"
+    ]
+   },
+   "F7": {
+    "verdict": "block",
+    "kinds": [
+     "compile"
+    ],
+    "seconds": 1.02,
+    "plain_tests": "pass",
+    "codes": [
+     "E0002"
+    ]
+   },
+   "F8": {
+    "verdict": "confirm",
+    "kinds": [
+     "pinned"
+    ],
+    "seconds": 0.88,
+    "plain_tests": "pass",
+    "codes": [
+     "C0001",
+     "N0001"
+    ]
+   }
+  },
+  "typescript": {
+   "F1": {
+    "verdict": "block",
+    "kinds": [
+     "compile",
+     "regress"
+    ],
+    "seconds": 0.85,
+    "plain_tests": "fail",
+    "codes": [
+     "E0002",
+     "E0003"
+    ]
+   },
+   "F2": {
+    "verdict": "block",
+    "kinds": [
+     "compile"
+    ],
+    "seconds": 0.61,
+    "plain_tests": "pass",
+    "codes": [
+     "E0002",
+     "N0002"
+    ]
+   },
+   "F3": {
+    "verdict": "block",
+    "kinds": [
+     "compile"
+    ],
+    "seconds": 0.57,
+    "plain_tests": "pass",
+    "codes": [
+     "E0002"
+    ]
+   },
+   "F4": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 0.86,
+    "plain_tests": "fail",
+    "codes": [
+     "E0003"
+    ]
+   },
+   "F5": {
+    "verdict": "inform",
+    "kinds": [
+     "unverified"
+    ],
+    "seconds": 0.6,
+    "plain_tests": "pass",
+    "codes": [
+     "N0002"
+    ]
+   },
+   "F6": {
+    "verdict": "silent",
+    "kinds": [],
+    "seconds": 0.55,
+    "plain_tests": "pass",
+    "codes": []
+   },
+   "F7": {
+    "verdict": "block",
+    "kinds": [
+     "compile"
+    ],
+    "seconds": 0.55,
+    "plain_tests": "pass",
+    "codes": [
+     "E0002"
+    ]
+   },
+   "F8": {
+    "verdict": "confirm",
+    "kinds": [
+     "pinned"
+    ],
+    "seconds": 0.77,
+    "plain_tests": "pass",
+    "codes": [
+     "C0001"
+    ]
+   }
+  },
+  "go": {
+   "F1": {
+    "verdict": "block",
+    "kinds": [
+     "compile",
+     "regress"
+    ],
+    "seconds": 0.47,
+    "plain_tests": "fail",
+    "codes": [
+     "E0002",
+     "E0003"
+    ]
+   },
+   "F2": {
+    "verdict": "block",
+    "kinds": [
+     "compile",
+     "regress"
+    ],
+    "seconds": 0.48,
+    "plain_tests": "fail",
+    "codes": [
+     "E0002",
+     "E0003"
+    ]
+   },
+   "F3": {
+    "verdict": "block",
+    "kinds": [
+     "compile",
+     "regress"
+    ],
+    "seconds": 0.45,
+    "plain_tests": "fail",
+    "codes": [
+     "E0002",
+     "E0003"
+    ]
+   },
+   "F4": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 0.77,
+    "plain_tests": "fail",
+    "codes": [
+     "E0003"
+    ]
+   },
+   "F5": {
+    "verdict": "inform",
+    "kinds": [
+     "unverified"
+    ],
+    "seconds": 0.29,
+    "plain_tests": "pass",
+    "codes": [
+     "N0002"
+    ]
+   },
+   "F6": {
+    "verdict": "block",
+    "kinds": [
+     "regress"
+    ],
+    "seconds": 0.74,
+    "plain_tests": "fail",
+    "codes": [
+     "E0003"
+    ]
+   },
+   "F7": {
+    "verdict": "silent",
+    "kinds": [],
+    "seconds": 0.42,
+    "plain_tests": "pass",
+    "codes": []
+   },
+   "F8": {
+    "verdict": "confirm",
+    "kinds": [
+     "pinned"
+    ],
+    "seconds": 0.78,
+    "plain_tests": "pass",
+    "codes": [
+     "C0001"
+    ]
+   }
+  }
+ }
+}

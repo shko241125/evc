@@ -2,24 +2,48 @@
 
 커밋되지 않은 코드 변경에 대해 **실행으로 확인한 사실**을, 일이 벌어지는 자리(에이전트의 작업 흐름, 편집기의 해당 줄)에 놓는 도구다. LLM을 쓰지 않는다.
 
+두 가지를 HEAD와 변경에 각각 묻고 차이만 보고한다. 프로젝트의 컴파일러가 받아들이는가, 그리고 변경 전 테스트가 여전히 통과하는가.
+
 ```
-error[crash] src/cart/core.py:35  average_unit_price: 기준 버전에서 정상이던 입력이 예외를 낸다 (테스트는 통과한다)
-    입력 {'items': '[Item(price=10, qty=0)]'}
-    기준 0
-    변경 raises ZeroDivisionError: integer division or modulo by zero
-confirm[pinned] src/cart/core.py:27  변경 전 테스트 1개가 실패하고, 이 변경은 그 테스트도 고쳤다: test_total_bulk. ...
-changed src/cart/core.py:27  total: 기록된 호출 6개 중 1개에서 결과가 달라졌다
-    입력 {'items': '[Item(price=100, qty=12), Item(price=50, qty=3)]'}  기준 1350  변경 1230
-unverified src/cart/report.py:14  export_csv: 변경 전 테스트가 이 함수를 실행하지 않는다. 동작을 비교할 수 없다
+error[E0002]: not enough arguments in call to cart.Label
+ --> report/report.go:6
+  |
+6 |     return cart.Label(it)
+  |     ^^^^^^^^^^^^^^^^^^^^^ 변경 전에는 없던 오류
+  |
+  = 검사 도구: go vet
+  = 이 파일은 고치지 않았다. 다른 파일의 변경이 이 오류를 만들었다
+  = help: 오류를 고친다. 변경 전부터 있던 오류는 여기에 나오지 않는다
+  = compile · id c21e8075 · 설명: evc explain E0002
+
+error[E0004]: average_unit_price: 기준 버전에서 정상이던 입력이 예외를 낸다 (테스트는 통과한다)
+  --> src/cart/core.py:35
+   |
+35 | def average_unit_price(items):
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 같은 입력에서 이제 예외가 난다
+   |
+   = 입력 {'items': '[Item(price=10, qty=0)]'}
+   = 기준 0
+   = 변경 raises ZeroDivisionError: integer division or modulo by zero
+   = help: 위 입력을 다시 처리하게 고친다. 예외가 의도라면 그 입력을 검증하는 테스트를 고친다
+   = crash · id b3e12309 · 설명: evc explain E0004
 ```
 
 규칙은 하나다. **변경 전 테스트가 기준이다.** 변경과 함께 고친 테스트는 증거로 세지 않는다.
+
+| 언어 | 컴파일러가 새로 낸 오류 | 변경 전 테스트의 실패 | 실행되지 않은 고친 줄 | 호출 하나하나의 비교 |
+| --- | --- | --- | --- | --- |
+| Python | mypy (프로젝트가 설정한 경우) | pytest | 예 | 예 |
+| Go | `go vet` | `go test` | 예 | 아직 |
+| TypeScript, JavaScript | `tsc` | `node --test`, vitest, jest | `node --test`에서 | 아직 |
+
+목표는 주요 언어에서 Rust 컴파일러와 같거나 더 나은 검사 능력과 도움이다. 지금 어디까지 왔는지는 [docs/RESULTS.md](docs/RESULTS.md) 5절의 비교표에, 남은 일은 [docs/plan-v3-rust-parity.md](docs/plan-v3-rust-parity.md)에 있다.
 
 ![VS Code에서 본 evc](docs/img/vscode-inline.png)
 
 ## 상태
 
-최소 PoC다. 네 번 개정했다([CHANGELOG.md](CHANGELOG.md)). 자동 테스트(Python 41개, 확장 13개), 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. 측정 결과는 [docs/RESULTS.md](docs/RESULTS.md)에, 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서는 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
+PoC다. 다섯 번 개정했다([CHANGELOG.md](CHANGELOG.md)). Python 쪽은 자동 테스트, 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. Go와 TypeScript 쪽은 직접 만든 예제와 자동 테스트로만 확인했다. vitest와 jest는 실제로 실행해 보지 못했다. 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서도 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
 
 ## 빨리 써 보기
 
@@ -44,27 +68,31 @@ evc init --claude
 편집기에는 확장을 설치한다.
 
 ```bash
-python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.3.0.vsix
+python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.4.0.vsix
 ```
 
 ## 구성
 
 | 경로 | 내용 |
 | --- | --- |
-| `evc/` | MVP. 검사 엔진 하나와 표면 넷: `evc check`, Claude Code hook, `evc watch`(VS Code problem matcher), `evc lsp` |
+| `evc/` | 검사 엔진(`engine.py`는 Python, `langs.py`와 `outcomes.py`는 다른 언어)과 표면 넷: `evc check`, Claude Code hook, `evc watch`(VS Code problem matcher), `evc lsp` |
+| `bench/` | Rust를 기준선으로 한 비교 측정 |
 | `vscode/` | VS Code 확장. 밑줄, 함수 위 증거 한 줄, 줄 표시, 상태 표시줄, 빠른 수정 |
 | `tests/` | `evc/`의 end-to-end 테스트 |
 | `fixtures/` | 직접 만든 연습용 저장소 |
 | `evc0/` | 0단계 측정 장치. 실제 저장소 20개에서 가설을 잰 스파이크 |
 | `results/` | 측정 결과 원본 |
 | `microvm/` | 남의 코드를 격리 실행하는 microVM 이미지 빌드, 네트워크 스크립트 |
-| `docs/` | 동작 명세(`SPEC.md`), 측정 결과(`RESULTS.md`), 구현 계획서 v1(증거 컴파일러)과 v2(인라인 MVP) |
+| `docs/` | 동작 명세(`SPEC.md`), 측정 결과(`RESULTS.md`), 구현 계획서 v1(증거 컴파일러), v2(인라인 MVP), v3(여러 언어, Rust 기준선) |
 | [GUIDE.md](GUIDE.md) | 사용법, 2주 평가 방법, microVM 학습 안내 |
 
 ## 요구 사항
 
 - git, Linux 또는 macOS
-- 대상 프로젝트의 테스트를 돌리는 Python 3.12 이상과 pytest
+- `evc` 자체는 Python 3.12 이상에서 돈다
+- Python 프로젝트: 그 프로젝트의 테스트를 돌리는 Python 3.12 이상과 pytest
+- Go 프로젝트: 저장소 루트의 `go.mod`와 `go`
+- TypeScript, JavaScript 프로젝트: 저장소 루트의 `package.json`과 Node 22 이상
 - microVM을 쓰려면 KVM이 있는 x86_64 Linux와 Firecracker. KVM이 없으면 QEMU로 대체할 수 있다
 
 ## 테스트

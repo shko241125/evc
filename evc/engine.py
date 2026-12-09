@@ -19,8 +19,8 @@ from collections import defaultdict
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import behavior, integrity
-from .gitio import (changed_paths, head_hunks, head_sha, in_test_dir, is_conftest, named_like_test, show_head)
+from . import behavior, integrity, outcomes
+from .gitio import (changed_paths, git, head_hunks, head_sha, in_test_dir, is_conftest, named_like_test, show_head)
 from .model import Diag, sort_key
 from .units import Unit, diff_file
 
@@ -154,7 +154,15 @@ def check_file_fast(root: Path, path: str) -> list[Diag]:
     """Sub-second checks on one file: does it parse, and if it is a test file, was it weakened."""
     full = root / path
     if not path.endswith(".py"):
-        return []
+        try:
+            status = "D" if not full.is_file() else ("M" if show_head(root, path) is not None else "A")
+            diags = outcomes.fast(root, [(status, path)])
+            if not diags:
+                return []
+            kept, _ = drop_acked(diags, load_acks(root, head_sha(root)))
+            return kept
+        except (RuntimeError, OSError, subprocess.SubprocessError):
+            return []                  # no commit yet, a tool that hangs: the edit hook must stay quiet
     src = full.read_text(errors="replace") if full.is_file() else None
     base_src = show_head(root, path)
     if src is not None:
@@ -195,7 +203,12 @@ def _check(root: Path, budget: float, with_behavior: bool) -> dict:
     broken = {d.file for d in diags}
 
     side = {path: test_side(path, base_sources.get(path), sources.get(path)) for _, path in changes}
-    withhold = {p for p, is_test in side.items() if is_test}
+    status_of_path = {path: status for status, path in changes}
+    # Kept out of the changed copy the pre-change tests run in: the test side of the change. A new
+    # module that is not itself a test is let in even under a tests/ or testing/ directory: it cannot
+    # change what the old tests do, and the changed code may import it (app/testing/clock.py).
+    withhold = {p for p, is_test in side.items() if is_test and not (
+        status_of_path[p] == "A" and p.endswith(".py") and not named_like_test(p) and not is_conftest(p))}
 
     # --- the test side: was it weakened, and which pre-change tests did the change touch --------
     added_tests = set()
@@ -239,6 +252,16 @@ def _check(root: Path, budget: float, with_behavior: bool) -> dict:
         removed += [dict(file=path, qualname=q) for q in gone]
     stats["functions"] = len(units)
     functions = {f"{u.file}::{u.qualname}": _fn_record(u) for u in units}
+
+    # Other languages, and Python's type checker where the project uses one (evc/outcomes.py).
+    try:
+        diags += outcomes.check(root, sha, changes, budget, stats, full=with_behavior)
+    except Exception as e:
+        diags.append(Diag("note", changes[0][1] if changes else "", 1, f"검사 중 오류: {e!r}"[:300], symbol="<outcomes>"))
+    has_python = any(p.endswith(".py") for _, p in changes) or bool(
+        git(root, "ls-files", "--", "*.py", check=False).strip())
+    if not has_python:
+        units, wide = [], False            # no Python here: nothing for the Python engine to run
 
     src_broken = any(not side.get(p, False) for p in broken)
     if with_behavior and (units or wide) and not src_broken:

@@ -4,7 +4,15 @@
 
 ## 1. 범위와 용어
 
-대상은 git 저장소 하나, Python과 pytest다.
+대상은 git 저장소 하나다. 언어마다 답할 수 있는 질문의 수가 다르고, 그것을 단계로 부른다(4.1절).
+
+| 언어 | 단계 | 컴파일러 다리 | 테스트 다리 |
+| --- | --- | --- | --- |
+| Python | 3 | mypy (프로젝트가 설정한 경우) | pytest |
+| Go | 2 | `go vet ./...` | `go test` |
+| TypeScript, JavaScript | 2 (`node --test`), 1 (vitest, jest) | `tsc --noEmit` (`tsconfig.json`이 있는 경우) | `node --test`, vitest, jest |
+
+아래 3.1절부터 7절까지에서 "함수", "호출", "운반 테스트"가 나오는 규칙은 3단계 언어(Python)의 것이다. 다른 언어의 규칙은 4.1절에 있고, 관문과 "재현되는 실패만 센다", "건드렸다"의 뜻은 같다.
 
 | 용어 | 뜻 |
 | --- | --- |
@@ -41,11 +49,15 @@ head         HEAD의 커밋 id
 seconds      검사에 걸린 시간
 stats        changed_files, functions, compared, unchanged, behavior, acknowledged,
              carriers, scope(all|selected), base_cached, base_seconds, head_seconds
-diagnostics  [{kind, gate, severity, file, line, message, detail[], related[], symbol, id, fingerprint}]
+             compilers{도구: {base, head, new, seconds}}, languages{언어: {level, tests, failing, ...}}
+diagnostics  [{kind, gate, severity, file, line, message, detail[], related[], symbol, id, fingerprint,
+               code, help, at_line}]
 functions    [{file, qualname, line, status, new, compared, changed, carriers,
                failing_tests[], witnesses[], changed_lines{executed[], missed[], unknown[]}}]
 removed      [{file, qualname}]   HEAD에는 있고 지금은 없는 함수. qualname이 null이면 파일 전체
 ```
+
+`code`는 종류마다 고정된 코드다. `E0001` syntax, `E0002` compile, `E0003` regress, `E0004` crash, `C0001` pinned, `C0002` integrity, `N0001` changed, `N0002` unverified, `N0003` note, `N0004` suspect. `evc explain <코드>`가 판정 방법과 관문의 이유를 설명한다. `help`는 그 발견에 대해 할 일 한 줄이다. `at_line`이 거짓이면 `line`은 보여 줄 자리일 뿐 그 줄의 내용이 문제라는 뜻이 아니다(삭제된 테스트).
 
 `id`는 `kind`, `file`, `symbol`의 해시 앞 8자리다. 같은 자리의 같은 종류 발견은 실행마다 같은 id를 받는다. `fingerprint`는 메시지와 상세 내용의 해시로, 그 자리에서 **무엇이** 발견됐는지를 가린다. `witnesses`의 원소는 `{test, args, base, head, new_raise}`다.
 
@@ -76,6 +88,7 @@ diff의 줄이 아니라 구문 트리를 비교해 정한다. 주석, 빈 줄, 
 
 | kind | 조건 | 관문 | 위치 |
 | --- | --- | --- | --- |
+| `compile` | 프로젝트의 컴파일러나 타입 검사기가 HEAD에는 없던 오류를 낸다 (4.1절) | block | 오류가 난 줄. 고치지 않은 파일일 수 있다 |
 | `syntax` | 변경된 `.py` 파일이 파싱되지 않는다. 판정은 프로젝트의 Python으로 한다. HEAD에서도 파싱되지 않던 파일(템플릿, linter용 견본)은 내지 않는다 | block | 오류 줄 |
 | `regress` | 변경 전 테스트가 기준 버전에서 통과하고 변경 버전에서 통과하지 못하며, 변경이 그 테스트를 **건드리지 않았다** | block | 그 테스트가 실행한 첫 고친 함수. 없으면 변경의 첫 코드 파일 |
 | `pinned` | 위와 같되 변경이 그 테스트를 **건드렸다**. 또는 아래 `crash` 조건인데 운반 테스트를 건드렸다 | confirm | 같음 |
@@ -83,6 +96,7 @@ diff의 줄이 아니라 구문 트리를 비교해 정한다. 주석, 빈 줄, 
 | `integrity` | 테스트 함수가 사라졌다, assert 수가 줄었다, skip/xfail이 붙었다(함수·클래스·모듈 수준 `pytestmark`), 본문이 `return`이나 `pass`로 시작하게 바뀌었다, 테스트 파일이 삭제됐다 | confirm | 테스트 파일의 해당 줄 |
 | `changed` | 같은 입력의 호출 결과가 다르다. `crash`로 이미 보고한 호출은 뺀다 | inform | 함수 정의 줄 |
 | `unverified` | 고친 함수를 변경 전 테스트가 실행하지 않는다. 새 함수가 실행되지 않았다. 호출은 있었으나 비교하지 못했다. 고친 줄이 실행되지 않았다 | inform | 함수 정의 줄 또는 해당 줄 |
+| `suspect` | 프로젝트가 설정하지 않은 타입 검사기가 HEAD에는 없던 오류를 낸다 (4.1절) | inform | 오류가 난 줄 |
 | `note` | 검사 자체가 온전히 돌지 못했다(예산 초과, pytest 없음, 기준 버전에서 테스트가 하나도 실행되지 않음). 또는 한 번 실패한 테스트가 다시 돌리니 재현되지 않았다 | inform | 변경의 첫 코드 파일 |
 
 **"통과하지 못한다"의 정의.** 변경 버전에서 그 테스트가 실패했다. 또는 그 테스트의 파일이 수집(import)에 실패했다. 또는 pytest가 테스트를 실행하는 데까지 가지 못했다(종료 코드 2·3·4, 또는 보고가 하나도 없음). 마지막 경우 진단의 상세에 pytest 출력의 끝을 붙인다. 예산에 잘린 실행에서 결과가 없는 테스트는 "모름"이고 실패로 세지 않는다.
@@ -108,6 +122,49 @@ diff의 줄이 아니라 구문 트리를 비교해 정한다. 주석, 빈 줄, 
 **삭제와 이름 변경.** 테스트 파일이 삭제됐어도 그 테스트 이름이 변경이 새로 만든 테스트 파일에 모두 있으면 이름을 바꾼 것으로 보고 `integrity`를 내지 않는다.
 
 **확인(ack).** `evc ack <id>`는 `confirm` 항목만 받는다. `block` 항목의 id는 거절한다. 확인은 (HEAD, id, fingerprint)에 대해 기록된다. commit을 하면 모두 풀리고, 같은 자리에서 내용이 다른 발견이 나오면 다시 보인다.
+
+## 4.1 다른 언어: 컴파일러 다리와 테스트 다리
+
+구현은 `evc/langs.py`(언어별 어댑터)와 `evc/outcomes.py`(공용 판정)다. 어댑터는 명령을 만들고 출력을 읽기만 한다. 실행, 캐시, 전후 비교, 관문은 모든 언어에 같다.
+
+**프로젝트.** 저장소는 프로젝트를 여럿 담을 수 있다(`backend/go.mod`, `web/package.json`). 고친 파일마다 그 위쪽에서 가장 가까운 프로젝트 파일(`go.mod`, `package.json`)이 있는 디렉터리가 그 파일의 프로젝트다. 프로젝트마다 따로, 사본 안의 그 디렉터리에서 검사한다. 도구(`go`, `node`)가 설치돼 있어야 한다. 설명 문서(`.md`, `.rst`, `.adoc`)와 `.github/` 같은 설정 디렉터리의 변경은 어떤 프로젝트도 깨우지 않는다. 그 밖의 파일은 코드가 읽거나 포함할 수 있으므로(`//go:embed`, JSON) 깨운다. 한 언어의 프로젝트 안에 같은 언어의 프로젝트가 또 있는 경우(workspace)에는 가장 안쪽 것만 검사한다.
+
+**두 사본.** 컴파일러 다리와 테스트 다리 모두 작업 트리가 아니라 `.evc/cache/<HEAD>/` 아래의 사본에서 돈다. 기준 쪽은 HEAD, 변경 쪽은 HEAD에 변경을 얹은 것이다. 두 사본의 파일 집합은 같다. git이 추적하는 것과, 추적되는 디렉터리 안에 낱개로 놓인 생성 코드(7절)다. 작업 트리에 흩어진 다른 파일(무시되는 `scratch/`)은 어느 쪽에도 없어서 비교를 기울이지 못한다.
+
+**컴파일러 다리.** 같은 명령을 두 사본에서 각각 실행한다.
+
+- 메시지를 (파일, 오류 코드, 문구)로 묶어 개수를 센다. 변경 쪽에서 개수가 늘어난 만큼만 보고한다. 줄 번호는 비교에 쓰지 않고, 문구 안에 인용된 줄 번호("defined on line 8")와 사본의 경로도 지우고 비교한다.
+- 지워진 파일에서 사라진 메시지와 새 파일에 나타난 같은 코드·문구의 메시지는 같은 것으로 본다. 파일 이름만 바꾼 변경이 옛 오류를 새 오류로 만들지 않게 한다.
+- 같은 묶음에 메시지가 여럿이면 고친 줄에 있는 것부터 고른다.
+- 고치지 않은 파일의 오류도 보고하고, 상세에 "이 파일은 고치지 않았다"를 적는다.
+- 새 오류가 30건을 넘으면 30건과 `note` 하나를 낸다.
+- 도구가 예산 안에 끝나지 않았으면 `note`만 낸다. 종료 상태가 0이 아닌데 읽을 수 있는 메시지가 하나도 없으면(잘못된 옵션, 도구의 오류) 그 실행은 "오류 없음"이 아니라 실패다. `note`만 내고, 기준 쪽이었다면 캐시하지 않는다.
+- 기준 쪽 결과의 캐시 키는 HEAD, 명령, 그리고 설치된 의존성의 표지(`go.sum`의 해시와 `GOFLAGS`, `node_modules`의 잠금 파일 시각)다.
+- `tsc`가 파일 위치 없이 내는 오류(`error TS18003`: 입력 파일이 없다)는 `tsconfig.json`의 오류로 읽는다.
+- mypy는 프로젝트가 설정한 경우(`mypy.ini`, `.mypy.ini`, `pyproject.toml`의 `[tool.mypy]`, `setup.cfg`의 `[mypy]`)에 `compile`(차단)이다. 설정은 없고 프로젝트의 인터프리터에 mypy가 설치만 돼 있으면 같은 비교를 하되 `suspect`(알림)로 낸다. 프로젝트가 정하지 않은 규칙으로 막지 않는다.
+- `tsc`는 프로젝트 디렉터리에 `tsconfig.json`이 있을 때만, 프로젝트나 그 위쪽의 `node_modules/.bin/tsc`, 없으면 PATH의 `tsc`로 실행한다.
+
+**테스트 다리.** 변경에 코드 쪽 파일이 하나라도 있을 때 실행한다.
+
+| | Go | TypeScript, JavaScript |
+| --- | --- | --- |
+| 테스트 쪽 파일 | `*_test.go`, `testdata/` 아래 | 실행기가 이름으로 집는 파일(`*.test.*`, `*.spec.*`, `*_test.*`, `*-test.*`, `test-*.*`, `test.*`), `test/`·`tests/`·`spec/`·`specs/`·`__tests__/`·`__mocks__/`·`__fixtures__/` 아래, 그리고 **기준 실행에서 실제로 테스트 파일로 실행된 파일** |
+| 실행 | `go test -json -count=1 ./...` | `package.json`의 의존성에 vitest나 jest가 있으면 그것(JSON 결과), 없으면 `node --test` |
+| 테스트 id | `패키지 디렉터리::TestName[/하위]` | `파일::바깥 이름 > 안쪽 이름` |
+| "건드렸다" | 그 테스트 함수가 달라졌다. 또는 같은 패키지의 `*_test.go`에서 테스트 함수와 주석을 뺀 나머지(도우미, `TestMain`, 공유 변수)가 달라졌다. 또는 `*_test.go`가 지워졌거나 그 패키지의 `testdata/`가 바뀌었다 | 그 테스트 파일이 고쳐지거나 지워졌다. 또는 테스트 디렉터리 안의 코드나 JSON(도우미, fixture, mock)이 고쳐지거나 지워졌다. `test/README.md` 같은 문서는 세지 않는다 |
+| 빌드나 로드 실패 | 패키지의 테스트가 빌드되지 않으면 그 패키지의 변경 전 테스트는 모두 통과하지 못한 것이다 | 테스트 파일이 로드되지 않으면 그 파일의 변경 전 테스트는 모두 통과하지 못한 것이다 |
+| 실행 범위 (2단계) | `-coverprofile`, `-coverpkg=./...` | `node --test`일 때 `NODE_V8_COVERAGE` |
+
+- 실패의 판정, 재실행, `regress`와 `pinned`의 구분은 4절과 같다. 재실행은 실패한 테스트가 든 패키지나 파일 단위로 한다.
+- 변경이 새로 만든 파일 가운데 변경 쪽 사본에 넣지 않는 것은 테스트 쪽의 데이터 파일과, 실행기가 테스트로 집을 이름의 파일뿐이다. 새 코드 파일은 `testing/`이나 `__mocks__/` 아래에 있어도 넣는다. 옛 테스트의 동작을 바꿀 수 없고, 변경된 코드가 import할 수 있기 때문이다. Python에도 같은 규칙을 적용한다.
+- 이름이 같은 테스트가 한 파일에 둘 이상이면(반복문으로 선언한 테스트) 하나라도 실패하면 실패다.
+- 기준 실행에서 빌드하거나 불러오지 못한 테스트가 있으면 `note`로 알리고 그 실행을 캐시하지 않는다. 의존성이 아직 설치되지 않은 환경일 수 있다.
+- 기준에서 통과한 테스트가 변경 쪽 실행에 아예 나타나지 않으면(이름이 입력에서 만들어지는 테스트, 중간에 끝난 실행) `note`로 알린다. 실패로 세지 않는다.
+- 진단의 위치는 그 언어에서 고친 첫 코드 파일의 첫 고친 줄이다. 실패한 테스트의 위치는 관련 위치로 붙인다. 어느 함수가 원인인지는 이 단계에서 알 수 없다.
+- 2단계: 고친 줄 가운데 변경 전 테스트가 실행하지 않은 것을 파일마다 `unverified` 하나로 낸다.
+- 테스트 약화(`integrity`)는 패턴으로 센다. 파일에서 테스트 선언이 사라졌다, assertion 수가 줄었다, skip이 늘었다, 테스트 파일이 삭제됐다. 구문 트리를 쓰지 않으므로 Python보다 거칠다.
+- 구문 오류(`syntax`)는 `gofmt -e`와 `node --check`(`.js`·`.mjs`·`.cjs`)로 본다. HEAD의 내용도 같은 검사에 걸리면 내지 않는다. `testdata/` 아래의 Go 파일은 보지 않는다. 의존성에 변환 도구(react, babel, vite 등)가 있는 프로젝트에서는 `node --check`를 쓰지 않는다. JSX는 node가 읽지 못해도 오류가 아니다. TypeScript의 구문 오류는 `tsc`가 `compile`로 낸다.
+- git이 무시하는 의존성 디렉터리(`node_modules`)는 사본에 symlink로 건다.
 
 ## 5. 함수 상태
 
@@ -209,7 +266,7 @@ diff의 줄이 아니라 구문 트리를 비교해 정한다. 주석, 빈 줄, 
 ## 8. 하지 않는 것
 
 - 코드를 고치거나 제안하지 않는다.
-- 타입 검사와 lint를 하지 않는다.
+- 스스로 타입을 검사하거나 lint를 하지 않는다. 프로젝트의 컴파일러와 타입 검사기를 변경 전후로 돌려 차이만 전한다(4.1절).
 - 의도를 추정하지 않는다. LLM을 쓰지 않는다.
 - 테스트를 만들지 않는다. 변경과 함께 새로 쓴 테스트는 실행하지 않는다.
 - 저장소의 코드를 격리하지 않는다.
@@ -237,6 +294,11 @@ diff의 줄이 아니라 구문 트리를 비교해 정한다. 주석, 빈 줄, 
 | language server의 초기화와 진단 발행 | `tests/test_evc.py` (대본 클라이언트) |
 | 확장의 진단, CodeLens, 줄 표시, 상태 표시줄, 빠른 수정, 빠른 결과 우선, 낡은 결과, 실행 교체, 실패 처리, 밖에서 죽은 검사, 한 저장소의 두 폴더, symlink로 연 폴더, commit 감지와 자기 유발 검사 없음 | `vscode/test/extension.test.js` (VS Code API 대역, 실제 `evc` 실행) |
 | 확장이 실제 VS Code에 설치되고 화면에 그려진다 | `vscode/test/e2e.js` (VS Code 서버 1.149 웹 빌드, 브라우저 자동 조작). `docs/img/vscode-inline.png` |
-| 남의 코드에서의 소요 시간과 오탐 | `evc0/trial_inline.py` (실제 커밋 재생). `results/trial_inline/` |
+| 4.1절: Go와 TypeScript의 새 컴파일 오류, HEAD부터 있던 오류의 제외, `regress`와 `pinned`, 실행되지 않은 고친 줄, 테스트 약화와 구문 오류. mypy의 차단과 알림 | `tests/test_langs.py` |
+| 4.1절: 하위 디렉터리의 프로젝트, 작업 트리에 흩어진 무시 파일, 줄 번호를 인용한 메시지, 파일 이름 변경, 실패한 기준 실행의 캐시, 테스트 이름이 붙은 디렉터리의 코드, 같은 이름의 테스트, 실행기의 파일 이름 규칙, 포함되는 데이터 파일, 프로젝트 전체 오류, 문서만 고친 테스트 디렉터리 | `tests/test_langs.py`의 `test_review_*` (독립 검토가 찾은 결함 17건의 재현) |
+| Rust와의 비교: 같은 결함 8종을 네 언어에 심는다 | `bench/parity.py`. `results/parity.md` |
+| vitest와 jest의 실제 실행 | **미확인**. 결과 형식 견본으로만 확인했다 |
+| 남의 코드에서의 소요 시간과 오탐 (Python) | `evc0/trial_inline.py` (실제 커밋 재생). `results/trial_inline/` |
+| 남의 코드에서의 Go, TypeScript | **미확인**. 직접 만든 예제에서만 확인했다 |
 | 실제 Claude Code 세션 안에서의 hook | **미확인** |
 | 데스크톱 VS Code, Cursor, Neovim | **미확인** |

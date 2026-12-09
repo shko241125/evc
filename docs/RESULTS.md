@@ -111,13 +111,44 @@
 - 사람 확인 11건이 "물을 만한 질문"이었는지는 판정하지 않았다.
 - 시간은 공유 CPU의 컨테이너에서 잰 것이고, 일부는 다른 측정과 동시에 돌았다. 절대값보다 저장소 간의 차이를 봐야 한다.
 
-## 5. microVM
+## 5. Rust를 기준선으로 한 비교 (0.4.0)
+
+같은 모듈(함수 7개, 테스트 6개)을 Rust, Python, TypeScript, Go로 쓰고 같은 결함 8종을 하나씩 심었다. Rust 열은 `cargo check`와 `cargo test`의 결과이고 나머지는 `evc`의 결과다. `python3 bench/parity.py`로 다시 만든다. 원본은 `results/parity.json`.
+
+| 결함 | rust | python | python+mypy | typescript | go |
+| --- | --- | --- | --- | --- | --- |
+| F1 틀린 타입을 돌려준다 (테스트가 지나는 경로) | 컴파일 오류 E0308 | 차단 (regress) | 차단 (compile, regress) | 차단 (compile, regress) | 차단 (compile, regress) |
+| F2 틀린 타입을 돌려준다 (테스트가 지나지 않는 경로) | 컴파일 오류 E0308 | 알림 (suspect, unverified) | 차단 (compile) | 차단 (compile) | 차단 (compile, regress) |
+| F3 함수의 매개변수를 늘리고 호출하는 쪽은 그대로 둔다 | 컴파일 오류 E0061 | 차단 (regress) | 차단 (compile, regress) | 차단 (compile) | 차단 (compile, regress) |
+| F4 계산이 틀린다 (테스트가 지나는 경로) | 테스트 실패 | 차단 (regress) | 차단 (regress) | 차단 (regress) | 차단 (regress) |
+| F5 출력이 달라진다 (테스트가 지나지 않는 경로) | — | 알림 (unverified) | 알림 (unverified) | 알림 (unverified) | 알림 (unverified) |
+| F6 빈 입력을 막던 검사를 지운다 | 테스트 실패 | 차단 (crash) | 차단 (crash) | — | 차단 (regress) |
+| F7 값이 없을 수 있는 결과를 확인 없이 쓴다 | 컴파일 오류 E0609 | 알림 (suspect) | 차단 (compile) | 차단 (compile) | — |
+| F8 계산을 바꾸고 테스트의 기대값도 맞춰 고친다 | — | 사람 확인 (pinned) | 사람 확인 (pinned) | 사람 확인 (pinned) | 사람 확인 (pinned) |
+
+| | rust | python | python+mypy | typescript | go |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 무언가 알려 준 결함 (8개 중) | 6 | 8 | 8 | 7 | 7 |
+| 그중 멈춰 세운 것 (차단 또는 사람 확인) | 6 | 5 | 7 | 6 | 6 |
+| 테스트만 돌렸을 때 실패한 결함 |  | 3 | 3 | 2 | 5 |
+| 검사 한 번의 중앙값 (초) | 0.21 | 0.88 | 0.88 | 0.60 | 0.47 |
+
+- `python` 열은 mypy가 설치만 돼 있고 프로젝트가 설정하지 않은 경우다. 이때 타입 오류는 `suspect`(알림)로만 나온다. mypy가 아예 없으면 F7은 침묵이다.
+- Rust가 멈춘 6종(F1, F2, F3, F4, F6, F7) 가운데 멈춘 수: Python 4, Python + mypy 설정 6, TypeScript 5(F6을 놓친다), Go 5(F7을 놓친다).
+- Rust가 침묵한 2종(F5, F8)은 네 구성 모두 알린다. F5는 "실행 증거 없음", F8은 사람 확인이다.
+- "테스트만 돌렸을 때"는 그 언어의 테스트 명령을 작업 트리에서 그대로 돌린 결과다. 변경이 테스트를 함께 고쳤으면(F8) 통과한다.
+- 예제와 결함은 직접 골랐고 작다. 이 표는 각 도구가 볼 수 있는 결함의 **종류**를 보여 준다. 실제 작업에서의 빈도는 말해 주지 않는다.
+- 시간은 파일 두세 개짜리 예제의 것이다. 실제 저장소의 시간은 4절에 있다.
+
+## 6. microVM
 
 `pluggy`의 측정을 네트워크 카드 없는 QEMU `microvm` 안에서 돌려 host와 같은 변경 단위와 같은 판정을 얻었다. 시간은 1.9초에서 52초로 늘었다. 이 환경에는 KVM이 없어 CPU를 소프트웨어로 흉내 냈기 때문이다. Firecracker는 실행해 보지 못했다.
 
-## 6. 확인하지 못한 것
+## 7. 확인하지 못한 것
 
 - 실제 Claude Code 세션 안에서의 hook. hook 입력을 흉내 낸 테스트로만 확인했다.
 - 데스크톱 VS Code, Cursor, Neovim. VS Code 서버의 웹 빌드에서만 화면을 확인했다.
 - Firecracker 실행기와 TAP 네트워크 스크립트.
+- Go와 TypeScript 지원을 남의 코드에 대어 보지 않았다. 직접 만든 예제와 테스트에서만 확인했다.
+- vitest와 jest를 실제로 실행해 보지 못했다. 결과 파일의 형식 견본으로만 확인했다.
 - 이 도구가 실제 작업에서 쓸모가 있는가. `GUIDE.md` 3절의 2주 평가가 그것을 잰다.

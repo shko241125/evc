@@ -62,7 +62,7 @@ unverified = "restrict"
 
 ## 상태
 
-PoC다. 일곱 번 개정했다([CHANGELOG.md](CHANGELOG.md)). Python 쪽은 자동 테스트, 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. Go, TypeScript, Rust, C, C++, Java 쪽은 직접 만든 예제와 자동 테스트로만 확인했다. C, C++, Java는 빌드 도구 없이 파일 단위로만 본다. vitest와 jest는 실제로 실행해 보지 못했다. 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서도 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
+PoC다. 여덟 번 개정했다([CHANGELOG.md](CHANGELOG.md)). Python 쪽은 자동 테스트, 실제 저장소 15개의 커밋 60개 재생, 실제 VS Code 서버 화면으로 확인했다. Go, TypeScript, Rust, C, C++, Java 쪽은 직접 만든 예제와 자동 테스트로만 확인했다. C, C++, Java는 빌드 도구 없이 파일 단위로만 본다. vitest와 jest는 실제로 실행해 보지 못했다. 동작 명세는 [docs/SPEC.md](docs/SPEC.md)에 있다. 실제 Claude Code 세션 안의 hook과 데스크톱 편집기에서도 아직 확인하지 못했다. 독립 프로젝트로 키울지는 2주 직접 사용 평가로 정한다([GUIDE.md](GUIDE.md) 3절).
 
 ## 데모 영상
 
@@ -91,7 +91,7 @@ evc init --claude
 편집기에는 확장을 설치한다.
 
 ```bash
-python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.6.0.vsix
+python3 vscode/package_vsix.py && code --install-extension vscode/evc-0.6.1.vsix
 ```
 
 ## 구성

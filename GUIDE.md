@@ -159,7 +159,7 @@ python3 vscode/package_vsix.py
 ```
 
 ```bash
-code --install-extension vscode/evc-0.6.0.vsix
+code --install-extension vscode/evc-0.6.1.vsix
 ```
 
 ![VS Code에서 본 evc](docs/img/vscode-inline.png)

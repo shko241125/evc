@@ -12,8 +12,8 @@
      "evc": [],
      "blocked": false,
      "as_expected": true,
-     "direct_ms": 14.9,
-     "evc_ms": 121.0
+     "direct_ms": 14.5,
+     "evc_ms": 127.0
     },
     "native_error": {
      "direct_exit": 1,
@@ -22,8 +22,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 13.3,
-     "evc_ms": 57.9
+     "direct_ms": 13.4,
+     "evc_ms": 65.0
     },
     "wrong": {
      "direct_exit": 0,
@@ -32,8 +32,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 16.2,
-     "evc_ms": 265.8
+     "direct_ms": 15.0,
+     "evc_ms": 265.2
     }
    }
   },
@@ -47,8 +47,8 @@
      "evc": [],
      "blocked": false,
      "as_expected": true,
-     "direct_ms": 206.6,
-     "evc_ms": 570.3
+     "direct_ms": 215.1,
+     "evc_ms": 586.4
     },
     "native_error": {
      "direct_exit": 1,
@@ -58,8 +58,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 206.3,
-     "evc_ms": 489.8
+     "direct_ms": 225.6,
+     "evc_ms": 518.3
     },
     "wrong": {
      "direct_exit": 0,
@@ -68,8 +68,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 203.4,
-     "evc_ms": 1224.2
+     "direct_ms": 235.0,
+     "evc_ms": 1276.4
     }
    }
   },
@@ -83,8 +83,8 @@
      "evc": [],
      "blocked": false,
      "as_expected": true,
-     "direct_ms": 499.4,
-     "evc_ms": 1442.3
+     "direct_ms": 442.8,
+     "evc_ms": 1246.1
     },
     "native_error": {
      "direct_exit": 1,
@@ -93,8 +93,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 578.1,
-     "evc_ms": 1158.0
+     "direct_ms": 451.9,
+     "evc_ms": 924.8
     },
     "wrong": {
      "direct_exit": 0,
@@ -103,8 +103,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 543.7,
-     "evc_ms": 2600.4
+     "direct_ms": 451.1,
+     "evc_ms": 2300.1
     }
    }
   },
@@ -118,8 +118,8 @@
      "evc": [],
      "blocked": false,
      "as_expected": true,
-     "direct_ms": 47.6,
-     "evc_ms": 247.2
+     "direct_ms": 49.8,
+     "evc_ms": 230.3
     },
     "native_error": {
      "direct_exit": 101,
@@ -128,8 +128,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 94.9,
-     "evc_ms": 237.5
+     "direct_ms": 90.2,
+     "evc_ms": 210.8
     },
     "wrong": {
      "direct_exit": 0,
@@ -138,8 +138,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 64.2,
-     "evc_ms": 676.4
+     "direct_ms": 48.5,
+     "evc_ms": 575.8
     }
    }
   },
@@ -153,8 +153,8 @@
      "evc": [],
      "blocked": false,
      "as_expected": true,
-     "direct_ms": 103.2,
-     "evc_ms": 392.5
+     "direct_ms": 91.7,
+     "evc_ms": 317.4
     },
     "native_error": {
      "direct_exit": 1,
@@ -163,8 +163,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 131.4,
-     "evc_ms": 264.4
+     "direct_ms": 99.3,
+     "evc_ms": 205.9
     },
     "wrong": {
      "direct_exit": 0,
@@ -173,8 +173,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 101.2,
-     "evc_ms": 795.6
+     "direct_ms": 97.0,
+     "evc_ms": 698.4
     }
    }
   },
@@ -188,8 +188,8 @@
      "evc": [],
      "blocked": false,
      "as_expected": true,
-     "direct_ms": 478.2,
-     "evc_ms": 667.8
+     "direct_ms": 427.4,
+     "evc_ms": 581.1
     },
     "native_error": {
      "direct_exit": 2,
@@ -199,8 +199,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 505.7,
-     "evc_ms": 993.0
+     "direct_ms": 419.8,
+     "evc_ms": 833.2
     },
     "wrong": {
      "direct_exit": 0,
@@ -209,8 +209,8 @@
      ],
      "blocked": true,
      "as_expected": true,
-     "direct_ms": 489.6,
-     "evc_ms": 949.8
+     "direct_ms": 416.0,
+     "evc_ms": 850.7
     }
    }
   }

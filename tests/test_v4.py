@@ -368,7 +368,7 @@ def test_contract_file_that_cannot_be_read_is_said(make):
     d = make(PYC)
     write(d, {"range.py.contract.json": "{not json"})
     r = engine.check(d, with_behavior=False)
-    assert any(x.symbol == "<contract-unreadable>" for x in r["_diags"])
+    assert any(x.symbol.startswith("<contract-unreadable") for x in r["_diags"])
     for bad in ('{"cases": []}', '{"cases": [{"input": 1, "expected": true}]}',
                 '{"cases": [{"input": "a", "expected": 1}]}',
                 '{"cases": [{"input": "a", "expected": true}, {"input": "a", "expected": false}]}', "[]"):
@@ -654,7 +654,7 @@ def test_review_rust_tests_moved_out_or_outside_a_module_or_switched_off(make):
 @needs_cargo
 def test_review_rust_test_outside_any_module(make):
     top = ("pub fn in_range(n: i64) -> bool {\n    n >= 0 && n < 10\n}\n\n#[test]\nfn upper() {\n    assert!(!in_range(10));\n}\n")
-    d = make({**RUST, "src/lib.rs": top})
+    d = make({"Cargo.toml": CARGO, "src/lib.rs": top, ".gitignore": "target/\nCargo.lock\n"})
     write(d, {"src/lib.rs": top.replace(*BEHAVIOR).replace(*TEST_EDIT)})
     r = engine.check(d)
     assert any(x.symbol == "<inline-tests>" and "upper" in x.message for x in of(r, "integrity")), kinds(r)
@@ -773,7 +773,7 @@ def test_review_gcc_fix_it_with_non_ascii_replacement_and_wide_carets():
         (Path(tmp) / "a.c").write_text("int a = x;\n")
         f, = CFamily().parse_check(out, Path(tmp))
     assert f.fixes[0][3] == "개수"
-    assert _cells("int 값 = 3; ") == 13 and _cells("abc") == 3
+    assert _cells("int 값 = 3; ") == 12 and _cells("abc") == 3                  # 11 letters, one of them two wide
 
 
 # evc fix

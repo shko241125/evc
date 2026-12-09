@@ -2,7 +2,7 @@
   "name": "evc",
   "displayName": "evc: inline evidence for code changes",
   "description": "Shows, at the line, what an uncommitted change broke, changed and never ran, judged by the tests as they were before the change.",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "publisher": "evc-poc",
   "license": "MIT",
   "engines": { "vscode": "^1.75.0" },

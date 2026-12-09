@@ -18,7 +18,7 @@ import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from . import behavior, outcomes
+from . import behavior, outcomes, policy
 from .gitio import changed_paths, head_sha
 from .langs import Finding
 
@@ -43,14 +43,16 @@ def _keys(p, result) -> Counter:
     return out
 
 
-def _try(root, sha, changes, projs, edits, before, budget):
+def _try(root, sha, changes, projs, edits, before, budget, originals):
     """Apply `edits` ({repo path: [(start, end, replacement)]}) to a copy of the change and run each
     project's compiler leg there. (findings now by project, problem or None)."""
     copy = behavior.snapshot_head(root, sha, changes, set(), name="fix_check")
     try:
         for path, parts in edits.items():
             try:
-                new = _apply((copy / path).read_bytes(), parts)
+                data = (copy / path).read_bytes()
+                # the offsets belong to the file as the compiler saw it
+                new = _apply(data, parts) if data == originals.get(path) else None
             except OSError:
                 new = None
             if new is None:
@@ -68,11 +70,28 @@ def _try(root, sha, changes, projs, edits, before, budget):
         shutil.rmtree(copy, ignore_errors=True)
 
 
-def run(root: Path, budget: float = 60.0, apply: bool = False) -> dict:
+def _bytes(root: Path, path: str):
+    try:
+        return (root / path).read_bytes()
+    except OSError:
+        return None
+
+
+def run(root: Path, budget: float = 60.0, apply: bool = False, execution: str | None = None) -> dict:
     sha, changes = head_sha(root), changed_paths(root)
     stats, found, with_fix, before = {}, [], [], {}
+    try:
+        scope = policy.execution(policy.at_head(root), execution)
+    except Exception:
+        scope = policy.EXECUTION[-1]
+    held = []
+    # the changed files as they are now: every offset below is into these bytes
+    seen_at_start = {path: _bytes(root, path) for s, path in changes if s != "D"}
     projs = outcomes.projects(root, changes)
     for p in projs:
+        if scope != "run" and p.ad.runs_code(p.dir):
+            held.append(p.label(p.ad.tool))               # the same scope as `evc check`: this compiler runs build code
+            continue
         diags = outcomes.compiler_leg(p, sha, changes, budget, stats)
         fixable = [d for d in diags if d.fix]
         if fixable:
@@ -80,8 +99,13 @@ def run(root: Path, budget: float = 60.0, apply: bool = False) -> dict:
             found += fixable
             head = json.loads((behavior.cache_dir(root, sha) / f"head_check_{p.slug}.json").read_text())
             before[p.slug] = _keys(p, head)
-    report = dict(head=sha, proposals=[], applied=[])
+    report = dict(head=sha, proposals=[], applied=[], held=held, skipped=[])
     if not found:
+        return report
+    originals = {part["file"]: seen_at_start.get(part["file"]) for d in found for part in d.fix}
+    moved = sorted(path for path, data in originals.items() if data is None or _bytes(root, path) != data)
+    if moved:                                             # edited while the compiler was looking at it
+        report["skipped"] = moved
         return report
 
     def edits_of(diags):
@@ -92,7 +116,7 @@ def run(root: Path, budget: float = 60.0, apply: bool = False) -> dict:
         return out
 
     def judge(diags):
-        after, problem = _try(root, sha, changes, with_fix, edits_of(diags), before, budget)
+        after, problem = _try(root, sha, changes, with_fix, edits_of(diags), before, budget, originals)
         if problem:
             return {d.id: problem for d in diags}
         verdict = {}
@@ -135,7 +159,11 @@ def run(root: Path, budget: float = 60.0, apply: bool = False) -> dict:
                                         confirmed=verdict.get(d.id) is None, why=verdict.get(d.id), edits=texts))
     if apply and confirmed:
         for path, parts in edits_of(confirmed).items():
-            new = _apply((root / path).read_bytes(), parts)
+            now = _bytes(root, path)
+            if now is None or now != originals[path]:     # it no longer reads as it did when it was checked
+                report["skipped"].append(path)
+                continue
+            new = _apply(now, parts)
             if new is not None:
                 (root / path).write_bytes(new)
                 report["applied"].append(path)
@@ -156,6 +184,10 @@ def render(report) -> str:
                        "확인하지 않았다")
         else:
             out.append(f"    확인되지 않음: {pr['why']}")
+    for tool in report.get("held", []):
+        out.append(f"evc fix: 실행 범위 때문에 {tool} 를 실행하지 않았다. 그 도구의 제안은 보지 못했다.")
+    for path in report.get("skipped", []):
+        out.append(f"evc fix: {path} 이 검사하는 동안 바뀌었다. 쓰지 않았다. 다시 실행한다.")
     if not report["proposals"]:
         out.append("evc fix: 컴파일러가 제안한 수정이 없다.")
     elif report["applied"]:

@@ -245,7 +245,8 @@ def compiler_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list
                 cfile.write_text(json.dumps(base))
 
     copy = behavior.snapshot_head(root, sha, changes, set(), name=f"head_check_{p.slug}")
-    head = _check_once(p, copy, work / "head", [rel for s, rel in mine if s != "D"], budget)
+    # deleted files are named too: the files that still use them are what needs compiling
+    head = _check_once(p, copy, work / "head", [rel for _, rel in mine], budget)
     shutil.rmtree(copy, ignore_errors=True)
     if head is None:
         return []
@@ -254,23 +255,31 @@ def compiler_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list
     if base["truncated"] or head["truncated"]:
         return [Diag("note", anchor, 1, f"{ad.tool} 가 예산 {budget:.0f}초 안에 끝나지 않았다. 컴파일 검사를 건너뛴다",
                      symbol=f"<budget-{p.slug}>")]
-    for side, word in ((base, "기준 버전"), (head, "변경 버전")):
-        if side["failed"]:
-            return [Diag("note", anchor, 1, f"{ad.tool} 가 {word}에서 결과를 내지 못했다. 컴파일 검사를 건너뛴다: "
-                         f"{side['tail']}", symbol=f"<tool-{p.slug}>")]
+    if base["failed"]:
+        return [Diag("note", anchor, 1, f"{ad.tool} 가 기준 버전에서 결과를 내지 못했다. 컴파일 검사를 건너뛴다: "
+                     f"{base['tail']}", symbol=f"<tool-{p.slug}>")]
+    if head["failed"]:
+        # It worked on HEAD and does not on the change: that is the change's doing, and the code
+        # went unchecked. Not a block (nothing was read), not a passing remark either.
+        return [Diag("unverified", anchor, 1, f"{ad.tool} 가 변경 전에는 결과를 냈고 변경 뒤에는 내지 못했다. 이 변경의 "
+                     f"컴파일 검사 결과가 없다: {head['tail']}", symbol=f"<tool-{p.slug}>", at_line=False)]
 
     (cdir / f"head_check_{p.slug}.json").write_text(json.dumps(head))      # what `evc fix` compares against
     # A file the tool could not read to the end (a header or library it did not find) has no
     # result. Its messages are neither old nor new errors.
     unread = sorted({f.file for f in map(Finding.of, head["findings"]) if f.unsure})
+    unread_before = {f.file for f in map(Finding.of, base["findings"]) if f.unsure}
     before = Counter(f.key for f in map(Finding.of, base["findings"]) if not f.unsure)
     by_key = defaultdict(list)
     for f in map(Finding.of, head["findings"]):
-        if not f.unsure and f.file not in unread:
+        if not f.unsure:
             by_key[f.key].append(f)
     new = []
     for key, items in by_key.items():
-        extra = len(items) - before.get(key, 0)
+        # Checked without the project's build, an error the file already gave at HEAD is the
+        # missing context speaking (a macro from the Makefile, a class from another module): the
+        # same words once more are not a new error.
+        extra = (0 if before.get(key) else len(items)) if ad.partial_context else len(items) - before.get(key, 0)
         if extra > 0:
             changed = _changed_lines(p, key[0], status[key[0]]) if key[0] in status else set()
             items.sort(key=lambda f: (f.line not in changed, f.line))     # prefer the ones on changed lines
@@ -314,9 +323,17 @@ def compiler_leg(p: Proj, sha: str, changes, budget: float, stats: dict) -> list
                           tool_code=f.code if f.code not in ("go", "mypy", "error", "warning") else "",
                           col=f.col, end_col=f.end_col, fix=fix))
     for rel in unread[:5]:
-        diags.append(Diag("note", p.out(rel), 1, f"{ad.tool} 가 이 파일을 끝까지 읽지 못했다 (찾지 못한 헤더나 "
-                          "라이브러리가 있다). 이 파일에는 컴파일 검사 결과가 없다", symbol=f"<unread-{p.slug}>",
-                          detail=[m.message for m in map(Finding.of, head["findings"]) if m.file == rel and m.unsure][:3]))
+        missing = [m.message for m in map(Finding.of, head["findings"]) if m.file == rel and m.unsure][:3]
+        if rel in unread_before or status.get(rel) == "A":
+            diags.append(Diag("note", p.out(rel), 1, f"{ad.tool} 가 이 파일을 끝까지 읽지 못했다 (찾지 못한 헤더나 "
+                              "라이브러리가 있다). 이 파일에는 온전한 컴파일 검사 결과가 없다", symbol=f"<unread-{p.slug}>",
+                              detail=missing))
+        else:
+            # readable at HEAD, not after the change: what the change added cannot be found here,
+            # and whatever else it did to this file went unchecked
+            diags.append(Diag("unverified", p.out(rel), 1, f"{ad.tool} 가 변경 전에는 이 파일을 끝까지 읽었고 변경 뒤에는 "
+                              "읽지 못한다 (이 변경이 더한 헤더나 라이브러리를 찾지 못한다). 이 파일에는 온전한 컴파일 검사 "
+                              "결과가 없다", symbol=f"<unread-{p.slug}>", detail=missing, at_line=False))
     if len(kept) > MAX_COMPILE_DIAGS:
         diags.append(Diag("note", anchor, 1, f"{ad.tool} 의 새 오류가 {len(kept) - MAX_COMPILE_DIAGS}건 더 있다",
                           symbol=f"<more-{p.slug}>"))
@@ -410,6 +427,7 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict, compile_bro
     # Tests inside code files (Rust): the copy gets HEAD's test modules back, so that what runs is
     # the tests as they were. If those no longer build against the changed code, the change's own
     # tests run instead, and that they had to is a question for a person.
+    asked_about, inline_touched = set(), set()
     swapped = ad.keep_old_tests(p.at(head), {rel: show_head(root, p.out(rel)) for s, rel in mine
                                              if s == "M" and rel.endswith(ad.suffixes) and rel not in withheld}) \
         if ad.inline_tests else []
@@ -421,10 +439,26 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict, compile_bro
                           "그 테스트도 고쳤다. 변경이 고친 테스트로 실행했다. 의도한 동작 변경인지는 사람이 확인해야 한다",
                           symbol=f"<inline-tests-{p.slug}>", at_line=False, detail=[p.out(rel) for rel in swapped[:8]],
                           files=[p.out(rel) for rel in swapped]))
-        swapped = []
+        asked_about, swapped = set(swapped), []
     info["head_seconds"] = h["s"]
     if swapped:
         info["old_inline_tests"] = len(swapped)
+    if ad.inline_tests:
+        # Where HEAD's tests could not be put back (two test modules, tests in a file of their
+        # own, a test outside any module, a deleted file), the change's own tests ran in their
+        # place. Say which pre-change tests the change edited or removed: they proved nothing here.
+        for s_, rel in mine:
+            if s_ == "A" or rel in swapped or rel in asked_about or not rel.endswith(ad.suffixes) or rel in withheld:
+                continue
+            was = ad.tests_in_code(show_head(root, p.out(rel)) or "")
+            now = ad.tests_in_code(_read(p.dir, rel) or "") if s_ != "D" else {}
+            touched = sorted(t for t in was if now.get(t) != was[t])
+            if touched:
+                inline_touched |= set(touched)
+                gone = [t for t in touched if t not in now]
+                diags.append(Diag("integrity", p.out(rel), 1, f"코드 파일 안의 변경 전 테스트 {len(touched)}개를 이 변경이 "
+                                  f"고치거나 지웠고(지움 {len(gone)}개), 변경 전의 것으로는 실행하지 못했다: "
+                                  f"{', '.join(touched[:3])}", symbol="<inline-tests>", detail=touched[:8], at_line=False))
     if h["truncated"]:
         diags.append(Diag("note", anchor, 1, f"변경 버전 테스트가 예산 {budget:.0f}초 안에 끝나지 않았다. 결과는 부분적이다",
                           symbol=f"<budget-head-{p.slug}>"))
@@ -500,6 +534,19 @@ def test_leg(p: Proj, sha: str, changes, budget: float, stats: dict, compile_bro
                           at_line=False, files=sorted({p.out(rel) for s_, rel in code if s_ != "D"} |
                                                       {p.out(loc[0]) for loc in (ad.locate(p.dir, t) for t in tests) if loc})))
     info.update(failing=len(failing))
+    # Every pre-change test of a file or package is gone from the changed run, though the run went
+    # through: the change switched them off (a deleted module, a build setting). That is evidence
+    # removed, not a detail.
+    vanished = {t for t in vanished if t.split("::")[-1] not in inline_touched}     # already asked about above
+    ran_now = {ad.scope(t) for t in h["outcomes"]}
+    lost_scopes = sorted({ad.scope(t) for t in vanished} - ran_now)
+    if lost_scopes and h["outcomes"]:
+        lost = sorted(t for t in vanished if ad.scope(t) in lost_scopes)
+        vanished -= set(lost)
+        diags.append(Diag("integrity", anchor, 1, f"변경 전 테스트 {len(lost)}개가 변경 버전에서는 통째로 실행되지 않는다 "
+                          f"({', '.join(lost_scopes[:3])}). 테스트를 끄거나 지운 변경인지 사람이 확인해야 한다",
+                          symbol=f"<scope-gone-{p.slug}>", detail=lost[:8], at_line=False,
+                          files=sorted({p.out(rel) for s_, rel in mine})))
     if vanished:
         shown = ", ".join(t.split("::", 1)[-1] for t in sorted(vanished)[:3]) + (" 외" if len(vanished) > 3 else "")
         diags.append(Diag("note", anchor, 1, f"변경 전 테스트 {len(vanished)}개가 변경 버전에서는 실행되지 않았다: {shown}. "

@@ -19,13 +19,16 @@ import sys
 from pathlib import Path
 
 from . import behavior, engine, explain as explain_mod, hooks, render, watch as watch_mod
-from .gitio import repo_root
+from .gitio import repo_root, git
 
 
 def _need_root(start="."):
     root = repo_root(start)
     if root is None:
         sys.exit("evc: git 저장소 안에서 실행해야 한다")
+    if git(root, "rev-parse", "--verify", "-q", "HEAD", check=False).strip() == "":
+        # evc compares with the last commit: without one there is nothing to compare with
+        sys.exit("evc: 아직 commit이 없다. 기준이 될 commit을 하나 만든 뒤에 실행한다")
     return root
 
 
@@ -46,7 +49,7 @@ def cmd_fix(a):
     from . import fixes
     root = _need_root(a.root)
     with engine.repo_lock(root):
-        report = fixes.run(root, budget=a.budget, apply=a.apply)
+        report = fixes.run(root, budget=a.budget, apply=a.apply, execution="static" if a.static else None)
     print(json.dumps(report, indent=1, ensure_ascii=False) if a.json else fixes.render(report))
     return 0
 
@@ -188,6 +191,7 @@ def main(argv=None):
     p.add_argument("--root", default=".")
     p.add_argument("--budget", type=float, default=60.0)
     p.add_argument("--apply", action="store_true", help="write the confirmed proposals into the working tree")
+    p.add_argument("--static", action="store_true", help="do not run a compiler that executes the project's build code")
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("rules")
     p.add_argument("--stats", action="store_true", help="how often each rule fired here and was lifted by a person")

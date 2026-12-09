@@ -1,6 +1,8 @@
 """Turn a report into text for people, for editors and for agents."""
 from __future__ import annotations
 
+import unicodedata
+
 from pathlib import Path
 
 from .explain import CODES, advice as advice_for
@@ -34,6 +36,11 @@ def _source_line(root, d: Diag):
     return (line if len(line) <= 160 else line[:157] + "..."), "\t" in raw
 
 
+def _cells(text: str) -> int:
+    """How many terminal columns a text takes: Hangul, kana and Han letters are two wide."""
+    return sum(2 if unicodedata.east_asian_width(ch) in ("W", "F") else 0 if unicodedata.combining(ch) else 1 for ch in text)
+
+
 def rich(report, color=False) -> str:
     """One finding the way a compiler prints an error: what, where, the line itself, the evidence,
     what to do about it."""
@@ -53,8 +60,10 @@ def rich(report, color=False) -> str:
         if src is not None and src.strip():
             lead, width = len(src) - len(src.lstrip()), max(1, len(src.strip()))
             if d.col and not tabs and d.col <= len(src):          # the tool said where on the line (in characters)
-                lead = d.col - 1
-                width = max(1, d.end_col - d.col) if d.end_col > d.col else 1
+                span = src[d.col - 1:d.end_col - 1] if d.end_col > d.col else src[d.col - 1:d.col]
+                lead, width = _cells(src[:d.col - 1]), max(1, _cells(span))
+            else:
+                lead, width = _cells(src[:lead]), _cells(src.strip())
             out += [f"{gutter} |", f"{d.line} | {src}",
                     f"{gutter} | {' ' * lead}{paint('^' * width, COLOR[gate])} {label}".rstrip()]
         if d.detail or d.related:

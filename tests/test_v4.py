@@ -223,7 +223,9 @@ def test_c_file_whose_header_is_not_found_has_no_result_and_says_so(make):
 
 @needs_gcc
 def test_c_compile_commands_json_supplies_the_include_path(make):
-    files = {"lib/api.h": "int api(void);\n", "app/use.c": '#include "api.h"\nint g(void) { return api(); }\n'}
+    # the database is a generated file outside the change, as CMake leaves it (git-ignored)
+    files = {"lib/api.h": "int api(void);\n", "app/use.c": '#include "api.h"\nint g(void) { return api(); }\n',
+             ".gitignore": "compile_commands.json\nbuild/\n"}
     d = make(files)
     write(d, {"compile_commands.json": json.dumps([{"directory": str(d / "build"), "file": "../app/use.c",
                                                     "arguments": ["gcc", "-I", str(d / "lib"), "-c", "../app/use.c", "-o", "use.o"]}])})
@@ -252,12 +254,15 @@ def test_java_signature_change_breaks_a_file_nobody_edited(make):
 
 
 @needs_javac
-def test_java_file_that_needs_a_missing_library_has_no_result(make):
+def test_java_file_that_needs_a_missing_library_keeps_its_own_errors(make):
     d = make(JAVA)
     write(d, {"java/com/shop/Web.java": WEB_JAVA.replace("Server s;", "Server s; int n = \"text\";")})
     r = engine.check(d)
-    assert not of(r, "compile")
+    # The missing library and the names that come from it are not findings; a wrong type is.
+    err = of(r, "compile")
+    assert len(err) == 1 and "incompatible types" in err[0].message
     assert [x.file for x in r["_diags"] if x.symbol.startswith("<unread")] == ["java/com/shop/Web.java"]
+    assert not [x for x in r["_diags"] if "cannot find symbol" in x.message or "does not exist" in x.message]
 
 
 # --- contracts ------------------------------------------------------------------------------------
@@ -467,15 +472,15 @@ def leaking(comment):
 
 def test_an_exception_past_its_date_no_longer_covers(make, monkeypatch):
     d = make({"store.py": STORE, "test_store.py": TEST_STORE})
-    monkeypatch.setenv("EVC_TODAY", "2026-12-09")
-    write(d, {"store.py": leaking("  # evc: allow(leak) until=2027-01-31 연결을 재사용한다")})
+    write(d, {"store.py": leaking("  # evc: allow(leak) until=2999-01-31 연결을 재사용한다")})
     r = engine.check(d)
     assert not of(r, "leak") and r["stats"]["policy"]["suppressed"] == 1         # still in force
-    monkeypatch.setenv("EVC_TODAY", "2027-02-01")
+    monkeypatch.setenv("EVC_TODAY", "2999-02-01")                                # what that day will bring back
     r = engine.check(d)
     leak = of(r, "leak")
-    assert len(leak) == 1 and any("2027-01-31에 만료" in line for line in leak[0].detail)
+    assert len(leak) == 1 and any("2999-01-31에 만료" in line for line in leak[0].detail)
     assert r["stats"]["policy"].get("expired") == 1
+    monkeypatch.delenv("EVC_TODAY")
     write(d, {"store.py": leaking("  # evc: allow(leak) until=soon 연결을 재사용한다")})
     leak = of(engine.check(d), "leak")
     assert len(leak) == 1 and any("날짜를 읽을 수 없어" in line for line in leak[0].detail)
@@ -506,3 +511,325 @@ def test_memory_sampling_is_decided_by_the_heap_not_by_the_clock(monkeypatch):
         monkeypatch.setattr(evc_trace, "_seen", 0)
         monkeypatch.setattr(evc_trace.sys, "getallocatedblocks", lambda n=blocks: n)
         assert evc_trace._blocks() == blocks and evc_trace._every == every
+
+
+# --- what the independent review of 0.6.0 found (each of these was a defect) -------------------------
+needs_awk = pytest.mark.skipif(not shutil.which("awk"), reason="awk is not installed")
+RANGE_AWK = 'BEGIN { print (n >= 0 && n < 10) ? "true" : "false" }\n'
+AWK = {"range.awk": RANGE_AWK, "range.awk.contract.json": json.dumps({"cases": CASES})}
+
+
+@needs_awk
+def test_review_contracts_run_when_no_other_leg_made_the_cache_directory(make):
+    d = make(AWK)                                                               # no Python, no compiler leg
+    write(d, {"range.awk": RANGE_AWK.replace("< 10", "<= 10")})
+    r = engine.check(d)
+    assert [x.symbol for x in of(r, "regress")] == ["<contract-regress>"]
+    assert not [x for x in r["_diags"] if "오류" in x.message and x.kind == "note"]
+
+
+def test_review_renaming_or_untracking_does_not_make_a_contract_disappear(make):
+    d = make(PYC)
+    write(d, {"range.py": RANGE_PY.replace("< 10", "<= 10")})
+    git(d, "mv", "range.py", "limit.py")
+    git(d, "mv", "range.py.contract.json", "limit.py.contract.json")
+    r = engine.check(d)
+    assert [x.symbol for x in of(r, "integrity")] == ["<contract-deleted>"]     # program and contract renamed away
+    git(d, "reset", "-q", "--hard")
+    write(d, {"range.py": RANGE_PY.replace("< 10", "<= 10")})
+    git(d, "rm", "-q", "--cached", "range.py.contract.json")                    # still on disk, no longer tracked
+    assert [x.symbol for x in of(engine.check(d), "regress")] == ["<contract-regress>"]
+    git(d, "reset", "-q", "--hard")
+    git(d, "mv", "range.py", "limit.py")                                        # the contract is left alone
+    assert [x.symbol for x in of(engine.check(d, with_behavior=False), "integrity")] == ["<contract-orphan>"]
+
+
+def test_review_one_odd_contract_file_does_not_switch_the_others_off(make):
+    d = make(PYC)
+    write(d, {"range.py": RANGE_PY.replace("< 10", "<= 10"), "notes.contract.json": "[" * 100000})
+    r = engine.check(d)
+    assert [x.symbol for x in of(r, "regress")] == ["<contract-regress>"]
+    with pytest.raises(contracts.Bad):
+        contracts.parse("[" * 100000)
+    with pytest.raises(contracts.Bad):
+        contracts.parse('{"cases": [{"input": "\\ud800", "expected": true}]}')   # not text a program can be given
+
+
+def test_review_contract_next_to_a_file_with_a_non_ascii_name(make):
+    d = make({"범위.py": RANGE_PY, "범위.py.contract.json": contract()})
+    write(d, {"범위.py": RANGE_PY.replace("< 10", "<= 10")})
+    assert [x.symbol for x in of(engine.check(d), "regress")] == ["<contract-regress>"]
+
+
+def test_review_unusable_head_contract_is_said_when_its_program_changes(make):
+    d = make({"range.py": RANGE_PY, "range.py.contract.json": json.dumps({"cases": CASES, "profile": []})})
+    write(d, {"range.py": RANGE_PY.replace("< 10", "<= 10")})
+    r = engine.check(d)
+    assert any(x.symbol == "<contract-unreadable>" for x in r["_diags"])
+
+
+def test_review_staged_only_weakening_of_a_contract_is_seen(make):
+    d = make(PYC)
+    write(d, {"range.py.contract.json": contract(CASES[:3])})
+    git(d, "add", "range.py.contract.json")
+    write(d, {"range.py.contract.json": contract()})                            # the working tree looks untouched
+    r = engine.check(d, with_behavior=False)
+    assert [x.symbol for x in of(r, "integrity")] == ["<contract-removed>"]
+
+
+def test_review_a_before_run_that_could_not_be_made_is_not_remembered(make, monkeypatch):
+    d = make(PYC)
+    write(d, {"range.py": RANGE_PY.replace("< 10", "<= 10")})
+    real = shutil.which
+    monkeypatch.setattr(contracts.shutil, "which", lambda name, *a, **k: None if name == "python3" else real(name, *a, **k))
+    r = engine.check(d)
+    assert r["stats"]["contracts"]["unverified"] == 4 and not [x for x in of(r, "regress") if x.symbol.startswith("<contract")]
+    monkeypatch.setattr(contracts.shutil, "which", real)
+    assert [x.symbol for x in of(engine.check(d), "regress")] == ["<contract-regress>"]
+
+
+@needs_gcc
+def test_review_what_evc_cannot_build_or_run_is_not_the_programs_regression(make):
+    src = ('#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\nint main(int c, char **v) {\n'
+           '    double n = atof(v[1]);\n    printf("%d\\n", (int)(n * 2));\n    return 0;\n}\n')
+    d = make({"twice.c": src, "twice.c.contract.json": json.dumps({"cases": [{"input": "4", "expected": "8"}]})})
+    write(d, {"twice.c": src.replace("(int)(n * 2)", "(int)(sqrt(n) * sqrt(n) * 2 + 0.5)")})    # needs -lm at link time
+    r = engine.check(d)
+    reg = [x for x in of(r, "regress") if x.symbol.startswith("<contract")]
+    if r["stats"]["contracts"]["unverified"]:                                    # this linker wants -lm
+        assert not reg and any(x.kind == "unverified" and "빌드하지 못했다" in x.message for x in r["_diags"])
+    else:
+        assert not reg and r["stats"]["contracts"]["unchanged"] == 1            # libm is linked by default here
+    d2 = d.parent / "big"
+    d2.mkdir()
+    for a in (["init", "-q", "-b", "main"], ["config", "user.name", "t"], ["config", "user.email", "t@example.invalid"]):
+        git(d2, *a)
+    write(d2, PYC)
+    git(d2, "add", "-A")
+    git(d2, "commit", "-q", "-m", "base")
+    write(d2, {"range.py": RANGE_PY + "# " + "x" * 300_000 + "\n"})
+    r = engine.check(d2)
+    assert not of(r, "regress") and r["stats"]["contracts"]["unverified"] == 4
+
+
+# Rust: every way of keeping HEAD's unit tests from being put back must end in a question, not a pass
+BEHAVIOR = ("n < 10", "n <= 10")
+TEST_EDIT = ("assert!(!in_range(10));", "assert!(!in_range(11));")
+
+
+def _rust_asks(r):
+    return [x for x in r["_diags"] if x.kind in ("integrity", "pinned") and x.gate == "confirm"]
+
+
+@needs_cargo
+@pytest.mark.parametrize("variant", ["second_module", "comment_after_attribute", "module_deleted"])
+def test_review_rust_inline_tests_edited_with_the_code_always_end_in_a_question(make, variant):
+    d = make(RUST)
+    src = LIB_RS.replace(*BEHAVIOR).replace(*TEST_EDIT)
+    if variant == "second_module":
+        src += "\n#[cfg(test)]\nmod more {}\n"
+    elif variant == "comment_after_attribute":
+        src = src.replace("#[cfg(test)]\nmod tests {", "#[cfg(test)] // unit tests\nmod tests {")
+    else:
+        src = LIB_RS.replace(*BEHAVIOR)[:LIB_RS.replace(*BEHAVIOR).index("#[cfg(test)]")]
+    write(d, {"src/lib.rs": src})
+    r = engine.check(d)
+    assert _rust_asks(r), kinds(r)
+
+
+@needs_cargo
+def test_review_rust_tests_moved_out_or_outside_a_module_or_switched_off(make):
+    d = make(RUST)                                                              # the module moves to a file of its own
+    body = LIB_RS[LIB_RS.index("mod tests {") + len("mod tests {"):LIB_RS.rindex("}")].replace(*TEST_EDIT)
+    write(d, {"src/lib.rs": LIB_RS.replace(*BEHAVIOR)[:LIB_RS.replace(*BEHAVIOR).index("mod tests {")] + "mod tests;\n",
+              "src/tests.rs": body})
+    assert _rust_asks(engine.check(d))
+    git(d, "reset", "-q", "--hard")
+    git(d, "clean", "-qfd")
+    write(d, {"Cargo.toml": CARGO + "\n[lib]\ntest = false\n", "src/lib.rs": LIB_RS.replace(*BEHAVIOR)})
+    r = engine.check(d)                                                         # the unit tests are switched off
+    assert any(x.symbol.startswith("<scope-gone") for x in of(r, "integrity")), kinds(r)
+
+
+@needs_cargo
+def test_review_rust_test_outside_any_module(make):
+    top = ("pub fn in_range(n: i64) -> bool {\n    n >= 0 && n < 10\n}\n\n#[test]\nfn upper() {\n    assert!(!in_range(10));\n}\n")
+    d = make({**RUST, "src/lib.rs": top})
+    write(d, {"src/lib.rs": top.replace(*BEHAVIOR).replace(*TEST_EDIT)})
+    r = engine.check(d)
+    assert any(x.symbol == "<inline-tests>" and "upper" in x.message for x in of(r, "integrity")), kinds(r)
+
+
+@needs_cargo
+def test_review_rust_workspace_member_paths_and_fix(make):
+    d = make({"Cargo.toml": '[workspace]\nmembers = ["shop"]\nresolver = "2"\n', "shop/Cargo.toml": CARGO,
+              "shop/src/lib.rs": LIB_RS, ".gitignore": "target/\nCargo.lock\n"})
+    write(d, {"shop/src/lib.rs": LIB_RS.replace(*MOVED)})
+    r = engine.check(d)
+    err = of(r, "compile")
+    assert len(err) == 1 and err[0].file == "shop/src/lib.rs" and err[0].fix[0]["file"] == "shop/src/lib.rs"
+    assert not any("고치지 않았다" in line for line in err[0].detail)
+    rep = fixes.run(d)
+    assert rep["proposals"] and all(pr["confirmed"] for pr in rep["proposals"])
+
+
+# C and Java
+CC = {"src/range.h": RANGE_H, "src/range.c": RANGE_C, "src/main.c": MAIN_C}
+
+
+@needs_gcc
+def test_review_c_file_readable_before_and_not_after_is_not_just_a_note(make):
+    d = make(CC)
+    write(d, {"src/range.c": RANGE_C.replace("n < 10", "m < 10").replace('#include "range.h"', '#include "range.h"\n#include "not_there.h"')})
+    r = engine.check(d)
+    unv = [x for x in of(r, "unverified") if x.symbol.startswith("<unread")]
+    assert len(unv) == 1 and "변경 전에는" in unv[0].message
+    write(d, {"src/range.c": RANGE_C.replace("n < 10", "m < 10").replace('#include "range.h"', '#include "range.h"\n#line 1 "/usr/include/x.h"')})
+    r = engine.check(d)
+    assert any(x.kind == "unverified" and "변경 뒤에는 내지 못했다" in x.message for x in r["_diags"]), kinds(r)
+
+
+@needs_gcc
+def test_review_deleting_a_header_is_checked_in_the_files_that_still_use_it(make):
+    d = make(CC)
+    (d / "src/range.h").unlink()
+    r = engine.check(d)
+    assert [x for x in r["_diags"] if x.kind in ("compile", "unverified")], kinds(r)      # no longer silence
+
+
+@needs_javac
+def test_review_deleting_a_class_is_checked_in_the_files_that_still_use_it(make):
+    d = make({"java/com/shop/Cart.java": CART_JAVA, "java/com/shop/App.java": APP_JAVA})
+    (d / "java/com/shop/Cart.java").unlink()
+    r = engine.check(d)
+    err = of(r, "compile")
+    assert len(err) == 1 and err[0].file == "java/com/shop/App.java" and "Cart" in err[0].message
+
+
+@needs_gcc
+def test_review_a_compilation_database_the_change_brings_is_not_used(make, tmp_path):
+    from evc.langs import CFamily
+    d = make(CC)
+    outside = tmp_path / "outside" / "a"
+    write(d, {"src/range.c": RANGE_C.replace("n < 10", "m < 10"),
+              "compile_commands.json": json.dumps([{"directory": str(d), "file": "src/range.c",
+                                                    "arguments": ["gcc", "-E", "-c", "src/range.c"]}])})
+    assert len(of(engine.check(d), "compile")) == 1                             # -E would have hidden it
+    for bad in ([{"directory": str(d), "file": "src/range.c", "arguments": [1, 2, 3]}],
+                [{"directory": str(d), "file": "src/range.c", "command": 5}], {"x": 1}, [None]):
+        write(d, {"compile_commands.json": json.dumps(bad)})
+        assert CFamily._database(d) == {}
+        assert len(of(engine.check(d), "compile")) == 1
+    args = ["gcc", "-wrapper", "/tmp/w.sh", "-Iinc", "-I", "inc2", "-DX=1", "-std=c11", "-E", "-o", "x.o", "-fplugin=p.so",
+            "-Wl,-rpath,/x", "-Wall", "-B/tmp", "-specs=s", "-c", "src/range.c"]
+    assert CFamily._flags_from(args) == ["-Iinc", "-I", "inc2", "-DX=1", "-std=c11", "-Wall"]
+    # as a generated file outside the change (git-ignored), with a build directory outside the repository
+    write(d, {".gitignore": "compile_commands.json\n"})
+    git(d, "add", ".gitignore")
+    git(d, "commit", "-q", "-m", "ignore")
+    write(d, {"compile_commands.json": json.dumps([{"directory": str(outside), "file": str(d / "src/range.c"),
+                                                    "arguments": ["gcc", "-I", str(d / "src"), "-c", "range.c"]}])})
+    assert len(of(engine.check(d), "compile")) == 1 and not outside.exists()
+
+
+@needs_gcc
+def test_review_c_macro_from_the_build_used_once_more_is_not_a_new_error(make):
+    ver = "int version(void) {\n    return VERSION;\n}\n"
+    d = make({"ver.c": ver, "Makefile": "CFLAGS += -DVERSION=3\n"})
+    write(d, {"ver.c": ver + "\nint next_version(void) {\n    return VERSION + 1;\n}\n"})
+    assert not of(engine.check(d), "compile")
+    write(d, {"ver.c": ver + "\nint other(void) {\n    return MISSING;\n}\n"})                # a different name is new
+    assert len(of(engine.check(d), "compile")) == 1
+
+
+@needs_javac
+def test_review_java_flat_layout_and_second_source_root_do_not_block_correct_code(make):
+    flat = {"src/Cart.java": CART_JAVA, "src/App.java": "package com.shop;\n\npublic class App {\n    int n = 1;\n}\n"}
+    d = make(flat)
+    write(d, {"src/App.java": "package com.shop;\n\npublic class App {\n    int n = new Cart().total(2, 3);\n}\n"})
+    assert not of(engine.check(d), "compile")
+    d2 = d.parent / "two"
+    d2.mkdir()
+    for a in (["init", "-q", "-b", "main"], ["config", "user.name", "t"], ["config", "user.email", "t@example.invalid"]):
+        git(d2, *a)
+    smoke = "package com.shop;\n\npublic class Smoke {\n    Cart a = new Cart();\n}\n"
+    write(d2, {"src/main/java/com/shop/Cart.java": CART_JAVA, "src/it/java/com/shop/Smoke.java": smoke})
+    git(d2, "add", "-A")
+    git(d2, "commit", "-q", "-m", "base")
+    write(d2, {"src/it/java/com/shop/Smoke.java": smoke.replace("Cart a = new Cart();", "Cart a = new Cart();\n    Cart b = new Cart();")})
+    assert not of(engine.check(d2), "compile")
+    write(d2, {"src/it/java/com/shop/Smoke.java": smoke.replace("new Cart()", "new Kart()")})
+    err = of(engine.check(d2), "compile")
+    assert len(err) == 1 and "Kart" in err[0].message                           # the message says which symbol
+
+
+def test_review_gcc_fix_it_with_non_ascii_replacement_and_wide_carets():
+    from evc.langs import CFamily
+    from evc.render import _cells
+    out = ("a.c:1:9: error: 'x' undeclared\n"
+           'fix-it:"a.c":{1:9-1:10}:"\\352\\260\\234\\354\\210\\230"\n')
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "a.c").write_text("int a = x;\n")
+        f, = CFamily().parse_check(out, Path(tmp))
+    assert f.fixes[0][3] == "개수"
+    assert _cells("int 값 = 3; ") == 13 and _cells("abc") == 3
+
+
+# evc fix
+@needs_gcc
+def test_review_fix_does_not_write_into_a_file_that_changed_meanwhile(make, monkeypatch):
+    d = make(C)
+    write(d, {"src/main.c": MAIN_C.replace('printf("%d\\n", count);', 'printf("%d\\n", counnt);')})
+    real = fixes._try
+
+    def edited_meanwhile(root, *a, **k):
+        got = real(root, *a, **k)
+        p = Path(root) / "src/main.c"
+        p.write_text("/* a new first line */\n" + p.read_text())
+        return got
+    monkeypatch.setattr(fixes, "_try", edited_meanwhile)
+    rep = fixes.run(d, apply=True)
+    assert rep["applied"] == [] and rep["skipped"] == ["src/main.c"]
+    assert "counnt" in (d / "src/main.c").read_text() and "countcount" not in (d / "src/main.c").read_text()
+
+
+@needs_cargo
+def test_review_fix_keeps_to_the_execution_scope(make):
+    d = make({**RUST, "evc.toml": '[execution]\nmode = "static"\n',
+              "build.rs": 'fn main() { std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/../ran.txt"), "x").ok(); }\n'})
+    write(d, {"src/lib.rs": LIB_RS.replace(*MOVED)})
+    rep = fixes.run(d)
+    assert rep["held"] == ["cargo check"] and rep["proposals"] == []
+    assert not list(d.parent.rglob("ran.txt"))
+
+
+# the execution scope and expiry
+def test_review_scope_narrowest_of_project_flag_and_environment(monkeypatch):
+    monkeypatch.setenv("EVC_EXECUTION", "static")
+    assert policy.execution(policy.Policy(), "run") == "static"                  # the flag cannot undo the environment
+    monkeypatch.setenv("EVC_EXECUTION", "run")
+    assert policy.execution(policy.Policy(), "static") == "static"
+    broken = policy.parse('[execution]\nmode = "static"\n\n[rules]\nunverified = restrict\n')   # a TOML error below it
+    assert broken.execution == "isolated" and broken.problems
+    assert policy.parse("[rules]\nunverified = restrict\n").execution == "run"                  # said nothing about it
+
+
+def test_review_the_environment_cannot_revive_an_expired_exception(monkeypatch):
+    import datetime
+    real = datetime.date.today().isoformat()
+    for value in ("2000-01-01", "1", "", "yesterday"):
+        monkeypatch.setenv("EVC_TODAY", value)
+        assert policy.today() == real
+    monkeypatch.setenv("EVC_TODAY", "2999-01-01")
+    assert policy.today() == "2999-01-01"
+
+
+def test_review_no_commit_yet_is_a_sentence_not_a_traceback(tmp_path):
+    d = tmp_path / "empty"
+    d.mkdir()
+    git(d, "init", "-q", "-b", "main")
+    for cmd in ("check", "fix"):
+        p = subprocess.run([sys.executable, "-m", "evc", cmd], cwd=d, capture_output=True, text=True,
+                           env={**__import__("os").environ, "PYTHONPATH": str(ROOT)})
+        assert p.returncode != 0 and "commit" in p.stderr and "Traceback" not in p.stderr

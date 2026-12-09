@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import resource
 import shutil
 import subprocess
@@ -61,6 +62,9 @@ _PASS_ENV = ("RUSTUP_HOME", "CARGO_HOME", "RUSTUP_TOOLCHAIN", "GOROOT", "GOPATH"
 _tool_env: dict = {}
 
 
+LINKER = re.compile(r"undefined reference|ld returned|cannot find -l|linker command failed|collect2|No such file or directory")
+
+
 class Bad(ValueError):
     """A contract file that cannot be used."""
 
@@ -69,8 +73,8 @@ def parse(text: str) -> dict:
     """A validated contract. Raises Bad with what is wrong with it."""
     try:
         raw = json.loads(text)
-    except ValueError as e:
-        raise Bad(f"JSON이 아니다: {e}") from None
+    except (ValueError, RecursionError) as e:
+        raise Bad(f"JSON이 아니다: {e}"[:200]) from None
     if not isinstance(raw, dict):
         raise Bad("객체가 아니다")
     cases = raw.get("cases")
@@ -82,6 +86,12 @@ def parse(text: str) -> dict:
             raise Bad("사례마다 256자 이하의 문자열 input이 있어야 한다")
         if not isinstance(c.get("expected"), (bool, str)) or (isinstance(c["expected"], str) and len(c["expected"]) > 4096):
             raise Bad("사례마다 expected가 true/false 또는 문자열이어야 한다")
+        try:
+            c["input"].encode()
+            if isinstance(c["expected"], str):
+                c["expected"].encode()
+        except UnicodeEncodeError:
+            raise Bad("input이나 expected에 글자가 아닌 것이 있다 (짝 없는 surrogate)") from None
         if c["input"] in seen:
             raise Bad(f"input이 겹친다: {c['input']!r}")
         seen.add(c["input"])
@@ -141,13 +151,16 @@ def _run(cmd, cwd: Path, home: Path, seconds: float):
         with open(out_path, "wb") as so, open(err_path, "wb") as se:
             p = subprocess.Popen(cmd, cwd=cwd, env=_env(home), stdin=subprocess.DEVNULL, stdout=so, stderr=se,
                                  start_new_session=True, preexec_fn=_limits)
+            behavior._children.add(p.pid)
             try:
                 rc = p.wait(timeout=seconds)
                 why = ""
             except subprocess.TimeoutExpired:
                 rc, why = None, f"{seconds:g}초 안에 끝나지 않았다"
-            behavior._sweep(p.pid)
-            p.wait()
+            finally:
+                behavior._sweep(p.pid)
+                p.wait()
+                behavior._children.discard(p.pid)
     except OSError as e:
         return None, "", f"실행하지 못했다: {e.strerror or e}"
     if out_path.stat().st_size > MAX_OUTPUT:
@@ -174,9 +187,9 @@ def observe(text: str, filename: str, profile: str, cases, only=None) -> dict:
     {"<build>": why} alone if it could not be built."""
     tool, build, run = PROFILES[profile]
     if shutil.which(tool) is None:
-        return {"<build>": f"{tool} 가 없다"}
-    if len(text.encode()) > MAX_SOURCE:
-        return {"<build>": "파일이 256KiB를 넘는다"}
+        return {"<unable>": f"{tool} 가 없다"}
+    if len(text.encode(errors="replace")) > MAX_SOURCE:
+        return {"<unable>": "파일이 256KiB를 넘는다"}
     work = Path(tempfile.mkdtemp(prefix="evc-contract-"))
     try:
         src = work / "src"
@@ -192,7 +205,10 @@ def observe(text: str, filename: str, profile: str, cases, only=None) -> dict:
         if build:
             rc, _, why = _run(words(build), src, work, BUILD_SECONDS)
             if rc != 0:
-                return {"<build>": "빌드하지 못했다" + (f" ({why})" if why else "")}
+                # A program that needs more than the one fixed command (a library to link, a
+                # header path) is one evc cannot build; that says nothing about the program.
+                key = "<unable>" if rc is None or LINKER.search(why) else "<build>"
+                return {key: "빌드하지 못했다" + (f" ({why})" if why else "")}
         res, until = {}, time.time() + SIDE_SECONDS
         for i, c in enumerate(cases):
             if only is not None and c["input"] not in only:
@@ -213,15 +229,18 @@ def observe(text: str, filename: str, profile: str, cases, only=None) -> dict:
 def compare(cases, before: dict, after: dict):
     """Each case as regression | existing | fixed | unchanged | unverified, and the counts.
 
-    "Now" without an answer (a crash, a timeout, output that is no answer) is not holding. "Before"
-    without an answer is no evidence: what the change did to that case cannot be said."""
+    "Now" without an answer (a crash, a timeout, output that is no answer, code that no longer
+    compiles) is not holding. "Before" without an answer is no evidence: what the change did to that
+    case cannot be said. Neither is a side evc itself could not run (a missing tool, a program that
+    needs more than the fixed build command)."""
     counts = dict(regression=0, existing=0, fixed=0, unchanged=0, unverified=0)
     rows = []
     for c in cases:
+        unable = before.get("<unable>") or after.get("<unable>")
         prev, pwhy = before.get(c["input"], (None, before.get("<build>", "실행하지 않았다")))
         now, nwhy = after.get(c["input"], (None, after.get("<build>", "실행하지 않았다")))
         held, holds = prev is not None and prev == c["expected"], now is not None and now == c["expected"]
-        if prev is None or c["input"] not in after and "<build>" not in after:
+        if unable or prev is None or (c["input"] not in after and "<build>" not in after):
             status = "unverified"
         elif holds:
             status = "unchanged" if held else "fixed"
@@ -229,7 +248,7 @@ def compare(cases, before: dict, after: dict):
             status = "regression" if held else "existing"
         counts[status] += 1
         rows.append(dict(input=c["input"], expected=c["expected"], previous=prev, actual=now, status=status,
-                         why=(pwhy if prev is None else nwhy) or ""))
+                         why=unable or (pwhy if prev is None else nwhy) or ""))
     return rows, counts
 
 
@@ -241,10 +260,13 @@ def _show(v) -> str:
 def _pairs(root: Path, changes):
     """(source path, contract path, source status, contract status or None) for every contract this
     change is about: its source changed, or the contract itself did."""
-    status = dict((p, s) for s, p in changes)
-    known = set(git(root, "ls-files", "--", "*" + SUFFIX, check=False).splitlines())      # one call, however large the change
+    status = {}
+    for s, p in changes:
+        # `git rm --cached` lists a path as deleted and as new: it is at HEAD and on disk, so "M"
+        status[p] = "M" if p in status and {status[p], s} == {"A", "D"} else s
+    known = set(git(root, "ls-files", "-z", "--", "*" + SUFFIX, check=False).split("\0"))   # one call, however large the change
     seen, out = set(), []
-    for s, path in changes:
+    for path in status:
         src = path[:-len(SUFFIX)] if path.endswith(SUFFIX) else path
         if src in seen:
             continue
@@ -252,6 +274,22 @@ def _pairs(root: Path, changes):
         cpath = src + SUFFIX
         if cpath in status or cpath in known:
             out.append((src, cpath, status.get(src), status.get(cpath)))
+    return out
+
+
+def _versions(root: Path, cpath: str, cstatus):
+    """The contract as the change has it: staged and in the working tree. A weakening that is only
+    staged would otherwise ride the next commit unseen."""
+    out = []
+    staged = subprocess.run(["git", "--no-optional-locks", "-C", str(root), "show", f":{cpath}"], capture_output=True,
+                            text=True, errors="replace")
+    if staged.returncode == 0:
+        out.append(("index", staged.stdout))
+    if cstatus != "D":
+        try:
+            out.append(("작업 트리", (root / cpath).read_text(errors="replace")))
+        except OSError:
+            pass
     return out
 
 
@@ -281,34 +319,58 @@ def _load(root: Path, cpath: str, cstatus):
 
 
 def fast(root: Path, changes) -> list[Diag]:
-    """A contract that lost cases or changed what it expects, or was deleted: like a weakened test."""
+    """What a change did to the contracts themselves, read without running anything: cases lost,
+    expectations changed, a contract deleted, a contract left without its program."""
     diags = []
     for src, cpath, sstatus, cstatus in _pairs(root, changes):
-        if cstatus is None:
-            continue
-        head, now, problems = _load(root, cpath, cstatus)
-        for msg in problems:
-            diags.append(Diag("note", cpath, 1, msg, symbol="<contract-unreadable>"))
-        if head is None:
-            continue
-        if cstatus == "D":
-            if sstatus != "D":
-                diags.append(Diag("integrity", cpath, 1, f"계약 파일이 삭제됐다 (사례 {len(head['cases'])}개)",
-                                  symbol="<contract-deleted>", at_line=False, files=[src]))
-            continue
-        if now is None:
+        try:
+            diags += _fast_one(root, src, cpath, sstatus, cstatus)
+        except Exception as e:            # one odd file must not switch the others off
+            diags.append(Diag("note", cpath, 1, f"계약을 읽는 중 오류: {e!r}"[:300], symbol="<contract-error>"))
+    return diags
+
+
+def _fast_one(root: Path, src: str, cpath: str, sstatus, cstatus) -> list[Diag]:
+    diags = []
+    head_text = show_head(root, cpath) if cstatus != "A" else None
+    if head_text is None:
+        return []                         # a new contract: evidence from the next commit on
+    try:
+        head = parse(head_text)
+    except Bad as e:
+        # said even when only the program changed: these cases are evidence nobody is getting
+        return [Diag("note", cpath, 1, f"HEAD의 계약을 읽지 못했다: {e}. 이 계약의 사례는 실행되지 않는다",
+                     symbol="<contract-unreadable>")]
+    n = len(head["cases"])
+    if cstatus == "D":
+        # also when the program went with it: a rename takes the evidence away just the same
+        also = " 프로그램도 함께 삭제되거나 이름이 바뀌었다" if sstatus == "D" else ""
+        return [Diag("integrity", cpath, 1, f"계약 파일이 삭제됐다 (사례 {n}개).{also}", symbol="<contract-deleted>",
+                     at_line=False, files=[src])]
+    if sstatus == "D":
+        diags.append(Diag("integrity", cpath, 1, f"계약이 가리키는 파일 {src} 이 삭제되거나 이름이 바뀌었다. 사례 {n}개가 "
+                          "더는 실행되지 않는다", symbol="<contract-orphan>", at_line=False, files=[src]))
+    if cstatus is None:
+        return diags
+    gone, flipped = [], []
+    for where, text in _versions(root, cpath, cstatus):
+        try:
+            now = parse(text)
+        except Bad as e:
+            diags.append(Diag("note", cpath, 1, f"{where}의 계약을 읽지 못했다: {e}", symbol=f"<contract-unreadable-{where}>"))
             continue
         want = {c["input"]: c["expected"] for c in now["cases"]}
-        gone = [c["input"] for c in head["cases"] if c["input"] not in want]
-        flipped = [c["input"] for c in head["cases"] if c["input"] in want and want[c["input"]] != c["expected"]]
-        if gone:
-            diags.append(Diag("integrity", cpath, 1, f"계약에서 사례 {len(gone)}개가 사라졌다: "
-                              + ", ".join(map(_show, gone[:3])), symbol="<contract-removed>", detail=gone[:8],
-                              at_line=False, files=[src]))
-        if flipped:
-            diags.append(Diag("integrity", cpath, 1, f"계약의 기대값 {len(flipped)}개가 바뀌었다: 입력 "
-                              + ", ".join(map(_show, flipped[:3])), symbol="<contract-expected>", detail=flipped[:8],
-                              at_line=False, files=[src]))
+        gone += [c["input"] for c in head["cases"] if c["input"] not in want and c["input"] not in gone]
+        flipped += [c["input"] for c in head["cases"]
+                    if c["input"] in want and want[c["input"]] != c["expected"] and c["input"] not in flipped]
+    if gone:
+        diags.append(Diag("integrity", cpath, 1, f"계약에서 사례 {len(gone)}개가 사라졌다: "
+                          + ", ".join(map(_show, gone[:3])), symbol="<contract-removed>", detail=gone[:8],
+                          at_line=False, files=[src]))
+    if flipped:
+        diags.append(Diag("integrity", cpath, 1, f"계약의 기대값 {len(flipped)}개가 바뀌었다: 입력 "
+                          + ", ".join(map(_show, flipped[:3])), symbol="<contract-expected>", detail=flipped[:8],
+                          at_line=False, files=[src]))
     return diags
 
 
@@ -318,101 +380,120 @@ def check(root: Path, sha: str, changes, stats: dict, hold: str = "", broken=())
     `broken`: files a syntax or compile finding was already reported for."""
     diags = []
     total = dict(regression=0, existing=0, fixed=0, unchanged=0, unverified=0)
-    for src, cpath, sstatus, cstatus in _pairs(root, changes):
-        head, now, _ = _load(root, cpath, cstatus)
-        if head is None or sstatus is None:
-            continue                      # a new contract, or one whose program did not change
-        n = len(head["cases"])
-        base_text = show_head(root, src) if sstatus != "A" else None
+    for pair in _pairs(root, changes):
         try:
-            head_text = (root / src).read_text(errors="replace") if sstatus != "D" else None
-        except OSError:
-            head_text = None
-        if base_text is None or head_text is None:
-            if sstatus == "D" and cstatus != "D":
-                diags.append(Diag("note", cpath, 1, f"계약이 가리키는 파일 {src} 이 삭제됐다. 사례 {n}개에는 결과가 없다",
-                                  symbol="<contract-orphan>"))
-            continue
-        # Where to show it: the contract's anchor if the changed code still has that one line; else
-        # the first line the change touched (the anchor itself may be what was edited).
-        line = anchor_line(head_text, head["anchor"])
-        hunks = head_hunks(root, src) if sstatus == "M" else []
-        where = dict(line=line or (hunks[0][0] if hunks else 1), at_line=bool(line))
-        profile = profile_for(src, head)
-        if profile is None or hold:
-            why = hold or f"실행 프로필이 없다 ({head.get('profile') or Path(src).suffix or src})"
-            total["unverified"] += n
-            diags.append(Diag("unverified", src, where["line"], f"계약 사례 {n}개를 실행하지 않았다: {why}",
-                              symbol="<contract>", at_line=False, files=[cpath]))
-            continue
-
-        key = hashlib.sha1(json.dumps([src, profile, head["cases"], base_text], sort_keys=True).encode()).hexdigest()[:12]
-        cfile = behavior.cache_dir(root, sha) / f"contract_{key}.json"
-        if cfile.exists():
-            before = {k: tuple(v) if isinstance(v, list) else v for k, v in json.loads(cfile.read_text()).items()}
-        else:
-            before = observe(base_text, src, profile, head["cases"])
-            cfile.write_text(json.dumps(before))
-        after = observe(head_text, src, profile, head["cases"])
-        if "<build>" in after and src in broken:
-            # the reason is already a finding of its own; these cases are its consequence
-            total["unverified"] += n
-            diags.append(Diag("note", src, where["line"], f"변경 뒤 코드를 빌드하지 못해 계약 사례 {n}개를 실행하지 못했다",
-                              symbol="<contract-unbuilt>"))
-            continue
-        rows, counts = compare(head["cases"], before, after)
-
-        # A regression counts only if it shows again: once more on both sides, those cases alone.
-        suspects = {r["input"] for r in rows if r["status"] == "regression"}
-        unsteady = set()
-        if suspects:
-            again_b = observe(base_text, src, profile, head["cases"], only=suspects)
-            again_a = observe(head_text, src, profile, head["cases"], only=suspects)
-            rows2, _ = compare([c for c in head["cases"] if c["input"] in suspects], again_b, again_a)
-            unsteady = {r["input"] for r in rows2 if r["status"] != "regression"}
-            for r in rows:
-                if r["input"] in unsteady:
-                    counts["regression"] -= 1
-                    counts["unverified"] += 1
-                    r["status"], r["why"] = "unverified", "다시 실행하니 결과가 달랐다"
-        for k in total:
-            total[k] += counts[k]
-
-        def say(r):
-            got = _show(r["actual"]) if r["actual"] is not None else (r["why"] or "답이 없다")
-            return f"입력 {_show(r['input'])}: 기대 {_show(r['expected'])}, 변경 전 {_show(r['previous'])}, 변경 뒤 {got}"
-
-        want_now = {c["input"]: c["expected"] for c in now["cases"]} if now else {}
-        edited = {r["input"] for r in rows if cstatus is not None and want_now.get(r["input"], r["expected"]) != r["expected"]}
-        if cstatus == "D" or (cstatus is not None and now is None):
-            edited = {r["input"] for r in rows}
-        elif cstatus is not None:
-            edited |= {r["input"] for r in rows if r["input"] not in want_now}
-        regress = [r for r in rows if r["status"] == "regression"]
-        desc = [f"계약: {head['description']}"] if head["description"] else []
-        for kind, group in (("regress", [r for r in regress if r["input"] not in edited]),
-                            ("pinned", [r for r in regress if r["input"] in edited])):
-            if not group:
-                continue
-            first = group[0]
-            got = _show(first["actual"]) if first["actual"] is not None else (first["why"] or "답이 없다")
-            msg = (f"계약 사례 {len(group)}개가 변경 전에는 맞았고 지금은 어긋난다: 입력 {_show(first['input'])} · "
-                   f"기대 {_show(first['expected'])} · 실제 {got}")
-            if kind == "pinned":
-                msg += ". 이 변경은 그 사례의 기대값도 고쳤다. 의도한 동작 변경인지는 사람이 확인해야 한다"
-            diags.append(Diag(kind, src, where["line"], msg, symbol=f"<contract-{kind}>", at_line=where["at_line"],
-                              detail=desc + [say(r) for r in group[:8]] + ["기준은 HEAD의 계약이다. 변경 전 코드와 변경 뒤 코드에 "
-                                                                            "같은 입력을 넣어 두 번씩 확인했다"],
-                              related=[dict(file=cpath, line=1, message="HEAD의 계약")], files=[cpath]))
-        old = [r for r in rows if r["status"] == "existing"]
-        if old:
-            diags.append(Diag("note", src, where["line"], f"계약 사례 {len(old)}개는 변경 전에도 어긋났다. 이 변경이 만든 "
-                              "것이 아니어서 차단하지 않는다", symbol="<contract-existing>", detail=[say(r) for r in old[:5]]))
-        unk = [r for r in rows if r["status"] == "unverified"]
-        if unk:
-            diags.append(Diag("unverified", src, where["line"], f"계약 사례 {len(unk)}개에는 증거가 없다: "
-                              f"{unk[0]['why'] or '변경 전 코드에서 답을 얻지 못했다'}", symbol="<contract>", at_line=False,
-                              detail=[say(r) for r in unk[:5]], files=[cpath]))
+            diags += _check_one(root, sha, pair, total, hold, broken)
+        except Exception as e:            # one odd contract must not switch the others off
+            diags.append(Diag("note", pair[1], 1, f"계약 검사 중 오류: {e!r}"[:300], symbol="<contract-error>"))
     if any(total.values()):
         stats["contracts"] = total
+    return diags
+
+
+def _check_one(root: Path, sha: str, pair, total: dict, hold: str, broken) -> list[Diag]:
+    src, cpath, sstatus, cstatus = pair
+    diags = []
+    head, now, _ = _load(root, cpath, cstatus)
+    if head is None or sstatus is None:
+        return []                         # a new or unreadable contract (fast() says so), or an unchanged program
+    n = len(head["cases"])
+    base_text = show_head(root, src) if sstatus != "A" else None
+    try:
+        head_text = (root / src).read_text(errors="replace") if sstatus != "D" else None
+    except OSError:
+        head_text = None
+    if base_text is None or head_text is None:
+        return []                         # the program is new or gone; fast() reports a contract left alone
+    # Where to show it: the contract's anchor if the changed code still has that one line; else
+    # the first line the change touched (the anchor itself may be what was edited).
+    line = anchor_line(head_text, head["anchor"])
+    hunks = head_hunks(root, src) if sstatus == "M" else []
+    where = dict(line=line or (hunks[0][0] if hunks else 1), at_line=bool(line))
+    profile = profile_for(src, head)
+    if profile is None or hold:
+        why = hold or f"실행 프로필이 없다 ({head.get('profile') or Path(src).suffix or src})"
+        total["unverified"] += n
+        return [Diag("unverified", src, where["line"], f"계약 사례 {n}개를 실행하지 않았다: {why}",
+                     symbol="<contract>", at_line=False, files=[cpath])]
+
+    key = hashlib.sha1(json.dumps([src, profile, head["cases"], base_text], sort_keys=True).encode()).hexdigest()[:12]
+    cfile = behavior.cache_dir(root, sha) / f"contract_{key}.json"
+    before = None
+    if cfile.exists():
+        try:
+            before = {k: tuple(v) if isinstance(v, list) else v for k, v in json.loads(cfile.read_text()).items()}
+        except (OSError, ValueError):
+            before = None
+    if before is None:
+        before = observe(base_text, src, profile, head["cases"])
+        # Only a complete picture is kept: a missing tool or a timeout on a busy machine is not
+        # what HEAD's program does.
+        if all(isinstance(before.get(c["input"]), tuple) and before[c["input"]][0] is not None for c in head["cases"]):
+            cfile.parent.mkdir(parents=True, exist_ok=True)
+            cfile.write_text(json.dumps(before))
+    after = observe(head_text, src, profile, head["cases"])
+    if "<build>" in after and src in broken:
+        # the reason is already a finding of its own; these cases are its consequence
+        total["unverified"] += n
+        return [Diag("note", src, where["line"], f"변경 뒤 코드를 빌드하지 못해 계약 사례 {n}개를 실행하지 못했다",
+                     symbol="<contract-unbuilt>")]
+    rows, counts = compare(head["cases"], before, after)
+
+    # A regression counts only if it shows again: once more on both sides, those cases alone.
+    suspects = {r["input"] for r in rows if r["status"] == "regression"}
+    if suspects:
+        again_b = observe(base_text, src, profile, head["cases"], only=suspects)
+        again_a = observe(head_text, src, profile, head["cases"], only=suspects)
+        rows2, _ = compare([c for c in head["cases"] if c["input"] in suspects], again_b, again_a)
+        unsteady = {r["input"] for r in rows2 if r["status"] != "regression"}
+        for r in rows:
+            if r["input"] in unsteady:
+                counts["regression"] -= 1
+                counts["unverified"] += 1
+                r["status"], r["why"] = "unverified", "다시 실행하니 결과가 달랐다"
+    for k in total:
+        total[k] += counts[k]
+
+    def say(r):
+        got = _show(r["actual"]) if r["actual"] is not None else (r["why"] or "답이 없다")
+        return f"입력 {_show(r['input'])}: 기대 {_show(r['expected'])}, 변경 전 {_show(r['previous'])}, 변경 뒤 {got}"
+
+    # Which cases the change itself edited: in the working tree or only in the index.
+    edited = set()
+    if cstatus is not None:
+        versions = _versions(root, cpath, cstatus)
+        if cstatus == "D" or not versions:
+            edited = {r["input"] for r in rows}
+        for _, text in versions:
+            try:
+                want = {c["input"]: c["expected"] for c in parse(text)["cases"]}
+            except Bad:
+                edited = {r["input"] for r in rows}
+                break
+            edited |= {r["input"] for r in rows if r["input"] not in want or want[r["input"]] != r["expected"]}
+    regress = [r for r in rows if r["status"] == "regression"]
+    desc = [f"계약: {head['description']}"] if head["description"] else []
+    for kind, group in (("regress", [r for r in regress if r["input"] not in edited]),
+                        ("pinned", [r for r in regress if r["input"] in edited])):
+        if not group:
+            continue
+        first = group[0]
+        got = _show(first["actual"]) if first["actual"] is not None else (first["why"] or "답이 없다")
+        msg = (f"계약 사례 {len(group)}개가 변경 전에는 맞았고 지금은 어긋난다: 입력 {_show(first['input'])} · "
+               f"기대 {_show(first['expected'])} · 실제 {got}")
+        if kind == "pinned":
+            msg += ". 이 변경은 그 사례의 기대값도 고쳤다. 의도한 동작 변경인지는 사람이 확인해야 한다"
+        diags.append(Diag(kind, src, where["line"], msg, symbol=f"<contract-{kind}>", at_line=where["at_line"],
+                          detail=desc + [say(r) for r in group[:8]] + ["기준은 HEAD의 계약이다. 변경 전 코드와 변경 뒤 코드에 "
+                                                                        "같은 입력을 넣어 두 번씩 확인했다"],
+                          related=[dict(file=cpath, line=1, message="HEAD의 계약")], files=[cpath]))
+    old = [r for r in rows if r["status"] == "existing"]
+    if old:
+        diags.append(Diag("note", src, where["line"], f"계약 사례 {len(old)}개는 변경 전에도 어긋났다. 이 변경이 만든 "
+                          "것이 아니어서 차단하지 않는다", symbol="<contract-existing>", detail=[say(r) for r in old[:5]]))
+    unk = [r for r in rows if r["status"] == "unverified"]
+    if unk:
+        diags.append(Diag("unverified", src, where["line"], f"계약 사례 {len(unk)}개에는 증거가 없다: "
+                          f"{unk[0]['why'] or '변경 전 코드에서 답을 얻지 못했다'}", symbol="<contract>", at_line=False,
+                          detail=[say(r) for r in unk[:5]], files=[cpath]))
     return diags

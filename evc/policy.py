@@ -141,6 +141,10 @@ def parse(text: str | None, source: str = FILE) -> Policy:
         data = tomllib.loads(text.lstrip("\ufeff"))
     except (tomllib.TOMLDecodeError, UnicodeDecodeError, ValueError, RecursionError) as e:
         pol.problems.append(f"{FILE} 을 읽을 수 없다: {e}. 기본값을 쓴다")
+        if re.search(r"^\s*\[?\s*execution\b", text, re.M):
+            # The file meant to say what may be run and cannot be read: that is not permission to run.
+            pol.execution = EXECUTION[-1]
+            pol.problems.append("읽을 수 없는 파일에 [execution] 이 있다. 실행 범위는 가장 좁게 본다")
         return pol
     try:
         _fill(pol, data)
@@ -291,7 +295,14 @@ def comment_lines(path: str, text: str) -> dict:
 
 
 def today() -> str:
-    return os.environ.get("EVC_TODAY") or datetime.date.today().isoformat()
+    """Today, or a later day given in EVC_TODAY (to see what a future date will bring back). An
+    earlier day is not taken: the environment must not be able to revive an exception that ran out."""
+    real = datetime.date.today().isoformat()
+    try:
+        asked = datetime.date.fromisoformat(os.environ.get("EVC_TODAY", "")).isoformat()
+    except ValueError:
+        return real
+    return max(real, asked)
 
 
 def _allows(comment: str):
@@ -315,10 +326,11 @@ def _allows(comment: str):
 def execution(pol: Policy, asked: str | None = None) -> str:
     """The scope in force: the more restrained of the project's and the caller's. What the caller
     asks for and cannot be read is the most restrained."""
-    asked = asked or os.environ.get("EVC_EXECUTION") or "run"
-    if asked not in EXECUTION:
-        asked = EXECUTION[-1]
-    return max(pol.execution, asked, key=EXECUTION.index)
+    scope = pol.execution
+    for want in (asked, os.environ.get("EVC_EXECUTION")):     # each can narrow; neither can undo the other
+        if want:
+            scope = max(scope, want if want in EXECUTION else EXECUTION[-1], key=EXECUTION.index)
+    return scope
 
 
 def _lines(root: Path, cache: dict, path: str):
